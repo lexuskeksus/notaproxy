@@ -5,6 +5,7 @@ services:
       dockerfile: server/Dockerfile
     container_name: notaproxy-api
     restart: unless-stopped
+    network_mode: host
     environment:
       - PORT=3001
       - DATA_DIR=/data
@@ -19,8 +20,6 @@ services:
     build: .
     container_name: notaproxy-web
     restart: unless-stopped
-    depends_on:
-      - api
     ports:
       - "8085:80"
 
