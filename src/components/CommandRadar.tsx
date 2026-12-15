@@ -145,8 +145,8 @@ export const CommandRadar: React.FC<CommandRadarProps> = ({
           onClick={() => setTab('commands')}
           className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium border transition-colors cursor-pointer ${
             tab === 'commands'
-              ? 'bg-emerald-50 border-emerald-300 text-[#0F764A]'
-              : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
+              ? 'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-300 dark:border-emerald-700 text-[#0F764A] dark:text-emerald-400'
+              : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800'
           }`}
         >
           <Radar className="w-4 h-4" />
@@ -156,8 +156,8 @@ export const CommandRadar: React.FC<CommandRadarProps> = ({
           onClick={() => setTab('errors')}
           className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium border transition-colors cursor-pointer ${
             tab === 'errors'
-              ? 'bg-emerald-50 border-emerald-300 text-[#0F764A]'
-              : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
+              ? 'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-300 dark:border-emerald-700 text-[#0F764A] dark:text-emerald-400'
+              : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800'
           }`}
         >
           <Bug className="w-4 h-4" />
@@ -167,8 +167,8 @@ export const CommandRadar: React.FC<CommandRadarProps> = ({
           onClick={() => setTab('templates')}
           className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium border transition-colors cursor-pointer ${
             tab === 'templates'
-              ? 'bg-emerald-50 border-emerald-300 text-[#0F764A]'
-              : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
+              ? 'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-300 dark:border-emerald-700 text-[#0F764A] dark:text-emerald-400'
+              : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800'
           }`}
         >
           <FileCode2 className="w-4 h-4" />
@@ -218,9 +218,9 @@ export const CommandRadar: React.FC<CommandRadarProps> = ({
           </div>
 
           {liveAnalysis.findings.length > 0 && (
-            <div className="rounded-2xl border-2 border-emerald-200 bg-emerald-50/40 p-5 space-y-3">
+            <div className="rounded-2xl border-2 border-emerald-200 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/30 p-5 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-xs font-semibold uppercase tracking-wider text-slate-600">
+                <span className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300">
                   {t.liveAnalysisTitle}
                 </span>
                 <span
@@ -236,17 +236,17 @@ export const CommandRadar: React.FC<CommandRadarProps> = ({
                 {liveAnalysis.findings.map((f) => (
                   <div
                     key={f.ruleId}
-                    className="rounded-xl bg-white border border-slate-200 p-3.5 space-y-1.5"
+                    className="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 p-3.5 space-y-1.5"
                   >
-                    <div className="text-sm font-semibold text-slate-900">
+                    <div className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                       {f.title[lang]}
                     </div>
-                    <p className="text-xs text-slate-600">{f.explanation[lang]}</p>
+                    <p className="text-xs text-slate-600 dark:text-slate-400">{f.explanation[lang]}</p>
                     {f.saferAlternative && (
                       <div className="text-xs flex items-center gap-1.5 pt-1">
-                        <ShieldCheck className="w-3.5 h-3.5 text-[#0F764A]" />
-                        <span className="text-slate-500">{t.radarSaferLabel}</span>
-                        <code className="font-mono text-[#0F764A] bg-emerald-50 px-2 py-0.5 rounded">
+                        <ShieldCheck className="w-3.5 h-3.5 text-[#0F764A] dark:text-emerald-400" />
+                        <span className="text-slate-500 dark:text-slate-400">{t.radarSaferLabel}</span>
+                        <code className="font-mono text-[#0F764A] dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 rounded">
                           {f.saferAlternative}
                         </code>
                       </div>
@@ -268,11 +268,11 @@ export const CommandRadar: React.FC<CommandRadarProps> = ({
                 return (
                   <div
                     key={entry.id}
-                    className="rounded-2xl bg-white border border-slate-200/80 p-5 shadow-xs space-y-3 flex flex-col justify-between"
+                    className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-5 shadow-xs space-y-3 flex flex-col justify-between"
                   >
                     <div className="space-y-2.5">
                       <div className="flex items-start justify-between gap-2">
-                        <code className="px-2.5 py-1 rounded-lg bg-slate-900 text-emerald-300 text-xs sm:text-sm font-mono break-all">
+                        <code className="px-2.5 py-1 rounded-lg bg-slate-900 dark:bg-slate-950 text-emerald-300 text-xs sm:text-sm font-mono break-all">
                           $ {entry.command}
                         </code>
                         <span
@@ -283,20 +283,20 @@ export const CommandRadar: React.FC<CommandRadarProps> = ({
                         </span>
                       </div>
 
-                      <p className="text-sm font-medium text-slate-900">
+                      <p className="text-sm font-medium text-slate-900 dark:text-slate-100">
                         {entry.summary[lang]}
                       </p>
-                      <p className="text-xs text-slate-600 leading-relaxed">
-                        <strong className="text-slate-700">{t.radarWhyLabel}</strong>{' '}
+                      <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                        <strong className="text-slate-700 dark:text-slate-300">{t.radarWhyLabel}</strong>{' '}
                         {entry.why[lang]}
                       </p>
                     </div>
 
                     {entry.saferAlternative && (
-                      <div className="pt-2 border-t border-slate-100 flex items-center gap-2 text-xs">
-                        <ShieldCheck className="w-4 h-4 text-[#0F764A] shrink-0" />
-                        <span className="text-slate-500">{t.radarSaferLabel}</span>
-                        <code className="font-mono text-[#0F764A] bg-emerald-50 px-2 py-0.5 rounded">
+                      <div className="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center gap-2 text-xs">
+                        <ShieldCheck className="w-4 h-4 text-[#0F764A] dark:text-emerald-400 shrink-0" />
+                        <span className="text-slate-500 dark:text-slate-400">{t.radarSaferLabel}</span>
+                        <code className="font-mono text-[#0F764A] dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 rounded">
                           {entry.saferAlternative}
                         </code>
                       </div>
@@ -329,24 +329,24 @@ export const CommandRadar: React.FC<CommandRadarProps> = ({
             {filteredErrors.map((err) => (
               <div
                 key={err.id}
-                className="rounded-2xl bg-white border border-slate-200/80 p-5 shadow-xs space-y-3"
+                className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-5 shadow-xs space-y-3"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <code className="px-3 py-1 rounded-lg bg-rose-50 border border-rose-200 text-rose-800 text-xs sm:text-sm font-mono">
+                  <code className="px-3 py-1 rounded-lg bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800 text-rose-800 dark:text-rose-300 text-xs sm:text-sm font-mono">
                     {err.errorText}
                   </code>
-                  <span className="text-xs uppercase font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600">
+                  <span className="text-xs uppercase font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
                     {err.category}
                   </span>
                 </div>
 
-                <p className="text-sm text-slate-800 font-medium">{err.meaning[lang]}</p>
+                <p className="text-sm text-slate-800 dark:text-slate-100 font-medium">{err.meaning[lang]}</p>
 
                 <div className="space-y-1.5">
-                  <div className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
+                  <div className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
                     {t.errorChecklistLabel}
                   </div>
-                  <ul className="list-disc pl-5 space-y-1 text-xs sm:text-sm text-slate-700">
+                  <ul className="list-disc pl-5 space-y-1 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
                     {err.checklist[lang].map((item, idx) => (
                       <li key={idx}>{item}</li>
                     ))}
@@ -354,10 +354,10 @@ export const CommandRadar: React.FC<CommandRadarProps> = ({
                 </div>
 
                 {err.avoidCommand && (
-                  <div className="pt-2 border-t border-slate-100 flex items-center gap-2 text-xs text-amber-800">
-                    <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
+                  <div className="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center gap-2 text-xs text-amber-800 dark:text-amber-300">
+                    <AlertTriangle className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
                     <span>{t.errorAvoidLabel}</span>
-                    <code className="font-mono bg-amber-50 px-2 py-0.5 rounded">
+                    <code className="font-mono bg-amber-50 dark:bg-amber-950/60 px-2 py-0.5 rounded">
                       {err.avoidCommand}
                     </code>
                   </div>
@@ -376,16 +376,16 @@ export const CommandRadar: React.FC<CommandRadarProps> = ({
             return (
               <div
                 key={tpl.id}
-                className="rounded-2xl bg-white border border-slate-200/80 p-5 shadow-xs space-y-3 flex flex-col justify-between"
+                className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-5 shadow-xs space-y-3 flex flex-col justify-between"
               >
                 <div className="space-y-2">
                   <div className="flex items-center justify-between gap-2">
-                    <code className="text-sm font-bold font-mono text-[#0F764A] bg-emerald-50 px-2.5 py-1 rounded-lg">
+                    <code className="text-sm font-bold font-mono text-[#0F764A] dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-2.5 py-1 rounded-lg">
                       {tpl.filename}
                     </code>
                     <button
                       onClick={() => handleCopy(tpl.id, tpl.content)}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-xs font-medium text-slate-700 cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-medium text-slate-700 dark:text-slate-200 cursor-pointer"
                     >
                       {isCopied ? (
                         <>
@@ -401,10 +401,10 @@ export const CommandRadar: React.FC<CommandRadarProps> = ({
                     </button>
                   </div>
 
-                  <h3 className="text-sm font-semibold text-slate-900">
+                  <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                     {tpl.title[lang]}
                   </h3>
-                  <p className="text-xs text-slate-600">{tpl.description[lang]}</p>
+                  <p className="text-xs text-slate-600 dark:text-slate-400">{tpl.description[lang]}</p>
 
                   <pre className="rounded-xl bg-slate-900 text-slate-200 p-3.5 text-xs font-mono overflow-x-auto max-h-56">
                     {tpl.content}

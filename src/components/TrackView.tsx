@@ -143,7 +143,7 @@ export const TrackView: React.FC<TrackViewProps> = ({
                     <div
                       key={mod.id}
                       className={`h-2 rounded-full transition-colors ${
-                        st !== 'not_started' ? 'bg-[#16A34A]' : 'bg-slate-200'
+                        st !== 'not_started' ? 'bg-[#16A34A]' : 'bg-slate-200 dark:bg-slate-700'
                       }`}
                     />
                   );
@@ -215,15 +215,15 @@ export const TrackView: React.FC<TrackViewProps> = ({
                   </button>
 
                   {isExpanded && (
-                    <div className="px-5 pb-5 pt-1 pl-15 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-slate-50/50">
+                    <div className="px-5 pb-5 pt-3 pl-15 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-slate-50/70 dark:bg-slate-800/50 border-t border-slate-100 dark:border-slate-800">
                       <div className="space-y-1.5">
-                        <p className="text-sm text-slate-600">{mod.summary[lang]}</p>
+                        <p className="text-sm text-slate-600 dark:text-slate-300">{mod.summary[lang]}</p>
                         {mod.commandsCovered.length > 0 && (
                           <div className="flex flex-wrap gap-1.5">
                             {mod.commandsCovered.map((cmd) => (
                               <code
                                 key={cmd}
-                                className="text-[11px] font-mono px-2 py-0.5 rounded bg-white border border-slate-200 text-slate-700"
+                                className="text-[11px] font-mono px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200"
                               >
                                 {cmd}
                               </code>

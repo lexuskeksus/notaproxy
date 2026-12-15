@@ -117,14 +117,14 @@ export const DiagnosticsView: React.FC<DiagnosticsViewProps> = ({
         <div className="space-y-2.5">
           {current.options.map((opt) => {
             const isSelected = selectedId === opt.id;
-            let cls = 'border-slate-200 bg-white hover:bg-slate-50 text-slate-800';
+            let cls = 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100';
             if (selectedId) {
               if (opt.isCorrect) {
-                cls = 'border-emerald-400 bg-emerald-50 text-[#0F764A]';
+                cls = 'border-emerald-400 dark:border-emerald-600 bg-emerald-50 dark:bg-emerald-950/60 text-[#0F764A] dark:text-emerald-300';
               } else if (isSelected) {
-                cls = 'border-rose-300 bg-rose-50 text-rose-800';
+                cls = 'border-rose-300 dark:border-rose-700 bg-rose-50 dark:bg-rose-950/60 text-rose-800 dark:text-rose-300';
               } else {
-                cls = 'border-slate-100 bg-slate-50 text-slate-400';
+                cls = 'border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40 text-slate-400 dark:text-slate-500';
               }
             }
 
@@ -143,7 +143,7 @@ export const DiagnosticsView: React.FC<DiagnosticsViewProps> = ({
 
         {selectedId && (
           <div className="pt-2 space-y-3">
-            <div className="rounded-xl bg-slate-50 border border-slate-200 px-4 py-3 text-xs sm:text-sm text-slate-700">
+            <div className="rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-4 py-3 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
               {current.explanation[lang]}
             </div>
             <div className="flex justify-end">

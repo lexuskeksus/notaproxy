@@ -129,16 +129,16 @@ export const ModuleTrainer: React.FC<ModuleTrainerProps> = ({
 
   if (finished) {
     return (
-      <div className="max-w-2xl mx-auto rounded-2xl bg-white border border-emerald-200 p-8 text-center space-y-5 shadow-sm">
-        <div className="w-14 h-14 rounded-2xl bg-emerald-50 text-[#0F764A] flex items-center justify-center mx-auto">
+      <div className="max-w-2xl mx-auto rounded-2xl bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-800 p-8 text-center space-y-5 shadow-sm">
+        <div className="w-14 h-14 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 text-[#0F764A] dark:text-emerald-400 flex items-center justify-center mx-auto">
           <CheckCircle2 className="w-8 h-8" />
         </div>
-        <h2 className="text-2xl font-bold text-slate-900">{t.moduleCompletedTitle}</h2>
-        <p className="text-sm text-slate-600 leading-relaxed">{t.moduleCompletedDesc}</p>
+        <h2 className="text-2xl font-bold text-slate-900 dark:text-slate-100">{t.moduleCompletedTitle}</h2>
+        <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">{t.moduleCompletedDesc}</p>
         <div className="flex flex-wrap items-center justify-center gap-3">
           <button
             onClick={onBackToTrack}
-            className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 font-medium px-5 py-2.5 text-sm transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 font-medium px-5 py-2.5 text-sm transition-colors cursor-pointer"
           >
             {t.backToTrack}
           </button>
@@ -160,12 +160,12 @@ export const ModuleTrainer: React.FC<ModuleTrainerProps> = ({
       <div className="flex items-center justify-between gap-4">
         <button
           onClick={onBackToTrack}
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-slate-900 cursor-pointer"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" />
           {track.meta.title[lang]} · {t.backToTrack}
         </button>
-        <span className="text-xs font-medium px-3 py-1 rounded-full bg-emerald-50 text-[#0F764A]">
+        <span className="text-xs font-medium px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-[#0F764A] dark:text-emerald-400">
           {t.stepLabel} {stepIdx + 1} / {module.steps.length}
         </span>
       </div>
@@ -233,7 +233,7 @@ export const ModuleTrainer: React.FC<ModuleTrainerProps> = ({
           <p className="text-base font-medium text-slate-900 dark:text-slate-100">{currentStep.prompt[lang]}</p>
 
           {showHint && 'hint' in currentStep && (
-            <div className="rounded-xl bg-slate-50 border border-slate-200 px-4 py-2.5 text-xs text-slate-700">
+            <div className="rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-4 py-2.5 text-xs text-slate-700 dark:text-slate-300">
               <strong>{t.hintLabel}:</strong> {currentStep.hint[lang]}
             </div>
           )}
@@ -250,11 +250,11 @@ export const ModuleTrainer: React.FC<ModuleTrainerProps> = ({
                 {currentStep.options.map((opt) => {
                   const isSelected = selectedOptionId === opt.id;
                   let btnStyle =
-                    'border-slate-200 bg-white hover:bg-slate-50 text-slate-800';
+                    'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100';
                   if (isSelected) {
                     btnStyle = opt.isCorrect
-                      ? 'border-emerald-400 bg-emerald-50 text-[#0F764A]'
-                      : 'border-rose-300 bg-rose-50 text-rose-800';
+                      ? 'border-emerald-400 dark:border-emerald-600 bg-emerald-50 dark:bg-emerald-950/60 text-[#0F764A] dark:text-emerald-300'
+                      : 'border-rose-300 dark:border-rose-700 bg-rose-50 dark:bg-rose-950/60 text-rose-800 dark:text-rose-300';
                   }
 
                   return (
@@ -266,7 +266,7 @@ export const ModuleTrainer: React.FC<ModuleTrainerProps> = ({
                         {opt.label[lang]}
                       </button>
                       {isSelected && (
-                        <p className="text-xs px-2 text-slate-600">{opt.explanation[lang]}</p>
+                        <p className="text-xs px-2 text-slate-600 dark:text-slate-400">{opt.explanation[lang]}</p>
                       )}
                     </div>
                   );
@@ -300,7 +300,7 @@ export const ModuleTrainer: React.FC<ModuleTrainerProps> = ({
                     key={`${tok}-${i}`}
                     disabled={stepPassed}
                     onClick={() => setBuilderTokens((prev) => [...prev, tok])}
-                    className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 text-xs font-mono text-slate-800 transition-colors cursor-pointer disabled:opacity-50"
+                    className="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-emerald-50 dark:hover:bg-emerald-950/50 border border-slate-200 dark:border-slate-700 hover:border-emerald-300 dark:hover:border-emerald-700 text-xs font-mono text-slate-800 dark:text-slate-200 transition-colors cursor-pointer disabled:opacity-50"
                   >
                     {tok}
                   </button>
@@ -320,7 +320,7 @@ export const ModuleTrainer: React.FC<ModuleTrainerProps> = ({
                       setBuilderTokens([]);
                       setFeedbackError(null);
                     }}
-                    className="inline-flex items-center gap-1 rounded-xl border border-slate-200 px-3 py-2 text-xs text-slate-600 hover:bg-slate-50 cursor-pointer"
+                    className="inline-flex items-center gap-1 rounded-xl border border-slate-200 dark:border-slate-700 px-3 py-2 text-xs text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer"
                   >
                     <RotateCcw className="w-3.5 h-3.5" />
                     {t.clearTokens}
@@ -329,7 +329,7 @@ export const ModuleTrainer: React.FC<ModuleTrainerProps> = ({
               )}
 
               {stepPassed && (
-                <div className="rounded-xl bg-emerald-50 border border-emerald-200 px-4 py-3 text-sm text-[#0F764A]">
+                <div className="rounded-xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 px-4 py-3 text-sm text-[#0F764A] dark:text-emerald-300">
                   <strong>{t.correctAnswer}</strong> {currentStep.explanation[lang]}
                 </div>
               )}
@@ -372,7 +372,7 @@ export const ModuleTrainer: React.FC<ModuleTrainerProps> = ({
               </div>
 
               {stepPassed && (
-                <div className="rounded-xl bg-emerald-50 border border-emerald-200 px-4 py-3 text-sm text-[#0F764A]">
+                <div className="rounded-xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 px-4 py-3 text-sm text-[#0F764A] dark:text-emerald-300">
                   <strong>{t.correctAnswer}</strong> {currentStep.explanation[lang]}
                 </div>
               )}
