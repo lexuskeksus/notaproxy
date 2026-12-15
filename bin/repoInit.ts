@@ -3,15 +3,22 @@ import path from 'node:path';
 
 export interface InitActionResult {
   file: string;
-  status: 'created' | 'skipped';
+  status: 'created' | 'updated' | 'skipped';
 }
 
-const DEFAULT_AGENTS_MD = `# Agent Rules
+const GUARDRAILS_START = '<!-- notaproxy:guardrails:start -->';
+const GUARDRAILS_END = '<!-- notaproxy:guardrails:end -->';
 
-## Safety Boundaries
+const GUARDRAILS_BLOCK = `${GUARDRAILS_START}
+## NotAProxy Safety Guardrails
 - NEVER read, commit, or print \`.env\`, private keys, or API tokens.
 - NEVER run destructive Git commands (\`git reset --hard\`, \`git push --force\`, \`git clean -fd\`) without explicit approval.
 - NEVER disable TLS/SSL checks (\`strict-ssl false\`, \`sslVerify false\`, \`chmod 777\`).
+${GUARDRAILS_END}`;
+
+const DEFAULT_AGENTS_MD = `# Agent Rules
+
+${GUARDRAILS_BLOCK}
 
 ## Workflow
 - Work in small focused steps and verify with tests/build before finishing.
@@ -53,13 +60,29 @@ export function initRepository(
   options: { withHook?: boolean; force?: boolean } = {}
 ): InitActionResult[] {
   const results: InitActionResult[] = [];
-  const files: { name: string; content: string }[] = [
-    { name: 'AGENTS.md', content: DEFAULT_AGENTS_MD },
+
+  // Handle AGENTS.md idempotently: create if missing, append guardrails if existing without marker
+  const agentsPath = path.join(targetDir, 'AGENTS.md');
+  if (!fs.existsSync(agentsPath) || options.force) {
+    fs.writeFileSync(agentsPath, DEFAULT_AGENTS_MD, 'utf-8');
+    results.push({ file: 'AGENTS.md', status: 'created' });
+  } else {
+    const existing = fs.readFileSync(agentsPath, 'utf-8');
+    if (existing.includes(GUARDRAILS_START)) {
+      results.push({ file: 'AGENTS.md', status: 'skipped' });
+    } else {
+      const separator = existing.endsWith('\n') ? '\n' : '\n\n';
+      fs.writeFileSync(agentsPath, `${existing}${separator}${GUARDRAILS_BLOCK}\n`, 'utf-8');
+      results.push({ file: 'AGENTS.md', status: 'updated' });
+    }
+  }
+
+  const ignoreFiles: { name: string; content: string }[] = [
     { name: '.cursorignore', content: DEFAULT_CURSORIGNORE },
     { name: '.gitignore', content: DEFAULT_GITIGNORE },
   ];
 
-  for (const f of files) {
+  for (const f of ignoreFiles) {
     const fullPath = path.join(targetDir, f.name);
     if (fs.existsSync(fullPath) && !options.force) {
       results.push({ file: f.name, status: 'skipped' });

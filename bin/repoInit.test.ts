@@ -19,4 +19,21 @@ describe('initRepository', () => {
 
     fs.rmSync(tmp, { recursive: true, force: true });
   });
+
+  it('appends guardrails idempotently to an existing AGENTS.md without overwriting user rules', () => {
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'notaproxy-init-merge-'));
+    fs.writeFileSync(path.join(tmp, 'AGENTS.md'), '# My Custom Rules\n- Use pnpm\n');
+
+    const first = initRepository(tmp);
+    expect(first.find((r) => r.file === 'AGENTS.md')?.status).toBe('updated');
+    const merged = fs.readFileSync(path.join(tmp, 'AGENTS.md'), 'utf-8');
+    expect(merged).toContain('# My Custom Rules');
+    expect(merged).toContain('<!-- notaproxy:guardrails:start -->');
+
+    // Second run must skip cleanly without duplicating
+    const second = initRepository(tmp);
+    expect(second.find((r) => r.file === 'AGENTS.md')?.status).toBe('skipped');
+
+    fs.rmSync(tmp, { recursive: true, force: true });
+  });
 });

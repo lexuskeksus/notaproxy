@@ -203,7 +203,10 @@ npm run build`}
 {`git clone https://github.com/lexuskeksus/notaproxy.git
 cd notaproxy
 # Add or edit tracks in content/tracks/
-docker compose up -d --build`}
+docker compose up -d --build
+
+# Or protect any existing repo with safe AI guardrails (appends to AGENTS.md):
+npm run cli -- init --hook`}
         </pre>
       </section>
 
