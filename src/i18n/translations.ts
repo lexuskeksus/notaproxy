@@ -120,6 +120,9 @@ export const translations = {
     aboutOpenRepo: 'Открыть репозиторий на GitHub',
     aboutCompanyTitle: 'Быстрый запуск внутри компании (за 3 минуты)',
     aboutCompanyDesc: 'Хотите использовать движок для онбординга или внутренних регламентов (логистика, DevOps, поддержка)? Достаточно склонировать репозиторий, заменить папку content/tracks/ и поднять один Docker-контейнер:',
+    builderTitle: 'Визуальный конструктор модуля (без знания кода)',
+    builderDesc: 'Заполни поля ниже — получишь готовый JSON-файл для нового урока в своём треке или Pull Request.',
+    builderDownload: 'Скачать JSON',
   },
   en: {
     brandSubtitle: 'Engineering Simulator',
@@ -240,6 +243,9 @@ export const translations = {
     aboutOpenRepo: 'Open GitHub Repository',
     aboutCompanyTitle: 'Self-Host for Your Company in 3 Minutes',
     aboutCompanyDesc: 'Want to use NotAProxy for internal onboarding or engineering playbooks? Clone the repo, swap content/tracks/ with your own JSON modules, and run one Docker command:',
+    builderTitle: 'Visual Module Builder (No-Code)',
+    builderDesc: 'Fill in the fields below to generate a schema-valid JSON module for your own track or a Pull Request.',
+    builderDownload: 'Download JSON',
   },
 } as const;
 

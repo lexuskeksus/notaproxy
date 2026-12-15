@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import type { Language } from '@/types/content';
 import { getT } from '@/i18n/translations';
+import { ModuleBuilder } from './ModuleBuilder';
 
 interface AboutPageProps {
   lang: Language;
@@ -205,6 +206,8 @@ cd notaproxy
 docker compose up -d --build`}
         </pre>
       </section>
+
+      <ModuleBuilder lang={lang} />
     </div>
   );
 };

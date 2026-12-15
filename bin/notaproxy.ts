@@ -2,6 +2,7 @@
 import path from 'node:path';
 import { analyzeCommand } from '../src/utils/commandAnalyzer';
 import { auditRepository } from './repoAuditor';
+import { initRepository } from './repoInit';
 
 const [, , subcommand, ...args] = process.argv;
 
@@ -10,13 +11,27 @@ function printHelp(): void {
 NotAProxy CLI — Stop being a meat proxy.
 
 Usage:
-  notaproxy audit [path]        Audit repository for vibe-coding safety (.gitignore, .cursorignore, AGENTS.md, .dockerignore)
-  notaproxy check "<command>"   Analyze a terminal command for dangerous flags before running it
+  notaproxy init [--hook] [--force]   Create AGENTS.md, .cursorignore, .gitignore (and optional pre-commit hook)
+  notaproxy audit [path]              Audit repository for vibe-coding safety
+  notaproxy check "<command>"         Analyze a terminal command for dangerous flags before running it
 `);
 }
 
 if (!subcommand || subcommand === 'help' || subcommand === '--help' || subcommand === '-h') {
   printHelp();
+  process.exit(0);
+}
+
+if (subcommand === 'init') {
+  const withHook = args.includes('--hook');
+  const force = args.includes('--force');
+  const targetDir = process.cwd();
+  console.log(`\nNotAProxy Init: ${targetDir}\n`);
+  const results = initRepository(targetDir, { withHook, force });
+  for (const item of results) {
+    console.log(`[${item.status.toUpperCase()}] ${item.file}`);
+  }
+  console.log('');
   process.exit(0);
 }
 
