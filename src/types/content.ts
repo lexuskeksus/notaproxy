@@ -77,7 +77,38 @@ export interface DockerSimState {
   volumes?: string[];
 }
 
-export type SimulatorState = GitSimState | DockerSimState;
+export interface LinuxSimState {
+  kind: 'linux';
+  cwd: string;
+  files: { name: string; perms: string; size: string }[];
+  services?: { name: string; status: 'active' | 'failed' | 'stopped' }[];
+}
+
+export interface NetworkSimState {
+  kind: 'network';
+  host: string;
+  ports: { port: number; service: string; state: 'open' | 'closed' | 'filtered' }[];
+  dnsRecord?: string;
+}
+
+export type SimulatorState = GitSimState | DockerSimState | LinuxSimState | NetworkSimState;
+
+export interface RadarErrorEntry {
+  id: string;
+  errorText: string;
+  category: 'git' | 'docker' | 'linux' | 'network' | 'packages';
+  meaning: LocalizedText;
+  checklist: LocalizedList;
+  avoidCommand?: string;
+}
+
+export interface ConfigTemplateEntry {
+  id: string;
+  filename: string;
+  title: LocalizedText;
+  description: LocalizedText;
+  content: string;
+}
 
 export interface ConsequenceOption {
   id: string;
@@ -107,7 +138,7 @@ export interface BuilderStep {
 export interface TerminalStep {
   id: string;
   type: 'terminal';
-  simulator: 'git' | 'docker';
+  simulator: 'git' | 'docker' | 'linux' | 'network';
   prompt: LocalizedText;
   hint: LocalizedText;
   initialState: SimulatorState;

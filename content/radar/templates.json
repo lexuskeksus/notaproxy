@@ -1,0 +1,54 @@
+[
+  {
+    "id": "tpl-agents-md",
+    "filename": "AGENTS.md",
+    "title": {
+      "ru": "Безопасные правила для ИИ-агентов",
+      "en": "Safe Guardrails for AI Agents"
+    },
+    "description": {
+      "ru": "Положи в корень репозитория, чтобы Cursor, Windsurf и агенты не ломали main и не трогали секреты.",
+      "en": "Drop in your repo root so AI coding agents don't touch secrets or run destructive commands."
+    },
+    "content": "# Agent Rules\n\n## Safety Boundaries\n- NEVER read, commit, or print `.env`, private keys, or API tokens.\n- NEVER run destructive Git commands (`git reset --hard`, `git push --force`, `git clean -fd`) without explicit user approval.\n- NEVER disable security checks (`strict-ssl false`, `sslVerify false`, `chmod 777`).\n\n## Workflow\n- Work on small, focused changes and verify with tests/build before finishing.\n- Run project checks before reporting done:\n  - `npm test`\n  - `npm run build`\n"
+  },
+  {
+    "id": "tpl-cursorignore",
+    "filename": ".cursorignore",
+    "title": {
+      "ru": "Изоляция секретов от контекста ИИ",
+      "en": "Keep Secrets Out of AI Context"
+    },
+    "description": {
+      "ru": "Запрещает ИИ-IDE читать .env, ключи и огромные папки сборки.",
+      "en": "Prevents AI IDEs from indexing .env files, keys, and build artifacts."
+    },
+    "content": ".env\n.env.*\n!.env.example\n*.pem\n*.key\nid_rsa*\nid_ed25519*\nnode_modules/\ndist/\n.venv/\n"
+  },
+  {
+    "id": "tpl-gitignore",
+    "filename": ".gitignore",
+    "title": {
+      "ru": "Базовый .gitignore (Node + Python + Env)",
+      "en": "Baseline .gitignore (Node + Python + Env)"
+    },
+    "description": {
+      "ru": "Защищает репозиторий от случайного коммита секретов, node_modules и venv.",
+      "en": "Protects your Git repo from accidentally committing secrets, node_modules, or venv."
+    },
+    "content": "# Secrets\n.env\n.env.*\n!.env.example\n*.pem\n*.key\n\n# Node\nnode_modules/\ndist/\nbuild/\n\n# Python\n.venv/\nvenv/\n__pycache__/\n*.pyc\n\n# OS\n.DS_Store\nThumbs.db\n"
+  },
+  {
+    "id": "tpl-dockerignore",
+    "filename": ".dockerignore",
+    "title": {
+      "ru": "Чистый .dockerignore для быстрых сборок",
+      "en": "Clean .dockerignore for Fast Builds"
+    },
+    "description": {
+      "ru": "Не даёт Docker-сборке копировать .git, секреты .env и локальные зависимости.",
+      "en": "Keeps .git, .env secrets, and local dependencies out of your Docker build context."
+    },
+    "content": ".git\n.gitignore\n.env\n.env.*\nnode_modules\ndist\n.venv\nvenv\n*.log\n"
+  }
+]

@@ -48,6 +48,47 @@
         "ru": "Всегда разрешай 22 (и 80/443 при необходимости) ДО включения файрвола.",
         "en": "Always allow 22 (and 80/443) BEFORE enabling the firewall."
       }
+    },
+    {
+      "id": "net-8-step-2",
+      "type": "terminal",
+      "simulator": "network",
+      "prompt": {
+        "ru": "Сейчас на VPS открыт порт 443, но порт 80 (HTTP) закрыт. Разреши порт 80 в UFW (ufw allow 80).",
+        "en": "Port 443 is open on your VPS, but port 80 (HTTP) is closed. Allow port 80 in UFW (ufw allow 80)."
+      },
+      "hint": {
+        "ru": "Формула: ufw allow <порт>",
+        "en": "Pattern: ufw allow <port>"
+      },
+      "initialState": {
+        "kind": "network",
+        "host": "notaproxy.site",
+        "dnsRecord": "185.12.34.56",
+        "ports": [
+          { "port": 22, "service": "SSH", "state": "open" },
+          { "port": 80, "service": "HTTP", "state": "closed" },
+          { "port": 443, "service": "HTTPS", "state": "open" },
+          { "port": 5432, "service": "PostgreSQL", "state": "filtered" }
+        ]
+      },
+      "acceptedCommands": ["ufw allow 80", "sudo ufw allow 80", "ufw allow 80/tcp"],
+      "terminalOutput": "Rule added\nRule added (v6)",
+      "resultingState": {
+        "kind": "network",
+        "host": "notaproxy.site",
+        "dnsRecord": "185.12.34.56",
+        "ports": [
+          { "port": 22, "service": "SSH", "state": "open" },
+          { "port": 80, "service": "HTTP", "state": "open" },
+          { "port": 443, "service": "HTTPS", "state": "open" },
+          { "port": 5432, "service": "PostgreSQL", "state": "filtered" }
+        ]
+      },
+      "explanation": {
+        "ru": "Порт 80 открыт, а PostgreSQL (5432) по-прежнему надёжно закрыт от внешнего мира.",
+        "en": "Port 80 is now open while PostgreSQL (5432) remains safely shielded."
+      }
     }
   ]
 }

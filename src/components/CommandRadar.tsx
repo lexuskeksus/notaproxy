@@ -3,30 +3,49 @@ import {
   AlertOctagon,
   AlertTriangle,
   ArrowLeft,
+  Bug,
+  Check,
   CheckCircle2,
+  Copy,
+  FileCode2,
   Radar,
   Search,
   ShieldCheck,
 } from 'lucide-react';
-import type { Language, RadarCommandEntry, RadarRiskLevel } from '@/types/content';
+import type {
+  ConfigTemplateEntry,
+  Language,
+  RadarCommandEntry,
+  RadarErrorEntry,
+  RadarRiskLevel,
+} from '@/types/content';
 import { getT } from '@/i18n/translations';
 
 interface CommandRadarProps {
   commands: RadarCommandEntry[];
+  errors: RadarErrorEntry[];
+  templates: ConfigTemplateEntry[];
   lang: Language;
   onBackDashboard: () => void;
 }
 
+type RadarTab = 'commands' | 'errors' | 'templates';
+
 export const CommandRadar: React.FC<CommandRadarProps> = ({
   commands,
+  errors,
+  templates,
   lang,
   onBackDashboard,
 }) => {
   const t = getT(lang);
+  const [tab, setTab] = useState<RadarTab>('commands');
   const [query, setQuery] = useState('');
+  const [errorQuery, setErrorQuery] = useState('');
   const [riskFilter, setRiskFilter] = useState<'all' | RadarRiskLevel>('all');
+  const [copiedId, setCopiedId] = useState<string | null>(null);
 
-  const filtered = useMemo(() => {
+  const filteredCommands = useMemo(() => {
     const q = query.trim().toLowerCase();
     return commands.filter((entry) => {
       if (riskFilter !== 'all' && entry.risk !== riskFilter) return false;
@@ -41,10 +60,35 @@ export const CommandRadar: React.FC<CommandRadarProps> = ({
         .join(' ')
         .toLowerCase();
 
-      // Match either substring or if user pasted a full command containing entry.command
       return haystack.includes(q) || q.includes(entry.command.toLowerCase());
     });
   }, [commands, query, riskFilter, lang]);
+
+  const filteredErrors = useMemo(() => {
+    const q = errorQuery.trim().toLowerCase();
+    if (!q) return errors;
+    return errors.filter((err) => {
+      const haystack = [
+        err.errorText,
+        err.meaning[lang],
+        err.category,
+        ...err.checklist[lang],
+      ]
+        .join(' ')
+        .toLowerCase();
+      return haystack.includes(q) || q.includes(err.errorText.toLowerCase());
+    });
+  }, [errors, errorQuery, lang]);
+
+  const handleCopy = async (id: string, content: string) => {
+    try {
+      await navigator.clipboard.writeText(content);
+      setCopiedId(id);
+      setTimeout(() => setCopiedId((prev) => (prev === id ? null : prev)), 2000);
+    } catch {
+      // Clipboard fallback ignored
+    }
+  };
 
   const riskBadge = (risk: RadarRiskLevel) => {
     switch (risk) {
@@ -92,90 +136,237 @@ export const CommandRadar: React.FC<CommandRadarProps> = ({
         </button>
       </div>
 
-      {/* Search & Filter */}
-      <div className="rounded-2xl bg-white border border-slate-200/80 p-4 shadow-xs space-y-3">
-        <div className="relative">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-          <input
-            type="text"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder={t.radarSearchPlaceholder}
-            className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-emerald-400 outline-none text-sm font-mono text-slate-900 placeholder:font-sans placeholder:text-slate-400"
-          />
-        </div>
-
-        <div className="flex flex-wrap gap-2">
-          {(['all', 'danger', 'caution', 'safe'] as const).map((lvl) => {
-            const active = riskFilter === lvl;
-            const labelMap = {
-              all: t.radarAllRisks,
-              danger: t.radarDanger,
-              caution: t.radarCaution,
-              safe: t.radarSafe,
-            };
-            return (
-              <button
-                key={lvl}
-                onClick={() => setRiskFilter(lvl)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${
-                  active
-                    ? 'bg-emerald-50 border-emerald-300 text-[#0F764A]'
-                    : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'
-                }`}
-              >
-                {labelMap[lvl]}
-              </button>
-            );
-          })}
-        </div>
+      {/* Mode Tabs */}
+      <div className="flex flex-wrap gap-2">
+        <button
+          onClick={() => setTab('commands')}
+          className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium border transition-colors cursor-pointer ${
+            tab === 'commands'
+              ? 'bg-emerald-50 border-emerald-300 text-[#0F764A]'
+              : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
+          }`}
+        >
+          <Radar className="w-4 h-4" />
+          {t.radarTabCommands}
+        </button>
+        <button
+          onClick={() => setTab('errors')}
+          className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium border transition-colors cursor-pointer ${
+            tab === 'errors'
+              ? 'bg-emerald-50 border-emerald-300 text-[#0F764A]'
+              : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
+          }`}
+        >
+          <Bug className="w-4 h-4" />
+          {t.radarTabErrors}
+        </button>
+        <button
+          onClick={() => setTab('templates')}
+          className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium border transition-colors cursor-pointer ${
+            tab === 'templates'
+              ? 'bg-emerald-50 border-emerald-300 text-[#0F764A]'
+              : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
+          }`}
+        >
+          <FileCode2 className="w-4 h-4" />
+          {t.radarTabTemplates}
+        </button>
       </div>
 
-      {/* Results */}
-      {filtered.length === 0 ? (
-        <div className="rounded-2xl bg-white border border-slate-200 p-8 text-center text-sm text-slate-500">
-          {t.radarEmpty}
-        </div>
-      ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {filtered.map((entry) => {
-            const badge = riskBadge(entry.risk);
-            return (
-              <div
-                key={entry.id}
-                className="rounded-2xl bg-white border border-slate-200/80 p-5 shadow-xs space-y-3 flex flex-col justify-between"
-              >
-                <div className="space-y-2.5">
-                  <div className="flex items-start justify-between gap-2">
-                    <code className="px-2.5 py-1 rounded-lg bg-slate-900 text-emerald-300 text-xs sm:text-sm font-mono break-all">
-                      $ {entry.command}
-                    </code>
-                    <span
-                      className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full border text-xs font-medium shrink-0 ${badge.cls}`}
-                    >
-                      {badge.icon}
-                      {badge.label}
-                    </span>
-                  </div>
+      {/* TAB 1: Commands */}
+      {tab === 'commands' && (
+        <>
+          <div className="rounded-2xl bg-white border border-slate-200/80 p-4 shadow-xs space-y-3">
+            <div className="relative">
+              <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <input
+                type="text"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder={t.radarSearchPlaceholder}
+                className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-emerald-400 outline-none text-sm font-mono text-slate-900 placeholder:font-sans placeholder:text-slate-400"
+              />
+            </div>
 
-                  <p className="text-sm font-medium text-slate-900">
-                    {entry.summary[lang]}
-                  </p>
-                  <p className="text-xs text-slate-600 leading-relaxed">
-                    <strong className="text-slate-700">{t.radarWhyLabel}</strong>{' '}
-                    {entry.why[lang]}
-                  </p>
+            <div className="flex flex-wrap gap-2">
+              {(['all', 'danger', 'caution', 'safe'] as const).map((lvl) => {
+                const active = riskFilter === lvl;
+                const labelMap = {
+                  all: t.radarAllRisks,
+                  danger: t.radarDanger,
+                  caution: t.radarCaution,
+                  safe: t.radarSafe,
+                };
+                return (
+                  <button
+                    key={lvl}
+                    onClick={() => setRiskFilter(lvl)}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${
+                      active
+                        ? 'bg-emerald-50 border-emerald-300 text-[#0F764A]'
+                        : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'
+                    }`}
+                  >
+                    {labelMap[lvl]}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {filteredCommands.length === 0 ? (
+            <div className="rounded-2xl bg-white border border-slate-200 p-8 text-center text-sm text-slate-500">
+              {t.radarEmpty}
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {filteredCommands.map((entry) => {
+                const badge = riskBadge(entry.risk);
+                return (
+                  <div
+                    key={entry.id}
+                    className="rounded-2xl bg-white border border-slate-200/80 p-5 shadow-xs space-y-3 flex flex-col justify-between"
+                  >
+                    <div className="space-y-2.5">
+                      <div className="flex items-start justify-between gap-2">
+                        <code className="px-2.5 py-1 rounded-lg bg-slate-900 text-emerald-300 text-xs sm:text-sm font-mono break-all">
+                          $ {entry.command}
+                        </code>
+                        <span
+                          className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full border text-xs font-medium shrink-0 ${badge.cls}`}
+                        >
+                          {badge.icon}
+                          {badge.label}
+                        </span>
+                      </div>
+
+                      <p className="text-sm font-medium text-slate-900">
+                        {entry.summary[lang]}
+                      </p>
+                      <p className="text-xs text-slate-600 leading-relaxed">
+                        <strong className="text-slate-700">{t.radarWhyLabel}</strong>{' '}
+                        {entry.why[lang]}
+                      </p>
+                    </div>
+
+                    {entry.saferAlternative && (
+                      <div className="pt-2 border-t border-slate-100 flex items-center gap-2 text-xs">
+                        <ShieldCheck className="w-4 h-4 text-[#0F764A] shrink-0" />
+                        <span className="text-slate-500">{t.radarSaferLabel}</span>
+                        <code className="font-mono text-[#0F764A] bg-emerald-50 px-2 py-0.5 rounded">
+                          {entry.saferAlternative}
+                        </code>
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </>
+      )}
+
+      {/* TAB 2: Error Decoder */}
+      {tab === 'errors' && (
+        <div className="space-y-4">
+          <div className="rounded-2xl bg-white border border-slate-200/80 p-4 shadow-xs">
+            <div className="relative">
+              <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <input
+                type="text"
+                value={errorQuery}
+                onChange={(e) => setErrorQuery(e.target.value)}
+                placeholder={t.errorSearchPlaceholder}
+                className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-emerald-400 outline-none text-sm font-mono text-slate-900 placeholder:font-sans placeholder:text-slate-400"
+              />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 gap-4">
+            {filteredErrors.map((err) => (
+              <div
+                key={err.id}
+                className="rounded-2xl bg-white border border-slate-200/80 p-5 shadow-xs space-y-3"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <code className="px-3 py-1 rounded-lg bg-rose-50 border border-rose-200 text-rose-800 text-xs sm:text-sm font-mono">
+                    {err.errorText}
+                  </code>
+                  <span className="text-xs uppercase font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600">
+                    {err.category}
+                  </span>
                 </div>
 
-                {entry.saferAlternative && (
-                  <div className="pt-2 border-t border-slate-100 flex items-center gap-2 text-xs">
-                    <ShieldCheck className="w-4 h-4 text-[#0F764A] shrink-0" />
-                    <span className="text-slate-500">{t.radarSaferLabel}</span>
-                    <code className="font-mono text-[#0F764A] bg-emerald-50 px-2 py-0.5 rounded">
-                      {entry.saferAlternative}
+                <p className="text-sm text-slate-800 font-medium">{err.meaning[lang]}</p>
+
+                <div className="space-y-1.5">
+                  <div className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
+                    {t.errorChecklistLabel}
+                  </div>
+                  <ul className="list-disc pl-5 space-y-1 text-xs sm:text-sm text-slate-700">
+                    {err.checklist[lang].map((item, idx) => (
+                      <li key={idx}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+
+                {err.avoidCommand && (
+                  <div className="pt-2 border-t border-slate-100 flex items-center gap-2 text-xs text-amber-800">
+                    <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
+                    <span>{t.errorAvoidLabel}</span>
+                    <code className="font-mono bg-amber-50 px-2 py-0.5 rounded">
+                      {err.avoidCommand}
                     </code>
                   </div>
                 )}
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* TAB 3: Safe Config Templates */}
+      {tab === 'templates' && (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {templates.map((tpl) => {
+            const isCopied = copiedId === tpl.id;
+            return (
+              <div
+                key={tpl.id}
+                className="rounded-2xl bg-white border border-slate-200/80 p-5 shadow-xs space-y-3 flex flex-col justify-between"
+              >
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <code className="text-sm font-bold font-mono text-[#0F764A] bg-emerald-50 px-2.5 py-1 rounded-lg">
+                      {tpl.filename}
+                    </code>
+                    <button
+                      onClick={() => handleCopy(tpl.id, tpl.content)}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-xs font-medium text-slate-700 cursor-pointer"
+                    >
+                      {isCopied ? (
+                        <>
+                          <Check className="w-3.5 h-3.5 text-[#0F764A]" />
+                          {t.copiedTemplate}
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="w-3.5 h-3.5" />
+                          {t.copyTemplate}
+                        </>
+                      )}
+                    </button>
+                  </div>
+
+                  <h3 className="text-sm font-semibold text-slate-900">
+                    {tpl.title[lang]}
+                  </h3>
+                  <p className="text-xs text-slate-600">{tpl.description[lang]}</p>
+
+                  <pre className="rounded-xl bg-slate-900 text-slate-200 p-3.5 text-xs font-mono overflow-x-auto max-h-56">
+                    {tpl.content}
+                  </pre>
+                </div>
               </div>
             );
           })}

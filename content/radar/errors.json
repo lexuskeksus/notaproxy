@@ -1,0 +1,149 @@
+[
+  {
+    "id": "err-eaddrinuse",
+    "errorText": "EADDRINUSE: address already in use",
+    "category": "linux",
+    "meaning": {
+      "ru": "Порт, на котором пытается запуститься твоё приложение (например, 3000 или 8080), уже занят другим процессом.",
+      "en": "The port your app is trying to bind (e.g. 3000 or 8080) is already held by another process."
+    },
+    "checklist": {
+      "ru": [
+        "Проверь, кто занимает порт: ss -tulpn | grep 3000 (или lsof -i :3000 на macOS).",
+        "Если это старый зависший процесс твоего проекта — заверши его по PID (kill <PID>).",
+        "Если на VPS там уже живёт другой проект — выдели новому приложению свободный порт."
+      ],
+      "en": [
+        "Find what owns the port: ss -tulpn | grep 3000 (or lsof -i :3000 on macOS).",
+        "If it's your old hung process, stop it by PID (kill <PID>).",
+        "If another project on the VPS uses that port, assign a different port to the new app."
+      ]
+    },
+    "avoidCommand": "sudo killall -9 node"
+  },
+  {
+    "id": "err-502-gateway",
+    "errorText": "502 Bad Gateway (nginx)",
+    "category": "network",
+    "meaning": {
+      "ru": "Сам Nginx работает и принял запрос, но приложение/контейнер за ним не отвечает или упало.",
+      "en": "Nginx is running and received the request, but the backend app/container behind it is down or unreachable."
+    },
+    "checklist": {
+      "ru": [
+        "Проверь, жив ли контейнер приложения: docker ps -a.",
+        "Посмотри логи приложения: docker logs <имя_контейнера>.",
+        "Убедись, что порт в proxy_pass в Nginx совпадает с реальным портом приложения, и приложение слушает 0.0.0.0."
+      ],
+      "en": [
+        "Check if the app container is running: docker ps -a.",
+        "Inspect app logs: docker logs <container_name>.",
+        "Verify proxy_pass port in Nginx matches the app's actual port and it binds to 0.0.0.0."
+      ]
+    },
+    "avoidCommand": "systemctl restart nginx"
+  },
+  {
+    "id": "err-cors",
+    "errorText": "Access to fetch blocked by CORS policy",
+    "category": "network",
+    "meaning": {
+      "ru": "Браузер заблокировал ответ от API, потому что сервер не прислал заголовок Access-Control-Allow-Origin для твоего домена.",
+      "en": "The browser blocked the API response because the server didn't return Access-Control-Allow-Origin for your origin."
+    },
+    "checklist": {
+      "ru": [
+        "Помни: CORS проверяется браузером, а настраивается на СЕРВЕРЕ (в бэкенде или Nginx).",
+        "Добавь URL фронтенда (например, https://notaproxy.site) в белый список CORS на бэкенде.",
+        "Проверь, что сервер отвечает 200/204 на preflight-запрос OPTIONS."
+      ],
+      "en": [
+        "Remember: CORS is enforced by the browser, but configured on the SERVER (backend or Nginx).",
+        "Add your frontend URL to the backend's allowed origins.",
+        "Ensure the server responds 200/204 to OPTIONS preflight requests."
+      ]
+    },
+    "avoidCommand": "fetch(url, { mode: 'no-cors' })"
+  },
+  {
+    "id": "err-ssh-perm",
+    "errorText": "Permission denied (publickey)",
+    "category": "git",
+    "meaning": {
+      "ru": "GitHub или VPS отклонили подключение по SSH: ключ не найден, не добавлен в аккаунт или у файла ключа слишком открытые права.",
+      "en": "GitHub or your VPS rejected the SSH connection: key missing, not added to account, or file permissions are too open."
+    },
+    "checklist": {
+      "ru": [
+        "Проверь подключение к GitHub: ssh -T git@github.com.",
+        "Убедись, что права на приватный ключ строгие: chmod 600 ~/.ssh/id_ed25519.",
+        "Проверь, что в настройки GitHub добавлен именно ПУБЛИЧНЫЙ ключ (.pub)."
+      ],
+      "en": [
+        "Test GitHub SSH auth: ssh -T git@github.com.",
+        "Ensure strict permissions on the private key: chmod 600 ~/.ssh/id_ed25519.",
+        "Verify you uploaded the PUBLIC key (.pub) to GitHub settings."
+      ]
+    },
+    "avoidCommand": "chmod 777 ~/.ssh/id_ed25519"
+  },
+  {
+    "id": "err-econnrefused-db",
+    "errorText": "connect ECONNREFUSED 127.0.0.1:5432",
+    "category": "docker",
+    "meaning": {
+      "ru": "Приложение внутри Docker пытается подключиться к базе данных на localhost (127.0.0.1), то есть к самому себе.",
+      "en": "Your app inside Docker is trying to connect to a database on localhost (127.0.0.1)—which points to itself."
+    },
+    "checklist": {
+      "ru": [
+        "В docker-compose.yml замени localhost / 127.0.0.1 на имя сервиса базы (например, postgres:5432 или db:5432).",
+        "Убедись, что оба контейнера находятся в одной сети Compose."
+      ],
+      "en": [
+        "In docker-compose.yml, replace localhost / 127.0.0.1 with the database service name (e.g., postgres:5432).",
+        "Make sure both containers share the same Compose network."
+      ]
+    }
+  },
+  {
+    "id": "err-detached-head",
+    "errorText": "You are in 'detached HEAD' state",
+    "category": "git",
+    "meaning": {
+      "ru": "Ты переключился напрямую на хэш коммита, а не на ветку. Новые коммиты здесь не привязаны ни к одной ветке.",
+      "en": "You checked out a commit hash directly instead of a branch. New commits won't belong to any branch."
+    },
+    "checklist": {
+      "ru": [
+        "Если хочешь сохранить текущую точку и работать дальше — создай ветку прямо отсюда: git switch -c rescue-branch.",
+        "Если просто смотрел старый коммит — вернись на основную ветку: git switch main."
+      ],
+      "en": [
+        "To keep work from here, create a branch: git switch -c rescue-branch.",
+        "If you were just inspecting an old commit, return to main: git switch main."
+      ]
+    },
+    "avoidCommand": "git reset --hard"
+  },
+  {
+    "id": "err-externally-managed",
+    "errorText": "error: externally-managed-environment (pip)",
+    "category": "packages",
+    "meaning": {
+      "ru": "Современный Linux защищает системный Python от поломки через глобальный pip install.",
+      "en": "Modern Linux protects system Python from breaking via global pip install."
+    },
+    "checklist": {
+      "ru": [
+        "Создай виртуальное окружение внутри проекта: python3 -m venv .venv.",
+        "Активируй его: source .venv/bin/activate и ставь пакеты уже туда."
+      ],
+      "en": [
+        "Create a project virtual environment: python3 -m venv .venv.",
+        "Activate it with source .venv/bin/activate and install packages inside."
+      ]
+    },
+    "avoidCommand": "pip install --break-system-packages"
+  }
+]

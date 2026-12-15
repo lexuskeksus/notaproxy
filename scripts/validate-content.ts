@@ -2,14 +2,18 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { z } from 'zod';
 import {
+  ConfigTemplateEntrySchema,
   DiagnosticQuestionSchema,
   ModuleContentSchema,
   RadarCommandEntrySchema,
+  RadarErrorEntrySchema,
   TrackMetaSchema,
 } from '../src/schemas/contentSchema';
 
 const TRACKS_DIR = path.resolve(process.cwd(), 'content/tracks');
 const RADAR_FILE = path.resolve(process.cwd(), 'content/radar/commands.json');
+const ERRORS_FILE = path.resolve(process.cwd(), 'content/radar/errors.json');
+const TEMPLATES_FILE = path.resolve(process.cwd(), 'content/radar/templates.json');
 
 function readJson(filePath: string): unknown {
   const raw = fs.readFileSync(filePath, 'utf-8');
@@ -109,12 +113,34 @@ function validateAll(): void {
     }
   }
 
+  let errorCount = 0;
+  if (fs.existsSync(ERRORS_FILE)) {
+    const parsedErrors = z.array(RadarErrorEntrySchema).safeParse(readJson(ERRORS_FILE));
+    if (!parsedErrors.success) {
+      console.error('Invalid content/radar/errors.json:', parsedErrors.error.format());
+      hasErrors = true;
+    } else {
+      errorCount = parsedErrors.data.length;
+    }
+  }
+
+  let templateCount = 0;
+  if (fs.existsSync(TEMPLATES_FILE)) {
+    const parsedTemplates = z.array(ConfigTemplateEntrySchema).safeParse(readJson(TEMPLATES_FILE));
+    if (!parsedTemplates.success) {
+      console.error('Invalid content/radar/templates.json:', parsedTemplates.error.format());
+      hasErrors = true;
+    } else {
+      templateCount = parsedTemplates.data.length;
+    }
+  }
+
   if (hasErrors) {
     process.exit(1);
   }
 
   console.log(
-    `Content validation passed: ${trackDirs.length} tracks, ${totalModules} modules, ${totalQuestions} diagnostic questions, ${radarCount} radar commands.`
+    `Content validation passed: ${trackDirs.length} tracks, ${totalModules} modules, ${totalQuestions} diagnostic questions, ${radarCount} radar commands, ${errorCount} error guides, ${templateCount} templates.`
   );
 }
 

@@ -3,6 +3,7 @@ import {
   AlertTriangle,
   ArrowLeft,
   CheckCircle2,
+  ExternalLink,
   HelpCircle,
   Lightbulb,
   RotateCcw,
@@ -394,6 +395,20 @@ export const ModuleTrainer: React.FC<ModuleTrainerProps> = ({
           )}
         </div>
       )}
+
+      <div className="flex justify-end">
+        <a
+          href={`https://github.com/lexuskeksus/notaproxy/issues/new?title=${encodeURIComponent(
+            `[${track.meta.id}/${module.id}] `
+          )}`}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-[#0F764A] transition-colors"
+        >
+          <ExternalLink className="w-3.5 h-3.5" />
+          {t.suggestEdit}
+        </a>
+      </div>
     </div>
   );
 };

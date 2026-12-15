@@ -48,6 +48,41 @@
         "ru": "+x добавляет только право на выполнение, не открывая файл на запись посторонним.",
         "en": "+x grants execute permission cleanly without opening write access to others."
       }
+    },
+    {
+      "id": "lnx-4-step-2",
+      "type": "terminal",
+      "simulator": "linux",
+      "prompt": {
+        "ru": "Сделай файл deploy.sh исполняемым в терминале (chmod +x deploy.sh) и посмотри, как изменятся права.",
+        "en": "Make deploy.sh executable in the terminal (chmod +x deploy.sh) and watch its permissions update."
+      },
+      "hint": {
+        "ru": "Формула: chmod +x <имя_файла>",
+        "en": "Pattern: chmod +x <filename>"
+      },
+      "initialState": {
+        "kind": "linux",
+        "cwd": "/var/www/notaproxy",
+        "files": [
+          { "name": "deploy.sh", "perms": "-rw-r--r--", "size": "1.2KB" },
+          { "name": ".env", "perms": "-rw-------", "size": "240B" }
+        ]
+      },
+      "acceptedCommands": ["chmod +x deploy.sh"],
+      "terminalOutput": "permissions updated: deploy.sh -> -rwxr-xr-x",
+      "resultingState": {
+        "kind": "linux",
+        "cwd": "/var/www/notaproxy",
+        "files": [
+          { "name": "deploy.sh", "perms": "-rwxr-xr-x", "size": "1.2KB" },
+          { "name": ".env", "perms": "-rw-------", "size": "240B" }
+        ]
+      },
+      "explanation": {
+        "ru": "Отлично! Теперь у deploy.sh появились права x (-rwxr-xr-x), и его можно запускать через ./deploy.sh.",
+        "en": "Nice! deploy.sh now has execute permissions (-rwxr-xr-x) and can be run with ./deploy.sh."
+      }
     }
   ]
 }

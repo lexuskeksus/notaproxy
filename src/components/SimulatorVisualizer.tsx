@@ -1,5 +1,15 @@
 import React from 'react';
-import { Box, Container, FileCode, GitBranch, GitCommit, HardDrive } from 'lucide-react';
+import {
+  Box,
+  Container,
+  FileCode,
+  Folder,
+  GitBranch,
+  GitCommit,
+  Globe,
+  HardDrive,
+  Server,
+} from 'lucide-react';
 import type { Language, SimulatorState } from '@/types/content';
 import { getT } from '@/i18n/translations';
 
@@ -37,7 +47,6 @@ export const SimulatorVisualizer: React.FC<SimulatorVisualizerProps> = ({ state,
           </div>
         </div>
 
-        {/* Commits */}
         <div>
           <div className="text-xs font-medium text-slate-500 mb-2">{t.commitsLabel}</div>
           {state.commits.length === 0 ? (
@@ -60,7 +69,6 @@ export const SimulatorVisualizer: React.FC<SimulatorVisualizerProps> = ({ state,
           )}
         </div>
 
-        {/* Working Tree */}
         <div>
           <div className="flex items-center justify-between mb-2">
             <span className="text-xs font-medium text-slate-500">{t.workingTreeLabel}</span>
@@ -89,13 +97,111 @@ export const SimulatorVisualizer: React.FC<SimulatorVisualizerProps> = ({ state,
     );
   }
 
+  if (state.kind === 'linux') {
+    return (
+      <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-4">
+        <div className="flex items-center justify-between">
+          <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+            {t.visualStateTitle}
+          </span>
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-mono text-slate-800">
+            <Folder className="w-3.5 h-3.5 text-amber-600" />
+            {t.cwdLabel}: <strong className="text-[#0F764A]">{state.cwd}</strong>
+          </div>
+        </div>
+
+        <div>
+          <div className="text-xs font-medium text-slate-500 mb-2">{t.filesLabel}</div>
+          <div className="flex flex-wrap gap-2">
+            {state.files.map((f) => (
+              <div
+                key={f.name}
+                className="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-mono text-slate-800"
+              >
+                <span className="text-slate-400">{f.perms}</span>
+                <span className="font-semibold">{f.name}</span>
+                <span className="text-[11px] text-slate-400">{f.size}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {state.services && state.services.length > 0 && (
+          <div>
+            <div className="text-xs font-medium text-slate-500 mb-2">{t.servicesLabel}</div>
+            <div className="flex flex-wrap gap-2">
+              {state.services.map((s) => (
+                <div
+                  key={s.name}
+                  className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-xs font-mono ${
+                    s.status === 'active'
+                      ? 'bg-emerald-50 border-emerald-200 text-[#0F764A]'
+                      : 'bg-rose-50 border-rose-200 text-rose-700'
+                  }`}
+                >
+                  <Server className="w-3.5 h-3.5" />
+                  <span>{s.name}</span>
+                  <span className="text-[10px] uppercase font-semibold">[{s.status}]</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+    );
+  }
+
+  if (state.kind === 'network') {
+    return (
+      <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+            {t.visualStateTitle}
+          </span>
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-mono text-slate-800">
+              <Globe className="w-3.5 h-3.5 text-indigo-600" />
+              {t.hostLabel}: <strong>{state.host}</strong>
+            </div>
+            {state.dnsRecord && (
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-mono text-slate-700">
+                {t.dnsLabel}: <strong className="text-[#0F764A]">{state.dnsRecord}</strong>
+              </div>
+            )}
+          </div>
+        </div>
+
+        <div>
+          <div className="text-xs font-medium text-slate-500 mb-2">{t.portsLabel}</div>
+          <div className="flex flex-wrap gap-2">
+            {state.ports.map((p) => (
+              <div
+                key={p.port}
+                className={`inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg border text-xs font-mono ${
+                  p.state === 'open'
+                    ? 'bg-emerald-50 border-emerald-200 text-[#0F764A]'
+                    : p.state === 'filtered'
+                    ? 'bg-amber-50 border-amber-200 text-amber-800'
+                    : 'bg-slate-100 border-slate-200 text-slate-600'
+                }`}
+              >
+                <span className="font-bold">:{p.port}</span>
+                <span>{p.service}</span>
+                <span className="text-[10px] uppercase font-semibold">[{p.state}]</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-4">
       <div className="text-xs font-semibold uppercase tracking-wider text-slate-500">
         {t.visualStateTitle}
       </div>
 
-      {/* Images */}
       <div>
         <div className="text-xs font-medium text-slate-500 mb-2">{t.imagesLabel}</div>
         {state.images.length === 0 ? (
@@ -118,7 +224,6 @@ export const SimulatorVisualizer: React.FC<SimulatorVisualizerProps> = ({ state,
         )}
       </div>
 
-      {/* Containers */}
       <div>
         <div className="text-xs font-medium text-slate-500 mb-2">{t.containersLabel}</div>
         {state.containers.length === 0 ? (
@@ -145,7 +250,6 @@ export const SimulatorVisualizer: React.FC<SimulatorVisualizerProps> = ({ state,
         )}
       </div>
 
-      {/* Volumes */}
       {state.volumes && state.volumes.length > 0 && (
         <div>
           <div className="text-xs font-medium text-slate-500 mb-2">{t.volumesLabel}</div>

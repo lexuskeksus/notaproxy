@@ -1,8 +1,10 @@
 import type {
+  ConfigTemplateEntry,
   DiagnosticQuestion,
   LoadedTrack,
   ModuleContent,
   RadarCommandEntry,
+  RadarErrorEntry,
   TrackMeta,
 } from '@/types/content';
 
@@ -26,8 +28,26 @@ const radarFiles = import.meta.glob<RadarCommandEntry[]>(
   { eager: true, import: 'default' }
 );
 
+const errorFiles = import.meta.glob<RadarErrorEntry[]>(
+  '/content/radar/errors.json',
+  { eager: true, import: 'default' }
+);
+
+const templateFiles = import.meta.glob<ConfigTemplateEntry[]>(
+  '/content/radar/templates.json',
+  { eager: true, import: 'default' }
+);
+
 export function loadRadarCommands(): RadarCommandEntry[] {
   return radarFiles['/content/radar/commands.json'] ?? [];
+}
+
+export function loadRadarErrors(): RadarErrorEntry[] {
+  return errorFiles['/content/radar/errors.json'] ?? [];
+}
+
+export function loadConfigTemplates(): ConfigTemplateEntry[] {
+  return templateFiles['/content/radar/templates.json'] ?? [];
 }
 
 export function loadAllTracks(): LoadedTrack[] {

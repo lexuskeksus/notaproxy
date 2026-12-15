@@ -49,9 +49,44 @@ export const DockerSimStateSchema = z.object({
   volumes: z.array(z.string().min(1)).optional(),
 });
 
+export const LinuxSimStateSchema = z.object({
+  kind: z.literal('linux'),
+  cwd: z.string().min(1),
+  files: z.array(
+    z.object({
+      name: z.string().min(1),
+      perms: z.string().min(1),
+      size: z.string().min(1),
+    })
+  ),
+  services: z
+    .array(
+      z.object({
+        name: z.string().min(1),
+        status: z.enum(['active', 'failed', 'stopped']),
+      })
+    )
+    .optional(),
+});
+
+export const NetworkSimStateSchema = z.object({
+  kind: z.literal('network'),
+  host: z.string().min(1),
+  ports: z.array(
+    z.object({
+      port: z.number().int().positive(),
+      service: z.string().min(1),
+      state: z.enum(['open', 'closed', 'filtered']),
+    })
+  ),
+  dnsRecord: z.string().optional(),
+});
+
 export const SimulatorStateSchema = z.discriminatedUnion('kind', [
   GitSimStateSchema,
   DockerSimStateSchema,
+  LinuxSimStateSchema,
+  NetworkSimStateSchema,
 ]);
 
 export const ConsequenceStepSchema = z.object({
@@ -87,7 +122,7 @@ export const BuilderStepSchema = z.object({
 export const TerminalStepSchema = z.object({
   id: z.string().min(1),
   type: z.literal('terminal'),
-  simulator: z.enum(['git', 'docker']),
+  simulator: z.enum(['git', 'docker', 'linux', 'network']),
   prompt: LocalizedTextSchema,
   hint: LocalizedTextSchema,
   initialState: SimulatorStateSchema,
@@ -139,6 +174,23 @@ export const RadarCommandEntrySchema = z.object({
   summary: LocalizedTextSchema,
   why: LocalizedTextSchema,
   saferAlternative: z.string().min(1).optional(),
+});
+
+export const RadarErrorEntrySchema = z.object({
+  id: z.string().min(1),
+  errorText: z.string().min(1),
+  category: z.enum(['git', 'docker', 'linux', 'network', 'packages']),
+  meaning: LocalizedTextSchema,
+  checklist: LocalizedListSchema,
+  avoidCommand: z.string().min(1).optional(),
+});
+
+export const ConfigTemplateEntrySchema = z.object({
+  id: z.string().min(1),
+  filename: z.string().min(1),
+  title: LocalizedTextSchema,
+  description: LocalizedTextSchema,
+  content: z.string().min(1),
 });
 
 export const DiagnosticQuestionSchema = z.object({

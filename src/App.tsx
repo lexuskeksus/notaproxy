@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Cloud, Download, Lock, Radar, RotateCcw, Terminal, Upload } from 'lucide-react';
 import type { Language, UserProgress } from '@/types/content';
 import { getT } from '@/i18n/translations';
-import { loadAllTracks, loadRadarCommands } from '@/utils/contentLoader';
+import { loadAllTracks, loadConfigTemplates, loadRadarCommands, loadRadarErrors } from '@/utils/contentLoader';
 import {
   createInitialProgress,
   loadProgress,
@@ -25,6 +25,8 @@ type ViewState =
 export const App: React.FC = () => {
   const tracks = useMemo(() => loadAllTracks(), []);
   const radarCommands = useMemo(() => loadRadarCommands(), []);
+  const radarErrors = useMemo(() => loadRadarErrors(), []);
+  const configTemplates = useMemo(() => loadConfigTemplates(), []);
   const [progress, setProgress] = useState<UserProgress>(() => loadProgress());
   const [view, setView] = useState<ViewState>({ name: 'dashboard' });
   const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -35,6 +37,10 @@ export const App: React.FC = () => {
   useEffect(() => {
     saveProgress(progress);
   }, [progress]);
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [view]);
 
   const setLanguage = (nextLang: Language) => {
     setProgress((prev) => ({ ...prev, language: nextLang }));
@@ -292,6 +298,8 @@ export const App: React.FC = () => {
         {view.name === 'radar' && (
           <CommandRadar
             commands={radarCommands}
+            errors={radarErrors}
+            templates={configTemplates}
             lang={lang}
             onBackDashboard={() => setView({ name: 'dashboard' })}
           />
