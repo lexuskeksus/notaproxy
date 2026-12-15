@@ -1,5 +1,5 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Cloud, Download, Lock, Radar, RotateCcw, Terminal, Upload } from 'lucide-react';
+import React, { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
+import { Cloud, Download, Lock, Moon, Radar, RotateCcw, Sun, Terminal, Upload } from 'lucide-react';
 import type { Language, UserProgress } from '@/types/content';
 import { getT } from '@/i18n/translations';
 import { loadAllTracks, loadConfigTemplates, loadRadarCommands, loadRadarErrors } from '@/utils/contentLoader';
@@ -10,10 +10,19 @@ import {
   updateModuleStatus,
 } from '@/utils/storage';
 import { Dashboard } from '@/components/Dashboard';
-import { TrackView } from '@/components/TrackView';
-import { ModuleTrainer } from '@/components/ModuleTrainer';
-import { DiagnosticsView } from '@/components/DiagnosticsView';
-import { CommandRadar } from '@/components/CommandRadar';
+
+const TrackView = lazy(() =>
+  import('@/components/TrackView').then((m) => ({ default: m.TrackView }))
+);
+const ModuleTrainer = lazy(() =>
+  import('@/components/ModuleTrainer').then((m) => ({ default: m.ModuleTrainer }))
+);
+const DiagnosticsView = lazy(() =>
+  import('@/components/DiagnosticsView').then((m) => ({ default: m.DiagnosticsView }))
+);
+const CommandRadar = lazy(() =>
+  import('@/components/CommandRadar').then((m) => ({ default: m.CommandRadar }))
+);
 
 type ViewState =
   | { name: 'dashboard' }
@@ -32,6 +41,7 @@ export const App: React.FC = () => {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   const lang: Language = progress.language ?? 'ru';
+  const theme = progress.theme ?? 'light';
   const t = getT(lang);
 
   useEffect(() => {
@@ -39,11 +49,22 @@ export const App: React.FC = () => {
   }, [progress]);
 
   useEffect(() => {
+    document.documentElement.classList.toggle('dark', theme === 'dark');
+  }, [theme]);
+
+  useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [view]);
 
   const setLanguage = (nextLang: Language) => {
     setProgress((prev) => ({ ...prev, language: nextLang }));
+  };
+
+  const toggleTheme = () => {
+    setProgress((prev) => ({
+      ...prev,
+      theme: (prev.theme ?? 'light') === 'dark' ? 'light' : 'dark',
+    }));
   };
 
   const handleOpenTrainer = (trackId: string, moduleId?: string) => {
@@ -147,9 +168,9 @@ export const App: React.FC = () => {
       : undefined;
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8FAFC]">
+    <div className="min-h-screen flex flex-col bg-[#F8FAFC] dark:bg-[#0B1120] transition-colors">
       {/* Top Navbar */}
-      <header className="sticky top-0 z-30 bg-white/85 backdrop-blur-md border-b border-slate-200/70">
+      <header className="sticky top-0 z-30 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200/70 dark:border-slate-800">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
           <button
             onClick={() => setView({ name: 'dashboard' })}
@@ -159,10 +180,10 @@ export const App: React.FC = () => {
               <Terminal className="w-4 h-4" />
             </div>
             <div>
-              <div className="text-sm font-bold text-slate-900 leading-none">
+              <div className="text-sm font-bold text-slate-900 dark:text-slate-100 leading-none">
                 NotAProxy
               </div>
-              <div className="text-[11px] text-slate-500 mt-0.5">{t.brandSubtitle}</div>
+              <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">{t.brandSubtitle}</div>
             </div>
           </button>
 
@@ -171,22 +192,30 @@ export const App: React.FC = () => {
               onClick={() => setView({ name: 'radar' })}
               className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${
                 view.name === 'radar'
-                  ? 'bg-emerald-50 border-emerald-300 text-[#0F764A]'
-                  : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
+                  ? 'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-300 dark:border-emerald-700 text-[#0F764A] dark:text-emerald-400'
+                  : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700'
               }`}
             >
-              <Radar className="w-3.5 h-3.5 text-[#0F764A]" />
+              <Radar className="w-3.5 h-3.5 text-[#0F764A] dark:text-emerald-400" />
               <span className="hidden sm:inline">{t.radarNav}</span>
             </button>
 
+            <button
+              onClick={toggleTheme}
+              title={theme === 'dark' ? 'Light mode' : 'Dark mode'}
+              className="p-2 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+            >
+              {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+            </button>
+
             {/* Language Switcher */}
-            <div className="inline-flex rounded-lg bg-slate-100 p-0.5 border border-slate-200/70">
+            <div className="inline-flex rounded-lg bg-slate-100 dark:bg-slate-800 p-0.5 border border-slate-200/70 dark:border-slate-700">
               <button
                 onClick={() => setLanguage('ru')}
                 className={`px-2.5 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer ${
                   lang === 'ru'
-                    ? 'bg-white text-slate-900 shadow-2xs'
-                    : 'text-slate-500 hover:text-slate-800'
+                    ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-slate-100 shadow-2xs'
+                    : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
                 }`}
               >
                 RU
@@ -195,8 +224,8 @@ export const App: React.FC = () => {
                 onClick={() => setLanguage('en')}
                 className={`px-2.5 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer ${
                   lang === 'en'
-                    ? 'bg-white text-slate-900 shadow-2xs'
-                    : 'text-slate-500 hover:text-slate-800'
+                    ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-slate-100 shadow-2xs'
+                    : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
                 }`}
               >
                 EN
@@ -206,14 +235,14 @@ export const App: React.FC = () => {
             <button
               onClick={handleExport}
               title={t.exportProgress}
-              className="p-2 rounded-lg text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition-colors cursor-pointer"
+              className="p-2 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
             >
               <Download className="w-4 h-4" />
             </button>
             <button
               onClick={() => fileInputRef.current?.click()}
               title={t.importProgress}
-              className="p-2 rounded-lg text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition-colors cursor-pointer"
+              className="p-2 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
             >
               <Upload className="w-4 h-4" />
             </button>
@@ -227,7 +256,7 @@ export const App: React.FC = () => {
             <button
               onClick={handleReset}
               title={t.resetProgress}
-              className="p-2 rounded-lg text-slate-500 hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
+              className="p-2 rounded-lg text-slate-500 dark:text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition-colors cursor-pointer"
             >
               <RotateCcw className="w-4 h-4" />
             </button>
@@ -237,7 +266,12 @@ export const App: React.FC = () => {
 
       {/* Main Content */}
       <main className="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-7">
-        {view.name === 'dashboard' && (
+        <Suspense
+          fallback={
+            <div className="py-12 text-center text-sm text-slate-400">Loading...</div>
+          }
+        >
+          {view.name === 'dashboard' && (
           <Dashboard
             tracks={tracks}
             progress={progress}
@@ -304,6 +338,7 @@ export const App: React.FC = () => {
             onBackDashboard={() => setView({ name: 'dashboard' })}
           />
         )}
+        </Suspense>
       </main>
 
       {/* Footer */}

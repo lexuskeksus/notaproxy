@@ -172,20 +172,20 @@ export const ModuleTrainer: React.FC<ModuleTrainerProps> = ({
 
       {/* Module Header & Theory */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <div className="lg:col-span-7 rounded-2xl bg-white border border-slate-200/80 p-6 shadow-xs space-y-4">
+        <div className="lg:col-span-7 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-6 shadow-xs space-y-4">
           <div>
-            <h1 className="text-xl sm:text-2xl font-bold text-slate-900">
+            <h1 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-slate-100">
               {module.title[lang]}
             </h1>
-            <p className="text-sm text-slate-500 mt-1">{module.summary[lang]}</p>
+            <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">{module.summary[lang]}</p>
           </div>
 
           <div className="space-y-2">
-            <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-slate-500">
-              <Lightbulb className="w-3.5 h-3.5 text-[#0F764A]" />
+            <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <Lightbulb className="w-3.5 h-3.5 text-[#0F764A] dark:text-emerald-400" />
               {t.theoryTitle}
             </div>
-            <ul className="space-y-2 text-sm text-slate-700 leading-relaxed list-disc pl-5">
+            <ul className="space-y-2 text-sm text-slate-700 dark:text-slate-300 leading-relaxed list-disc pl-5">
               {module.theory[lang].map((point, i) => (
                 <li key={i}>{point}</li>
               ))}
@@ -194,19 +194,19 @@ export const ModuleTrainer: React.FC<ModuleTrainerProps> = ({
         </div>
 
         {/* AI / Vibe-Coding Trap */}
-        <div className="lg:col-span-5 rounded-2xl bg-amber-50/70 border border-amber-200/80 p-6 space-y-3">
-          <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-amber-800">
-            <AlertTriangle className="w-4 h-4 text-amber-600" />
+        <div className="lg:col-span-5 rounded-2xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-800/60 p-6 space-y-3">
+          <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-amber-800 dark:text-amber-300">
+            <AlertTriangle className="w-4 h-4 text-amber-600 dark:text-amber-400" />
             {t.aiTrapTitle}
           </div>
-          <h3 className="font-semibold text-slate-900 text-sm">
+          <h3 className="font-semibold text-slate-900 dark:text-slate-100 text-sm">
             {module.aiTrap.title[lang]}
           </h3>
-          <div className="text-xs text-amber-900 font-medium">{t.aiTrapLabel}</div>
+          <div className="text-xs text-amber-900 dark:text-amber-200 font-medium">{t.aiTrapLabel}</div>
           <pre className="rounded-xl bg-slate-900 text-amber-300 p-3 text-xs font-mono overflow-x-auto">
             {module.aiTrap.badCommand}
           </pre>
-          <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
+          <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
             {module.aiTrap.explanation[lang]}
           </p>
         </div>
@@ -214,7 +214,7 @@ export const ModuleTrainer: React.FC<ModuleTrainerProps> = ({
 
       {/* Interactive Practice Step */}
       {currentStep && (
-        <div className="rounded-2xl bg-white border border-slate-200/80 p-6 shadow-xs space-y-5">
+        <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-6 shadow-xs space-y-5">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold uppercase tracking-wider text-[#0F764A]">
               {t.practiceTitle} · {t.stepLabel} {stepIdx + 1}
@@ -230,7 +230,7 @@ export const ModuleTrainer: React.FC<ModuleTrainerProps> = ({
             )}
           </div>
 
-          <p className="text-base font-medium text-slate-900">{currentStep.prompt[lang]}</p>
+          <p className="text-base font-medium text-slate-900 dark:text-slate-100">{currentStep.prompt[lang]}</p>
 
           {showHint && 'hint' in currentStep && (
             <div className="rounded-xl bg-slate-50 border border-slate-200 px-4 py-2.5 text-xs text-slate-700">

@@ -124,10 +124,10 @@ export const CommandRadar: React.FC<CommandRadarProps> = ({
             <Radar className="w-5 h-5" />
           </div>
           <div>
-            <h1 className="text-2xl font-bold text-slate-900 tracking-tight">
+            <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100 tracking-tight">
               {t.radarTitle}
             </h1>
-            <p className="text-sm text-slate-500">{t.radarSubtitle}</p>
+            <p className="text-sm text-slate-500 dark:text-slate-400">{t.radarSubtitle}</p>
           </div>
         </div>
         <button
@@ -179,7 +179,7 @@ export const CommandRadar: React.FC<CommandRadarProps> = ({
       {/* TAB 1: Commands */}
       {tab === 'commands' && (
         <>
-          <div className="rounded-2xl bg-white border border-slate-200/80 p-4 shadow-xs space-y-3">
+          <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-4 shadow-xs space-y-3">
             <div className="relative">
               <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
@@ -187,7 +187,7 @@ export const CommandRadar: React.FC<CommandRadarProps> = ({
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={t.radarSearchPlaceholder}
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-emerald-400 outline-none text-sm font-mono text-slate-900 placeholder:font-sans placeholder:text-slate-400"
+                className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800 focus:bg-white dark:focus:bg-slate-800 focus:border-emerald-400 outline-none text-sm font-mono text-slate-900 dark:text-slate-100 placeholder:font-sans placeholder:text-slate-400"
               />
             </div>
 

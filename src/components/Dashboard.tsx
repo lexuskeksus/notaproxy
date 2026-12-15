@@ -95,11 +95,11 @@ export const Dashboard: React.FC<DashboardProps> = ({
       {/* My Tracks */}
       <section>
         <div className="flex items-center justify-between mb-4">
-          <h2 className="text-lg font-semibold text-slate-900">{t.myTracks}</h2>
+          <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100">{t.myTracks}</h2>
           {activeTracks[0] && (
             <button
               onClick={() => onSelectTrack(activeTracks[0].meta.id)}
-              className="text-sm font-medium text-[#0F764A] hover:text-[#0B5D3A] transition-colors cursor-pointer"
+              className="text-sm font-medium text-[#0F764A] dark:text-emerald-400 hover:text-[#0B5D3A] transition-colors cursor-pointer"
             >
               {t.allPrograms}
             </button>
@@ -115,23 +115,23 @@ export const Dashboard: React.FC<DashboardProps> = ({
             const isComingSoon = meta.status === 'coming_soon';
 
             let statusLabel: string = t.statusNotStarted;
-            let statusClass = 'bg-slate-100 text-slate-500';
+            let statusClass = 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400';
             if (isComingSoon) {
               statusLabel = t.statusComingSoon;
-              statusClass = 'bg-amber-50 text-amber-700';
+              statusClass = 'bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300';
             } else if (doneCount === total && total > 0) {
               statusLabel = t.statusCompleted;
-              statusClass = 'bg-emerald-50 text-[#0F764A]';
+              statusClass = 'bg-emerald-50 dark:bg-emerald-950/50 text-[#0F764A] dark:text-emerald-400';
             } else if (doneCount > 0) {
               statusLabel = t.statusInProgress;
-              statusClass = 'bg-emerald-50 text-[#0F764A]';
+              statusClass = 'bg-emerald-50 dark:bg-emerald-950/50 text-[#0F764A] dark:text-emerald-400';
             }
 
             return (
               <button
                 key={meta.id}
                 onClick={() => onSelectTrack(meta.id)}
-                className="group text-left rounded-2xl bg-white border border-slate-200/80 p-5 shadow-xs hover:shadow-md hover:border-emerald-200 transition-all flex flex-col justify-between cursor-pointer"
+                className="group text-left rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-5 shadow-xs hover:shadow-md hover:border-emerald-200 dark:hover:border-emerald-700 transition-all flex flex-col justify-between cursor-pointer"
               >
                 <div>
                   <div className="flex items-start justify-between mb-3">
@@ -142,15 +142,15 @@ export const Dashboard: React.FC<DashboardProps> = ({
                       {statusLabel}
                     </span>
                   </div>
-                  <h3 className="font-semibold text-slate-900 group-hover:text-[#0F764A] transition-colors">
+                  <h3 className="font-semibold text-slate-900 dark:text-slate-100 group-hover:text-[#0F764A] dark:group-hover:text-emerald-400 transition-colors">
                     {meta.title[lang]}
                   </h3>
-                  <p className="text-xs text-slate-500 mt-0.5">{meta.subtitle[lang]}</p>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{meta.subtitle[lang]}</p>
                 </div>
 
                 <div className="mt-5">
                   {isComingSoon ? (
-                    <div className="h-1.5 w-full rounded-full bg-slate-100" />
+                    <div className="h-1.5 w-full rounded-full bg-slate-100 dark:bg-slate-800" />
                   ) : (
                     <div className="flex items-center gap-2">
                       <div className="flex-1 grid gap-1" style={{ gridTemplateColumns: `repeat(${Math.min(total, 12)}, minmax(0, 1fr))` }}>
@@ -160,7 +160,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
                             <div
                               key={mod.id}
                               className={`h-1.5 rounded-full ${
-                                st !== 'not_started' ? 'bg-[#16A34A]' : 'bg-slate-200'
+                                st !== 'not_started' ? 'bg-[#16A34A]' : 'bg-slate-200 dark:bg-slate-700'
                               }`}
                             />
                           );
@@ -180,25 +180,25 @@ export const Dashboard: React.FC<DashboardProps> = ({
 
       {/* Bottom Grid: Recent Activity + Diagnostics */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <div className="lg:col-span-7 rounded-2xl bg-white border border-slate-200/80 p-5 shadow-xs">
+        <div className="lg:col-span-7 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-5 shadow-xs">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-base font-semibold text-slate-900">{t.recentLessons}</h2>
+            <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">{t.recentLessons}</h2>
           </div>
 
           {progress.recentActivity.length === 0 ? (
-            <div className="py-8 text-center text-sm text-slate-500">
+            <div className="py-8 text-center text-sm text-slate-500 dark:text-slate-400">
               {t.noRecentLessons}
             </div>
           ) : (
-            <div className="divide-y divide-slate-100">
+            <div className="divide-y divide-slate-100 dark:divide-slate-800">
               {progress.recentActivity.slice(0, 4).map((item) => (
                 <button
                   key={`${item.trackId}-${item.moduleId}`}
                   onClick={() => onOpenTrainer(item.trackId, item.moduleId)}
-                  className="w-full py-3 flex items-center justify-between hover:bg-slate-50/70 rounded-xl px-2 -mx-2 transition-colors text-left cursor-pointer"
+                  className="w-full py-3 flex items-center justify-between hover:bg-slate-50/70 dark:hover:bg-slate-800/60 rounded-xl px-2 -mx-2 transition-colors text-left cursor-pointer"
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-9 h-9 rounded-xl bg-emerald-50 text-[#0F764A] flex items-center justify-center shrink-0">
+                    <div className="w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-[#0F764A] dark:text-emerald-400 flex items-center justify-center shrink-0">
                       {item.status === 'completed' ? (
                         <CheckCircle2 className="w-4 h-4" />
                       ) : (
@@ -206,10 +206,10 @@ export const Dashboard: React.FC<DashboardProps> = ({
                       )}
                     </div>
                     <div className="min-w-0">
-                      <div className="text-sm font-medium text-slate-900 truncate">
+                      <div className="text-sm font-medium text-slate-900 dark:text-slate-100 truncate">
                         {item.moduleTitle[lang]}
                       </div>
-                      <div className="text-xs text-slate-500">
+                      <div className="text-xs text-slate-500 dark:text-slate-400">
                         {item.trackTitle[lang]} ·{' '}
                         {item.status === 'completed' ? t.statusCompleted : t.statusFamiliar}
                       </div>
@@ -224,16 +224,16 @@ export const Dashboard: React.FC<DashboardProps> = ({
           )}
         </div>
 
-        <div className="lg:col-span-5 rounded-2xl bg-white border border-slate-200/80 p-5 shadow-xs flex items-center justify-between gap-4">
+        <div className="lg:col-span-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-5 shadow-xs flex items-center justify-between gap-4">
           <div className="space-y-3">
-            <h2 className="text-base font-semibold text-slate-900">{t.diagnosticsTitle}</h2>
-            <p className="text-sm text-slate-600 leading-relaxed">{t.diagnosticsDesc}</p>
+            <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">{t.diagnosticsTitle}</h2>
+            <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">{t.diagnosticsDesc}</p>
             {heroTrack && (
               <button
                 onClick={() => onOpenDiagnostics(heroTrack.meta.id)}
-                className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 font-medium px-4 py-2 text-sm transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 font-medium px-4 py-2 text-sm transition-colors cursor-pointer"
               >
-                <ClipboardCheck className="w-4 h-4 text-[#0F764A]" />
+                <ClipboardCheck className="w-4 h-4 text-[#0F764A] dark:text-emerald-400" />
                 {t.takeDiagnostics}
               </button>
             )}

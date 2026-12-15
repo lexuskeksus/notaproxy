@@ -105,8 +105,8 @@ export const DiagnosticsView: React.FC<DiagnosticsViewProps> = ({
         </span>
       </div>
 
-      <div className="rounded-2xl bg-white border border-slate-200/80 p-6 shadow-xs space-y-4">
-        <h2 className="text-lg font-semibold text-slate-900">{current.question[lang]}</h2>
+      <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-6 shadow-xs space-y-4">
+        <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100">{current.question[lang]}</h2>
 
         {current.code && (
           <pre className="rounded-xl bg-slate-900 text-emerald-300 p-3.5 text-xs sm:text-sm font-mono overflow-x-auto">

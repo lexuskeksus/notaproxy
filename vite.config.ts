@@ -11,4 +11,13 @@ export default defineConfig({
       '@content': path.resolve(__dirname, './content'),
     },
   },
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          vendor: ['react', 'react-dom', 'lucide-react'],
+        },
+      },
+    },
+  },
 });

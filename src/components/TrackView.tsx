@@ -51,12 +51,12 @@ export const TrackView: React.FC<TrackViewProps> = ({
     <div className="space-y-6">
       {/* Header */}
       <div className="flex items-center justify-between gap-4">
-        <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
+        <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-slate-100 tracking-tight">
           {t.programsTitle}
         </h1>
         <button
           onClick={onBackDashboard}
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#0F764A] hover:text-[#0B5D3A] cursor-pointer"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#0F764A] dark:text-emerald-400 hover:text-[#0B5D3A] cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" />
           {t.allTracks}
@@ -73,8 +73,8 @@ export const TrackView: React.FC<TrackViewProps> = ({
               onClick={() => onSelectTrack(tr.meta.id)}
               className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-medium border transition-all cursor-pointer ${
                 isActive
-                  ? 'bg-emerald-50 border-emerald-300 text-[#0F764A] shadow-xs'
-                  : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
+                  ? 'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-300 dark:border-emerald-700 text-[#0F764A] dark:text-emerald-400 shadow-xs'
+                  : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800'
               }`}
             >
               <span className="w-2 h-2 rounded-full" style={{ backgroundColor: tr.meta.accentColor }} />
@@ -100,13 +100,13 @@ export const TrackView: React.FC<TrackViewProps> = ({
       ) : (
         <>
           {/* Summary Card */}
-          <div className="rounded-2xl bg-white border border-slate-200/80 p-6 shadow-xs space-y-4">
+          <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-6 shadow-xs space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="flex items-center gap-3.5">
                 <TrackIcon name={meta.icon} />
                 <div>
-                  <h2 className="text-lg font-semibold text-slate-900">{meta.title[lang]}</h2>
-                  <p className="text-sm text-slate-500">{meta.subtitle[lang]}</p>
+                  <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100">{meta.title[lang]}</h2>
+                  <p className="text-sm text-slate-500 dark:text-slate-400">{meta.subtitle[lang]}</p>
                 </div>
               </div>
 
@@ -114,9 +114,9 @@ export const TrackView: React.FC<TrackViewProps> = ({
                 {firstUnfinished && (
                   <button
                     onClick={() => onOpenModule(meta.id, firstUnfinished.id)}
-                    className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 font-medium px-4 py-2 text-sm transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 font-medium px-4 py-2 text-sm transition-colors cursor-pointer"
                   >
-                    <Terminal className="w-4 h-4 text-slate-600" />
+                    <Terminal className="w-4 h-4 text-slate-600 dark:text-slate-300" />
                     {t.trainerBtn} {meta.title[lang]}
                   </button>
                 )}
@@ -166,38 +166,38 @@ export const TrackView: React.FC<TrackViewProps> = ({
           </div>
 
           {/* Modules List */}
-          <div className="rounded-2xl bg-white border border-slate-200/80 divide-y divide-slate-100 shadow-xs overflow-hidden">
+          <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 divide-y divide-slate-100 dark:divide-slate-800 shadow-xs overflow-hidden">
             {modules.map((mod, idx) => {
               const st = getModuleStatus(progress, meta.id, mod.id);
               const isExpanded = expandedModuleId === mod.id;
 
               let badgeLabel: string = t.statusNotStarted;
-              let badgeClass = 'bg-slate-100 text-slate-500';
+              let badgeClass = 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400';
               if (st === 'completed') {
                 badgeLabel = t.statusCompleted;
-                badgeClass = 'bg-emerald-50 text-[#0F764A]';
+                badgeClass = 'bg-emerald-50 dark:bg-emerald-950/60 text-[#0F764A] dark:text-emerald-400';
               } else if (st === 'familiar') {
                 badgeLabel = t.statusFamiliar;
-                badgeClass = 'bg-emerald-50 text-[#0F764A]';
+                badgeClass = 'bg-emerald-50 dark:bg-emerald-950/60 text-[#0F764A] dark:text-emerald-400';
               }
 
               return (
                 <div key={mod.id} className="transition-colors">
                   <button
                     onClick={() => setExpandedModuleId(isExpanded ? null : mod.id)}
-                    className="w-full px-5 py-4 flex items-center justify-between gap-4 hover:bg-slate-50/70 text-left cursor-pointer"
+                    className="w-full px-5 py-4 flex items-center justify-between gap-4 hover:bg-slate-50/70 dark:hover:bg-slate-800/60 text-left cursor-pointer"
                   >
                     <div className="flex items-center gap-3.5 min-w-0">
                       <span
                         className={`w-7 h-7 rounded-lg text-xs font-semibold flex items-center justify-center shrink-0 ${
                           st !== 'not_started'
-                            ? 'bg-emerald-50 text-[#0F764A]'
-                            : 'bg-slate-100 text-slate-500'
+                            ? 'bg-emerald-50 dark:bg-emerald-950/60 text-[#0F764A] dark:text-emerald-400'
+                            : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400'
                         }`}
                       >
                         {idx + 1}
                       </span>
-                      <span className="font-medium text-slate-900 truncate">
+                      <span className="font-medium text-slate-900 dark:text-slate-100 truncate">
                         {mod.title[lang]}
                       </span>
                     </div>

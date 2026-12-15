@@ -202,6 +202,7 @@ export interface RecentActivityItem {
 export interface UserProgress {
   version: 1;
   language: Language;
+  theme?: 'light' | 'dark';
   modules: Record<string, Record<string, ModuleProgressStatus>>;
   recentActivity: RecentActivityItem[];
   lastActive?: {
