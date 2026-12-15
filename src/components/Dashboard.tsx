@@ -1,5 +1,5 @@
 import React from 'react';
-import { BookOpen, CheckCircle2, ClipboardCheck, Play, Terminal } from 'lucide-react';
+import { ArrowRight, BookOpen, CheckCircle2, ClipboardCheck, Play, ShieldAlert, Terminal } from 'lucide-react';
 import type { Language, LoadedTrack, UserProgress } from '@/types/content';
 import { getT } from '@/i18n/translations';
 import { getModuleStatus } from '@/utils/storage';
@@ -12,6 +12,7 @@ interface DashboardProps {
   onSelectTrack: (trackId: string) => void;
   onOpenTrainer: (trackId: string, moduleId?: string) => void;
   onOpenDiagnostics: (trackId: string) => void;
+  onOpenAbout: () => void;
 }
 
 export const Dashboard: React.FC<DashboardProps> = ({
@@ -21,6 +22,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
   onSelectTrack,
   onOpenTrainer,
   onOpenDiagnostics,
+  onOpenAbout,
 }) => {
   const t = getT(lang);
 
@@ -91,6 +93,33 @@ export const Dashboard: React.FC<DashboardProps> = ({
           </div>
         </section>
       )}
+
+      {/* Mission Banner */}
+      <section className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 px-5 py-4 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="flex items-start gap-3.5">
+          <div className="w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-[#0F764A] dark:text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
+            <ShieldAlert className="w-5 h-5" />
+          </div>
+          <div>
+            <div className="text-[11px] font-semibold uppercase tracking-wider text-[#0F764A] dark:text-emerald-400">
+              {t.missionBadge}
+            </div>
+            <div className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+              {t.missionTitle}
+            </div>
+            <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5 leading-relaxed">
+              {t.missionDesc}
+            </p>
+          </div>
+        </div>
+        <button
+          onClick={onOpenAbout}
+          className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-[#0F764A] dark:text-emerald-400 hover:text-[#0B5D3A] shrink-0 cursor-pointer"
+        >
+          {t.missionLearnMore}
+          <ArrowRight className="w-4 h-4" />
+        </button>
+      </section>
 
       {/* My Tracks */}
       <section>

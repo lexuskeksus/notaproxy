@@ -1,5 +1,5 @@
 import React, { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
-import { Cloud, Download, Github, Lock, LogOut, Moon, Radar, RotateCcw, Sun, Terminal, Upload } from 'lucide-react';
+import { Cloud, Download, Github, Info, Lock, LogOut, Moon, Radar, RotateCcw, Sun, Terminal, Upload } from 'lucide-react';
 import type { Language, UserProgress } from '@/types/content';
 import { getT } from '@/i18n/translations';
 import { loadAllTracks, loadConfigTemplates, loadRadarCommands, loadRadarErrors } from '@/utils/contentLoader';
@@ -24,13 +24,17 @@ const DiagnosticsView = lazy(() =>
 const CommandRadar = lazy(() =>
   import('@/components/CommandRadar').then((m) => ({ default: m.CommandRadar }))
 );
+const AboutPage = lazy(() =>
+  import('@/components/AboutPage').then((m) => ({ default: m.AboutPage }))
+);
 
 type ViewState =
   | { name: 'dashboard' }
   | { name: 'track'; trackId: string }
   | { name: 'trainer'; trackId: string; moduleId: string }
   | { name: 'diagnostics'; trackId: string }
-  | { name: 'radar' };
+  | { name: 'radar' }
+  | { name: 'about' };
 
 interface AuthUser {
   id: string;
@@ -219,7 +223,7 @@ export const App: React.FC = () => {
   };
 
   const activeTrack =
-    view.name !== 'dashboard' && view.name !== 'radar'
+    view.name !== 'dashboard' && view.name !== 'radar' && view.name !== 'about'
       ? tracks.find((tr) => tr.meta.id === view.trackId)
       : undefined;
 
@@ -249,6 +253,18 @@ export const App: React.FC = () => {
           </button>
 
           <div className="flex items-center gap-2">
+            <button
+              onClick={() => setView({ name: 'about' })}
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${
+                view.name === 'about'
+                  ? 'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-300 dark:border-emerald-700 text-[#0F764A] dark:text-emerald-400'
+                  : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700'
+              }`}
+            >
+              <Info className="w-3.5 h-3.5 text-[#0F764A] dark:text-emerald-400" />
+              <span className="hidden sm:inline">{t.aboutNav}</span>
+            </button>
+
             <button
               onClick={() => setView({ name: 'radar' })}
               className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${
@@ -372,6 +388,7 @@ export const App: React.FC = () => {
             onSelectTrack={(trackId) => setView({ name: 'track', trackId })}
             onOpenTrainer={handleOpenTrainer}
             onOpenDiagnostics={(trackId) => setView({ name: 'diagnostics', trackId })}
+            onOpenAbout={() => setView({ name: 'about' })}
           />
         )}
 
@@ -427,6 +444,13 @@ export const App: React.FC = () => {
             commands={radarCommands}
             errors={radarErrors}
             templates={configTemplates}
+            lang={lang}
+            onBackDashboard={() => setView({ name: 'dashboard' })}
+          />
+        )}
+
+        {view.name === 'about' && (
+          <AboutPage
             lang={lang}
             onBackDashboard={() => setView({ name: 'dashboard' })}
           />
