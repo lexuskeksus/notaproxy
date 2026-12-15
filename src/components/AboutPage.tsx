@@ -189,6 +189,22 @@ npm run build`}
           </a>
         </div>
       </section>
+
+      {/* Company 3-Minute Self-Host */}
+      <section className="rounded-2xl bg-emerald-50/60 dark:bg-emerald-950/20 border border-emerald-200/80 dark:border-emerald-800/60 p-6 space-y-3">
+        <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">
+          {t.aboutCompanyTitle}
+        </h2>
+        <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+          {t.aboutCompanyDesc}
+        </p>
+        <pre className="rounded-xl bg-slate-900 text-emerald-300 p-4 text-xs font-mono overflow-x-auto">
+{`git clone https://github.com/lexuskeksus/notaproxy.git
+cd notaproxy
+# Add or edit tracks in content/tracks/
+docker compose up -d --build`}
+        </pre>
+      </section>
     </div>
   );
 };

@@ -118,6 +118,8 @@ export const translations = {
     aboutStep2: '2. Добавь модули в modules/*.json (теория, «Ловушка ИИ» и шаги практики)',
     aboutStep3: '3. Проверь формат локально и открой Pull Request на GitHub',
     aboutOpenRepo: 'Открыть репозиторий на GitHub',
+    aboutCompanyTitle: 'Быстрый запуск внутри компании (за 3 минуты)',
+    aboutCompanyDesc: 'Хотите использовать движок для онбординга или внутренних регламентов (логистика, DevOps, поддержка)? Достаточно склонировать репозиторий, заменить папку content/tracks/ и поднять один Docker-контейнер:',
   },
   en: {
     brandSubtitle: 'Engineering Simulator',
@@ -236,6 +238,8 @@ export const translations = {
     aboutStep2: '2. Add modules in modules/*.json (theory, AI trap, and interactive steps)',
     aboutStep3: '3. Validate locally and open a Pull Request on GitHub',
     aboutOpenRepo: 'Open GitHub Repository',
+    aboutCompanyTitle: 'Self-Host for Your Company in 3 Minutes',
+    aboutCompanyDesc: 'Want to use NotAProxy for internal onboarding or engineering playbooks? Clone the repo, swap content/tracks/ with your own JSON modules, and run one Docker command:',
   },
 } as const;
 
