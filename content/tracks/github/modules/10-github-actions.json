@@ -1,0 +1,63 @@
+{
+  "id": "github-actions",
+  "order": 10,
+  "title": { "ru": "Основы CI (GitHub Actions)", "en": "CI Basics (GitHub Actions)" },
+  "summary": {
+    "ru": "Автоматически прогоняй тесты и сборку на каждый Pull Request, чтобы не мержить сломанный код.",
+    "en": "Automatically run tests and builds on every Pull Request so broken code never gets merged."
+  },
+  "commandsCovered": [".github/workflows/*.yml", "on: pull_request"],
+  "theory": {
+    "ru": [
+      "CI (Continuous Integration) — это робот, который на каждый push или PR поднимает чистый контейнер, ставит зависимости и запускает тесты/сборку.",
+      "На GitHub сценарии лежат в папке .github/workflows/ в формате YAML.",
+      "Если на компьютере разработчика «всё работало», а в чистом CI упало — значит, забыли закоммитить файл или зависимость."
+    ],
+    "en": [
+      "CI (Continuous Integration) spins up a clean runner on every push or PR, installs dependencies, and runs tests/builds.",
+      "GitHub Actions workflows live in .github/workflows/ as YAML files.",
+      "If it 'works on my machine' but fails in CI, you likely forgot to commit a file or dependency."
+    ]
+  },
+  "aiTrap": {
+    "title": {
+      "ru": "Отключать упавшие тесты в CI, чтобы галочка стала зелёной",
+      "en": "Disabling failing CI tests just to get a green checkmark"
+    },
+    "badCommand": "# commented out failing test in CI workflow",
+    "explanation": {
+      "ru": "Красный крестик в CI — это сигнал, что код сломан. Если просто выключить тест, баг уедет к пользователям.",
+      "en": "A red CI check warns you something is broken. Disabling the test ships the bug to users."
+    }
+  },
+  "steps": [
+    {
+      "id": "gh-10-step-1",
+      "type": "consequence",
+      "prompt": {
+        "ru": "Где GitHub ищет YAML-файлы с описанием автоматических проверок (Actions)?",
+        "en": "Where does GitHub look for Actions workflow YAML files?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": { "ru": "В папке .github/workflows/", "en": "Inside .github/workflows/" },
+          "isCorrect": true,
+          "explanation": {
+            "ru": "Верно! Любой .yml/.yaml файл в .github/workflows/ автоматически подхватывается GitHub Actions.",
+            "en": "Correct! Any .yml/.yaml file in .github/workflows/ is picked up by GitHub Actions."
+          }
+        },
+        {
+          "id": "b",
+          "label": { "ru": "В файле package.json в корне", "en": "Inside package.json at the root" },
+          "isCorrect": false,
+          "explanation": {
+            "ru": "В package.json лежат npm-скрипты, а сами воркфлоу GitHub Actions всегда живут в .github/workflows/.",
+            "en": "package.json holds npm scripts, while GitHub Actions workflows live in .github/workflows/."
+          }
+        }
+      ]
+    }
+  ]
+}

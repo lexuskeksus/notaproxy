@@ -1,0 +1,69 @@
+{
+  "id": "webhooks-timeouts",
+  "order": 10,
+  "title": { "ru": "Webhooks и почему localhost не виден миру", "en": "Webhooks & Why localhost Isn't Public" },
+  "summary": {
+    "ru": "Пойми, почему Telegram/Stripe не могут прислать вебхук на твой http://localhost:3000.",
+    "en": "Understand why Telegram or Stripe cannot deliver webhooks to http://localhost:3000."
+  },
+  "commandsCovered": ["Webhook", "504 Gateway Timeout"],
+  "theory": {
+    "ru": [
+      "Внешние сервисы (Telegram Bot API, Stripe, GitHub Webhooks) не могут достучаться до твоего localhost — им нужен публичный HTTPS-адрес.",
+      "Для локальной разработки вебхуков используют временный туннель (например, ngrok или cloudflared), а для продакшена — домен на VPS.",
+      "Ошибка 504 Gateway Timeout значит, что прокси дождался соединения, но приложение думало слишком долго (например, завис запрос к БД или ИИ)."
+    ],
+    "en": [
+      "External services (Telegram, Stripe, GitHub Webhooks) cannot reach your localhost—they need a public HTTPS URL.",
+      "Use a tunnel (like ngrok or cloudflared) for local webhook testing, or deploy to a VPS with a domain.",
+      "504 Gateway Timeout means the proxy connected, but the backend took too long to reply (e.g., slow DB or AI call)."
+    ]
+  },
+  "aiTrap": {
+    "title": {
+      "ru": "Указать http://localhost:3000/webhook в настройках Telegram-бота или платёжки",
+      "en": "Setting http://localhost:3000/webhook in Telegram Bot or payment settings"
+    },
+    "badCommand": "setWebhook?url=http://localhost:3000/webhook",
+    "explanation": {
+      "ru": "Серверы Telegram попытаются отправить запрос на СВОЙ собственный localhost и, конечно, никогда не попадут на твой ноутбук.",
+      "en": "Telegram's servers will try to call THEIR OWN localhost and will never reach your laptop."
+    }
+  },
+  "steps": [
+    {
+      "id": "net-10-step-1",
+      "type": "consequence",
+      "prompt": {
+        "ru": "Что означает ошибка 504 Gateway Timeout при обращении к API через Nginx?",
+        "en": "What does 504 Gateway Timeout mean when calling an API behind Nginx?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "ru": "Приложение работает, но не успело ответить за отведённое время (таймаут ожидания)",
+            "en": "The backend is reachable, but failed to respond within the proxy timeout limit"
+          },
+          "isCorrect": true,
+          "explanation": {
+            "ru": "Верно! 502 — не удалось подключиться к бэкенду, 504 — подключились, но не дождались ответа.",
+            "en": "Correct! 502 means connection failed; 504 means connected, but timed out waiting for a response."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "ru": "URL не найден на сервере",
+            "en": "The URL was not found on the server"
+          },
+          "isCorrect": false,
+          "explanation": {
+            "ru": "Для отсутствующего URL сервер возвращает 404 Not Found.",
+            "en": "Missing URLs return 404 Not Found."
+          }
+        }
+      ]
+    }
+  ]
+}

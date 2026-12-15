@@ -1,0 +1,53 @@
+{
+  "id": "permissions",
+  "order": 4,
+  "title": { "ru": "Права доступа (chmod)", "en": "File Permissions (chmod)" },
+  "summary": {
+    "ru": "Пойми права rwx и перестань чинить ошибки доступа через опасный chmod 777.",
+    "en": "Understand rwx permissions and stop 'fixing' errors with dangerous chmod 777."
+  },
+  "commandsCovered": ["chmod +x", "chmod 600", "chown"],
+  "theory": {
+    "ru": [
+      "В Linux права делятся на 3 группы: Владелец (u), Группа (g), Остальные (o). Каждой можно дать r (чтение, 4), w (запись, 2), x (запуск, 1).",
+      "Чтобы сделать скрипт запускаемым, достаточно chmod +x deploy.sh.",
+      "Для приватных SSH-ключей и .env используют chmod 600 (читать и писать может только владелец)."
+    ],
+    "en": [
+      "Linux permissions have 3 scopes: Owner (u), Group (g), Others (o), with r (read=4), w (write=2), x (execute=1).",
+      "To make a script executable, run chmod +x deploy.sh.",
+      "Private SSH keys and .env files use chmod 600 (read/write for owner only)."
+    ]
+  },
+  "aiTrap": {
+    "title": {
+      "ru": "Чинить любую ошибку 'Permission denied' командой chmod -R 777 /",
+      "en": "Fixing any 'Permission denied' error with chmod -R 777"
+    },
+    "badCommand": "sudo chmod -R 777 /var/www",
+    "explanation": {
+      "ru": "777 разрешает ЛЮБОМУ пользователю и процессу в системе читать, менять и запускать файлы. А SSH вообще откажется работать с ключом, если у него права шире 600.",
+      "en": "777 lets every user and process read, edit, and execute files. SSH will even reject private keys with permissions looser than 600."
+    }
+  },
+  "steps": [
+    {
+      "id": "lnx-4-step-1",
+      "type": "builder",
+      "prompt": {
+        "ru": "Собери команду, чтобы сделать скрипт deploy.sh исполняемым без выдачи лишних прав на запись всем подряд.",
+        "en": "Build the command to make deploy.sh executable without granting world-write access."
+      },
+      "hint": {
+        "ru": "chmod +x deploy.sh",
+        "en": "chmod +x deploy.sh"
+      },
+      "tokens": ["+x", "deploy.sh", "chmod", "777"],
+      "expectedCommand": "chmod +x deploy.sh",
+      "explanation": {
+        "ru": "+x добавляет только право на выполнение, не открывая файл на запись посторонним.",
+        "en": "+x grants execute permission cleanly without opening write access to others."
+      }
+    }
+  ]
+}

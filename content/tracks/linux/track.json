@@ -1,14 +1,25 @@
 {
   "id": "linux",
   "order": 4,
-  "status": "coming_soon",
+  "status": "active",
   "title": { "ru": "Linux", "en": "Linux" },
   "subtitle": { "ru": "Система и терминал", "en": "OS & Terminal" },
   "description": {
-    "ru": "Права доступа, процессы, systemd, логи и работа на VPS.",
-    "en": "Permissions, processes, systemd, logs, and VPS management."
+    "ru": "Навигация, логи, права доступа, процессы, systemd и безопасное управление VPS.",
+    "en": "Navigation, logs, permissions, processes, systemd, and safe VPS administration."
   },
   "icon": "linux",
   "accentColor": "#D97706",
-  "moduleFiles": []
+  "moduleFiles": [
+    "01-navigation.json",
+    "02-read-logs.json",
+    "03-pipes-redirects.json",
+    "04-permissions.json",
+    "05-processes-ports.json",
+    "06-systemd-services.json",
+    "07-disk-space.json",
+    "08-ssh-vps.json",
+    "09-env-variables.json",
+    "10-rm-safety.json"
+  ]
 }

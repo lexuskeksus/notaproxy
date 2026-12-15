@@ -1,0 +1,53 @@
+{
+  "id": "ssh-vs-https",
+  "order": 9,
+  "title": { "ru": "SSH-ключи vs HTTPS токены", "en": "SSH Keys vs HTTPS Tokens" },
+  "summary": {
+    "ru": "Настрой безопасную авторизацию с GitHub без ввода пароля при каждом push.",
+    "en": "Configure secure GitHub authentication without typing credentials on every push."
+  },
+  "commandsCovered": ["ssh-keygen", "ssh -T git@github.com"],
+  "theory": {
+    "ru": [
+      "GitHub давно отключил вход в Git по обычному паролю аккаунта.",
+      "Есть два способа: HTTPS (через Personal Access Token / Git Credential Manager) и SSH-ключ (пара публичного и приватного ключа).",
+      "Публичный ключ (.pub) добавляют в настройки GitHub, а приватный НИКОГДА никому не показывают."
+    ],
+    "en": [
+      "GitHub disabled account password authentication for Git long ago.",
+      "Two secure options exist: HTTPS (via Personal Access Token / Credential Manager) and SSH keys (public/private keypair).",
+      "Upload only the public key (.pub) to GitHub; NEVER share or commit your private key."
+    ]
+  },
+  "aiTrap": {
+    "title": {
+      "ru": "Вставить приватный SSH-ключ или GitHub PAT в чат с нейросетью или в код",
+      "en": "Pasting a private SSH key or GitHub PAT into an AI chat or source file"
+    },
+    "badCommand": "const GITHUB_TOKEN = \"ghp_xxxxxxxxxxxx\";",
+    "explanation": {
+      "ru": "Токен даёт полный доступ к твоим репозиториям. Никогда не сохраняй токены в коде и не отправляй их в публичные чаты.",
+      "en": "A token grants access to your repositories. Never hardcode tokens or paste them into chats."
+    }
+  },
+  "steps": [
+    {
+      "id": "gh-9-step-1",
+      "type": "builder",
+      "prompt": {
+        "ru": "Собери команду для проверки, работает ли твоё SSH-подключение к GitHub.",
+        "en": "Assemble the command to test whether your SSH connection to GitHub works."
+      },
+      "hint": {
+        "ru": "ssh -T git@github.com",
+        "en": "ssh -T git@github.com"
+      },
+      "tokens": ["git@github.com", "ssh", "-T", "ping"],
+      "expectedCommand": "ssh -T git@github.com",
+      "explanation": {
+        "ru": "Если ключ настроен верно, GitHub ответит: Hi <username>! You've successfully authenticated.",
+        "en": "If configured properly, GitHub replies: Hi <username>! You've successfully authenticated."
+      }
+    }
+  ]
+}

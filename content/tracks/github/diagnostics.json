@@ -1,0 +1,162 @@
+[
+  {
+    "id": "diag-gh-1",
+    "moduleId": "remote-origin",
+    "question": {
+      "ru": "Какая команда показывает URL удалённого репозитория, к которому привязана ваша папка?",
+      "en": "Which command shows the remote repository URLs linked to your local folder?"
+    },
+    "options": [
+      { "id": "a", "label": { "ru": "git remote -v", "en": "git remote -v" }, "isCorrect": true },
+      { "id": "b", "label": { "ru": "git status", "en": "git status" }, "isCorrect": false }
+    ],
+    "explanation": {
+      "ru": "git remote -v выводит настроенные удалённые адреса (обычно origin).",
+      "en": "git remote -v prints configured remote URLs (usually origin)."
+    }
+  },
+  {
+    "id": "diag-gh-2",
+    "moduleId": "clone-fork",
+    "question": {
+      "ru": "Что нужно сделать перед тем, как предлагать изменения в чужой open-source репозиторий без прав на запись?",
+      "en": "What should you do before contributing to an open-source repo where you have no write access?"
+    },
+    "options": [
+      { "id": "a", "label": { "ru": "Сделать Fork в свой аккаунт и клонировать свой форк", "en": "Fork it to your account and clone your fork" }, "isCorrect": true },
+      { "id": "b", "label": { "ru": "Скачать ZIP-архив", "en": "Download the ZIP archive" }, "isCorrect": false }
+    ],
+    "explanation": {
+      "ru": "Fork создаёт вашу личную копию на GitHub, из которой можно открыть Pull Request.",
+      "en": "Forking creates your own copy on GitHub from which you can open a Pull Request."
+    }
+  },
+  {
+    "id": "diag-gh-3",
+    "moduleId": "push-upstream",
+    "question": {
+      "ru": "Зачем при первом push новой ветки добавляют флаг -u (git push -u origin feat/x)?",
+      "en": "Why add -u on the first push of a new branch (git push -u origin feat/x)?"
+    },
+    "options": [
+      { "id": "a", "label": { "ru": "Чтобы связать локальную ветку с удалённой и дальше писать просто git push", "en": "To link the local branch to the remote so future pushes only need git push" }, "isCorrect": true },
+      { "id": "b", "label": { "ru": "Чтобы сразу влить ветку в main", "en": "To immediately merge the branch into main" }, "isCorrect": false }
+    ],
+    "explanation": {
+      "ru": "-u (--set-upstream) запоминает связь между локальной и удалённой веткой.",
+      "en": "-u (--set-upstream) saves the tracking relationship between local and remote branches."
+    }
+  },
+  {
+    "id": "diag-gh-4",
+    "moduleId": "fetch-vs-pull",
+    "question": {
+      "ru": "В чём разница между git fetch и git pull?",
+      "en": "What is the difference between git fetch and git pull?"
+    },
+    "options": [
+      { "id": "a", "label": { "ru": "fetch только скачивает обновления без изменения рабочих файлов, а pull сразу сливает их", "en": "fetch downloads updates without touching working files, while pull also merges them" }, "isCorrect": true },
+      { "id": "b", "label": { "ru": "Это полные синонимы", "en": "They are identical" }, "isCorrect": false }
+    ],
+    "explanation": {
+      "ru": "git pull = git fetch + git merge.",
+      "en": "git pull = git fetch + git merge."
+    }
+  },
+  {
+    "id": "diag-gh-5",
+    "moduleId": "pull-requests",
+    "question": {
+      "ru": "Зачем открывать Draft Pull Request?",
+      "en": "Why open a Draft Pull Request?"
+    },
+    "options": [
+      { "id": "a", "label": { "ru": "Показать работу в процессе и прогнать CI, не позволяя случайно влить PR", "en": "To share work-in-progress and run CI while preventing accidental merges" }, "isCorrect": true },
+      { "id": "b", "label": { "ru": "Чтобы удалить ветку на сервере", "en": "To delete the remote branch" }, "isCorrect": false }
+    ],
+    "explanation": {
+      "ru": "Draft PR идеально подходит для ранней обратной связи.",
+      "en": "Draft PRs are great for early feedback."
+    }
+  },
+  {
+    "id": "diag-gh-6",
+    "moduleId": "code-review",
+    "question": {
+      "ru": "Что выбрать в Code Review, если вы нашли критическую ошибку в PR?",
+      "en": "What should you choose in Code Review if you find a critical bug in a PR?"
+    },
+    "options": [
+      { "id": "a", "label": { "ru": "Request changes", "en": "Request changes" }, "isCorrect": true },
+      { "id": "b", "label": { "ru": "Approve", "en": "Approve" }, "isCorrect": false }
+    ],
+    "explanation": {
+      "ru": "Request changes блокирует слияние до исправления замечаний.",
+      "en": "Request changes blocks merging until the issues are addressed."
+    }
+  },
+  {
+    "id": "diag-gh-7",
+    "moduleId": "issues-labels",
+    "question": {
+      "ru": "Какое ключевое слово в описании PR автоматически закроет Issue #10 после merge?",
+      "en": "Which keyword in a PR description auto-closes Issue #10 on merge?"
+    },
+    "options": [
+      { "id": "a", "label": { "ru": "Closes #10", "en": "Closes #10" }, "isCorrect": true },
+      { "id": "b", "label": { "ru": "Mention #10", "en": "Mention #10" }, "isCorrect": false }
+    ],
+    "explanation": {
+      "ru": "Closes #10, Fixes #10 и Resolves #10 автоматически закрывают связанную задачу.",
+      "en": "Closes #10, Fixes #10, and Resolves #10 automatically close the linked issue."
+    }
+  },
+  {
+    "id": "diag-gh-8",
+    "moduleId": "branch-protection",
+    "question": {
+      "ru": "Зачем включают Branch Protection для ветки main?",
+      "en": "Why enable Branch Protection on main?"
+    },
+    "options": [
+      { "id": "a", "label": { "ru": "Чтобы запретить прямые пуши/force-push и требовать PR + проверки", "en": "To block direct/force pushes and require PRs + checks" }, "isCorrect": true },
+      { "id": "b", "label": { "ru": "Чтобы сделать репозиторий приватным", "en": "To make the repository private" }, "isCorrect": false }
+    ],
+    "explanation": {
+      "ru": "Защита веток страхует основную ветку от случайных поломок.",
+      "en": "Branch protection safeguards your main branch from accidental breakage."
+    }
+  },
+  {
+    "id": "diag-gh-9",
+    "moduleId": "ssh-vs-https",
+    "question": {
+      "ru": "Какой файл из SSH-пары нужно загрузить в настройки GitHub?",
+      "en": "Which file from an SSH keypair should you upload to GitHub settings?"
+    },
+    "options": [
+      { "id": "a", "label": { "ru": "Публичный ключ (.pub)", "en": "The public key (.pub)" }, "isCorrect": true },
+      { "id": "b", "label": { "ru": "Приватный ключ", "en": "The private key" }, "isCorrect": false }
+    ],
+    "explanation": {
+      "ru": "Приватный ключ всегда остаётся только на вашем устройстве.",
+      "en": "The private key must always stay strictly on your device."
+    }
+  },
+  {
+    "id": "diag-gh-10",
+    "moduleId": "github-actions",
+    "question": {
+      "ru": "В какой папке хранятся конфиги GitHub Actions?",
+      "en": "Which folder stores GitHub Actions workflow files?"
+    },
+    "options": [
+      { "id": "a", "label": { "ru": ".github/workflows/", "en": ".github/workflows/" }, "isCorrect": true },
+      { "id": "b", "label": { "ru": ".git/actions/", "en": ".git/actions/" }, "isCorrect": false }
+    ],
+    "explanation": {
+      "ru": "GitHub Actions читает YAML-файлы из .github/workflows/.",
+      "en": "GitHub Actions reads YAML workflows from .github/workflows/."
+    }
+  }
+]

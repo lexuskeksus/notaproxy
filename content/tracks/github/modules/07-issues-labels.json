@@ -1,0 +1,63 @@
+{
+  "id": "issues-labels",
+  "order": 7,
+  "title": { "ru": "Issues и связь с PR", "en": "Issues & Linking PRs" },
+  "summary": {
+    "ru": "Фиксируй задачи и баги в Issues и автоматически закрывай их при слиянии PR.",
+    "en": "Track bugs and tasks in Issues and auto-close them when merging a PR."
+  },
+  "commandsCovered": ["Closes #12", "Fixes #12"],
+  "theory": {
+    "ru": [
+      "GitHub Issues — это трекер задач и багов прямо рядом с кодом.",
+      "Если в описании Pull Request написать Closes #42 (или Fixes #42), GitHub сам закроет Issue #42, как только PR вольётся в main.",
+      "Так через полгода всегда можно найти, почему появилась та или иная строчка кода."
+    ],
+    "en": [
+      "GitHub Issues is a task and bug tracker living right next to your code.",
+      "Writing Closes #42 (or Fixes #42) in a PR description tells GitHub to auto-close Issue #42 on merge.",
+      "This creates a permanent audit trail explaining why any code change exists."
+    ]
+  },
+  "aiTrap": {
+    "title": {
+      "ru": "Писать в описании PR просто '#42' без ключевого слова",
+      "en": "Writing just '#42' in a PR without a linking keyword"
+    },
+    "badCommand": "PR body: Working on #42",
+    "explanation": {
+      "ru": "Простое упоминание #42 создаст ссылку, но НЕ закроет задачу автоматически после merge. Используй Closes #42 или Fixes #42.",
+      "en": "A bare #42 creates a reference, but does NOT auto-close the issue on merge. Use Closes #42 or Fixes #42."
+    }
+  },
+  "steps": [
+    {
+      "id": "gh-7-step-1",
+      "type": "consequence",
+      "prompt": {
+        "ru": "Какая фраза в описании Pull Request автоматически закроет Issue #15 после слияния в main?",
+        "en": "Which phrase in a PR description automatically closes Issue #15 when merged into main?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": { "ru": "Closes #15", "en": "Closes #15" },
+          "isCorrect": true,
+          "explanation": {
+            "ru": "Верно! GitHub распознаёт ключевые слова Closes, Fixes, Resolves.",
+            "en": "Correct! GitHub recognizes Closes, Fixes, and Resolves."
+          }
+        },
+        {
+          "id": "b",
+          "label": { "ru": "See #15", "en": "See #15" },
+          "isCorrect": false,
+          "explanation": {
+            "ru": "See #15 просто сделает кликабельную ссылку, но не закроет задачу.",
+            "en": "See #15 only links to the issue without closing it."
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "id": "env-variables",
+  "order": 9,
+  "title": { "ru": "Переменные окружения (ENV)", "en": "Environment Variables" },
+  "summary": {
+    "ru": "Храни секреты и настройки в переменных окружения, а не внутри кода.",
+    "en": "Store secrets and configuration in environment variables instead of source code."
+  },
+  "commandsCovered": ["printenv", "export"],
+  "theory": {
+    "ru": [
+      "Переменные окружения (PATH, PORT, DATABASE_URL) передают настройки программе снаружи.",
+      "export PORT=8080 задаёт переменную для текущей сессии терминала и запускаемых из неё программ.",
+      "Команда printenv (или env) выводит все текущие переменные — будь осторожен при записи экрана!"
+    ],
+    "en": [
+      "Environment variables (PATH, PORT, DATABASE_URL) pass configuration into programs from outside.",
+      "export PORT=8080 sets a variable for the current terminal session and child processes.",
+      "printenv (or env) prints all active variables—be careful when screen-sharing!"
+    ]
+  },
+  "aiTrap": {
+    "title": {
+      "ru": "Запустить printenv и скопировать весь вывод в чат с ИИ для отладки",
+      "en": "Running printenv and pasting the entire output into an AI chat"
+    },
+    "badCommand": "env | pbcopy",
+    "explanation": {
+      "ru": "В переменных окружения часто лежат токены, пароли БД и ключи облака. Никогда не отправляй полный вывод env в сторонние чаты.",
+      "en": "Environment variables often hold API tokens, DB passwords, and cloud keys. Never paste full env dumps into external chats."
+    }
+  },
+  "steps": [
+    {
+      "id": "lnx-9-step-1",
+      "type": "consequence",
+      "prompt": {
+        "ru": "Ты выполнил export PORT=4000 в одном окне терминала, а затем открыл ВТОРОЕ окно терминала. Будет ли там PORT=4000?",
+        "en": "You ran export PORT=4000 in one terminal window, then opened a SECOND terminal window. Will PORT=4000 be set there?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "ru": "Нет, export действует только внутри текущей сессии и её дочерних процессов",
+            "en": "No, export only applies to the current shell session and its child processes"
+          },
+          "isCorrect": true,
+          "explanation": {
+            "ru": "Верно! Для постоянного хранения используют файл .env или конфиг профиля/сервиса.",
+            "en": "Correct! For persistence, use a .env file, shell profile, or service config."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "ru": "Да, переменная сохраняется навсегда для всей системы",
+            "en": "Yes, it persists system-wide forever"
+          },
+          "isCorrect": false,
+          "explanation": {
+            "ru": "export работает только в рамках текущего процесса оболочки.",
+            "en": "export only lives within the current shell process."
+          }
+        }
+      ]
+    }
+  ]
+}

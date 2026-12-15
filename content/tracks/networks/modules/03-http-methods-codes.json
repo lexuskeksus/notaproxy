@@ -1,0 +1,69 @@
+{
+  "id": "http-methods-codes",
+  "order": 3,
+  "title": { "ru": "HTTP-методы и коды ответов", "en": "HTTP Methods & Status Codes" },
+  "summary": {
+    "ru": "Читай 401, 403, 404 и 502 как точную карту того, где именно сломался запрос.",
+    "en": "Read 401, 403, 404, and 502 as an exact map of where a request failed."
+  },
+  "commandsCovered": ["200", "401", "403", "404", "502"],
+  "theory": {
+    "ru": [
+      "Коды 2xx — успех (200 OK). Коды 3xx — перенаправление (301/302).",
+      "Коды 4xx — ошибка на стороне клиента: 401 (не авторизован), 403 (доступ запрещён даже с логином), 404 (не найден URL).",
+      "Коды 5xx — ошибка на сервере: 502 Bad Gateway почти всегда значит, что Nginx работает, а само приложение/контейнер за ним упало."
+    ],
+    "en": [
+      "2xx codes mean success (200 OK). 3xx codes mean redirects (301/302).",
+      "4xx codes mean client errors: 401 (unauthenticated), 403 (forbidden even when logged in), 404 (not found).",
+      "5xx codes mean server errors: 502 Bad Gateway usually means Nginx is alive, but your app/container behind it is down."
+    ]
+  },
+  "aiTrap": {
+    "title": {
+      "ru": "При ошибке 502 Bad Gateway перезагружать Nginx вместо проверки контейнера приложения",
+      "en": "Restarting Nginx on a 502 Bad Gateway instead of checking the backend container"
+    },
+    "badCommand": "systemctl restart nginx",
+    "explanation": {
+      "ru": "Раз Nginx выдал красивую страницу 502 — сам Nginx работает! Упал или слушает другой порт твой бэкенд за ним.",
+      "en": "If Nginx served a 502 page, Nginx itself is running! Your upstream backend crashed or is on the wrong port."
+    }
+  },
+  "steps": [
+    {
+      "id": "net-3-step-1",
+      "type": "consequence",
+      "prompt": {
+        "ru": "Сайт отвечает ошибкой 502 Bad Gateway (nginx). Где искать проблему в первую очередь?",
+        "en": "Your site returns 502 Bad Gateway (nginx). Where should you look first?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "ru": "Проверить, запущен ли контейнер/процесс приложения за Nginx и совпадает ли порт в proxy_pass",
+            "en": "Check if the backend app/container is running and matches the port in proxy_pass"
+          },
+          "isCorrect": true,
+          "explanation": {
+            "ru": "Верно! 502 означает, что прокси не смог достучаться до апстрима.",
+            "en": "Correct! 502 means the reverse proxy couldn't reach the upstream server."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "ru": "Продлить домен у регистратора",
+            "en": "Renew the domain name at the registrar"
+          },
+          "isCorrect": false,
+          "explanation": {
+            "ru": "Раз запрос дошёл до твоего Nginx, DNS и домен уже работают.",
+            "en": "Since the request reached your Nginx, DNS and the domain are already working."
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+[
+  {
+    "id": "diag-net-1",
+    "moduleId": "ip-ports",
+    "question": {
+      "ru": "На каком адресе должен слушать сервер внутри Docker-контейнера, чтобы принимать трафик снаружи?",
+      "en": "Which address should a server bind to inside a Docker container to accept external traffic?"
+    },
+    "options": [
+      { "id": "a", "label": { "ru": "0.0.0.0", "en": "0.0.0.0" }, "isCorrect": true },
+      { "id": "b", "label": { "ru": "127.0.0.1", "en": "127.0.0.1" }, "isCorrect": false }
+    ],
+    "explanation": {
+      "ru": "127.0.0.1 принимает запросы только изнутри самого контейнера; 0.0.0.0 слушает все интерфейсы.",
+      "en": "127.0.0.1 only accepts connections from inside the container; 0.0.0.0 listens on all interfaces."
+    }
+  },
+  {
+    "id": "diag-net-2",
+    "moduleId": "dns-records",
+    "question": {
+      "ru": "Какая DNS-запись привязывает домен к IPv4-адресу VPS?",
+      "en": "Which DNS record maps a domain name to a VPS IPv4 address?"
+    },
+    "options": [
+      { "id": "a", "label": { "ru": "A-запись", "en": "A record" }, "isCorrect": true },
+      { "id": "b", "label": { "ru": "MX-запись", "en": "MX record" }, "isCorrect": false }
+    ],
+    "explanation": {
+      "ru": "A-запись связывает имя домена с IPv4-адресом (MX отвечает за почту).",
+      "en": "An A record maps a domain to IPv4 (MX is for email)."
+    }
+  },
+  {
+    "id": "diag-net-3",
+    "moduleId": "http-methods-codes",
+    "question": {
+      "ru": "Что обычно означает ошибка 502 Bad Gateway от Nginx?",
+      "en": "What does 502 Bad Gateway from Nginx usually mean?"
+    },
+    "options": [
+      { "id": "a", "label": { "ru": "Nginx работает, но не смог достучаться до приложения/контейнера за ним", "en": "Nginx is running, but couldn't reach the backend app/container behind it" }, "isCorrect": true },
+      { "id": "b", "label": { "ru": "Истёк срок регистрации домена", "en": "The domain registration expired" }, "isCorrect": false }
+    ],
+    "explanation": {
+      "ru": "Проверьте, запущен ли бэкенд и правильный ли порт указан в proxy_pass.",
+      "en": "Check if your backend is running and listening on the port configured in proxy_pass."
+    }
+  },
+  {
+    "id": "diag-net-4",
+    "moduleId": "curl-debugging",
+    "question": {
+      "ru": "Какой флаг curl запрашивает только HTTP-заголовки без тела ответа?",
+      "en": "Which curl flag fetches only HTTP headers without the response body?"
+    },
+    "options": [
+      { "id": "a", "label": { "ru": "curl -I", "en": "curl -I" }, "isCorrect": true },
+      { "id": "b", "label": { "ru": "curl -k", "en": "curl -k" }, "isCorrect": false }
+    ],
+    "explanation": {
+      "ru": "-I (HEAD-запрос) возвращает только статус и заголовки.",
+      "en": "-I sends a HEAD request and prints only status and headers."
+    }
+  },
+  {
+    "id": "diag-net-5",
+    "moduleId": "https-tls",
+    "question": {
+      "ru": "Какой порт по умолчанию использует HTTPS?",
+      "en": "Which port does HTTPS use by default?"
+    },
+    "options": [
+      { "id": "a", "label": { "ru": "443", "en": "443" }, "isCorrect": true },
+      { "id": "b", "label": { "ru": "22", "en": "22" }, "isCorrect": false }
+    ],
+    "explanation": {
+      "ru": "HTTPS — 443, HTTP — 80, SSH — 22.",
+      "en": "HTTPS is 443, HTTP is 80, SSH is 22."
+    }
+  },
+  {
+    "id": "diag-net-6",
+    "moduleId": "reverse-proxy",
+    "question": {
+      "ru": "Зачем нужен обратный прокси (Nginx/Caddy), если на одной VPS работают два разных сайта?",
+      "en": "Why use a reverse proxy (Nginx/Caddy) when hosting two different sites on one VPS?"
+    },
+    "options": [
+      { "id": "a", "label": { "ru": "Чтобы принимать трафик на 80/443 и направлять его на разные внутренние порты по имени домена", "en": "To accept traffic on 80/443 and route by domain name to different internal ports" }, "isCorrect": true },
+      { "id": "b", "label": { "ru": "Чтобы ускорить работу процессора", "en": "To overclock the CPU" }, "isCorrect": false }
+    ],
+    "explanation": {
+      "ru": "Порты 80/443 может слушать только один процесс, а прокси распределяет запросы по доменам.",
+      "en": "Only one process can bind 80/443; the proxy routes requests by domain."
+    }
+  },
+  {
+    "id": "diag-net-7",
+    "moduleId": "cors-explained",
+    "question": {
+      "ru": "Где настраивается разрешение CORS (Access-Control-Allow-Origin)?",
+      "en": "Where is CORS (Access-Control-Allow-Origin) configured?"
+    },
+    "options": [
+      { "id": "a", "label": { "ru": "На стороне сервера (API или обратного прокси)", "en": "On the server side (API or reverse proxy)" }, "isCorrect": true },
+      { "id": "b", "label": { "ru": "В HTML-теге <meta>", "en": "In an HTML <meta> tag" }, "isCorrect": false }
+    ],
+    "explanation": {
+      "ru": "Браузер проверяет заголовки, которые прислал сервер.",
+      "en": "The browser enforces CORS based on headers returned by the server."
+    }
+  },
+  {
+    "id": "diag-net-8",
+    "moduleId": "firewall-ufw",
+    "question": {
+      "ru": "Что нужно сделать перед командой ufw enable на удалённой VPS?",
+      "en": "What must you do before running ufw enable on a remote VPS?"
+    },
+    "options": [
+      { "id": "a", "label": { "ru": "Разрешить SSH-порт (ufw allow 22)", "en": "Allow the SSH port (ufw allow 22)" }, "isCorrect": true },
+      { "id": "b", "label": { "ru": "Открыть порт PostgreSQL 5432 для всего интернета", "en": "Open PostgreSQL port 5432 to the world" }, "isCorrect": false }
+    ],
+    "explanation": {
+      "ru": "Без ufw allow 22 файрвол заблокирует ваше SSH-подключение.",
+      "en": "Without ufw allow 22, the firewall will block your SSH access."
+    }
+  },
+  {
+    "id": "diag-net-9",
+    "moduleId": "ping-traceroute",
+    "question": {
+      "ru": "Можно ли командой ping проверить, открыт ли конкретный TCP-порт 443?",
+      "en": "Can ping test whether a specific TCP port like 443 is open?"
+    },
+    "options": [
+      { "id": "a", "label": { "ru": "Нет, ping использует ICMP без портов; для портов нужен nc -zv или curl", "en": "No, ping uses ICMP without ports; use nc -zv or curl for ports" }, "isCorrect": true },
+      { "id": "b", "label": { "ru": "Да, через ping host:443", "en": "Yes, via ping host:443" }, "isCorrect": false }
+    ],
+    "explanation": {
+      "ru": "ICMP не знает о портах — проверяйте TCP-порты через nc или curl.",
+      "en": "ICMP has no ports—check TCP ports with nc or curl."
+    }
+  },
+  {
+    "id": "diag-net-10",
+    "moduleId": "webhooks-timeouts",
+    "question": {
+      "ru": "Почему внешний сервис (например, Telegram) не может слать webhook на http://localhost:3000?",
+      "en": "Why can't an external service (like Telegram) send webhooks to http://localhost:3000?"
+    },
+    "options": [
+      { "id": "a", "label": { "ru": "localhost доступен только на вашей локальной машине; внешнему сервису нужен публичный URL", "en": "localhost is only reachable on your local machine; external services need a public URL" }, "isCorrect": true },
+      { "id": "b", "label": { "ru": "Telegram не поддерживает порт 3000", "en": "Telegram doesn't support port 3000" }, "isCorrect": false }
+    ],
+    "explanation": {
+      "ru": "Для вебхуков нужен публичный домен на VPS или туннель (ngrok/cloudflared).",
+      "en": "Webhooks require a public domain on a VPS or a tunnel (ngrok/cloudflared)."
+    }
+  }
+]

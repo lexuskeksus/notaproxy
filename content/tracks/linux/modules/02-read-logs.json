@@ -1,0 +1,53 @@
+{
+  "id": "read-logs",
+  "order": 2,
+  "title": { "ru": "Чтение логов и поиск ошибок", "en": "Reading Logs & Searching" },
+  "summary": {
+    "ru": "Быстро находи нужную ошибку в многотысячном файле логов.",
+    "en": "Quickly find the exact error inside huge log files."
+  },
+  "commandsCovered": ["tail -f", "grep"],
+  "theory": {
+    "ru": [
+      "cat выводит весь файл сразу — для лога на 50 000 строк это неудобно.",
+      "tail -n 50 показывает последние 50 строк, а tail -f следит за новыми строками в реальном времени.",
+      "grep \"ERROR\" app.log находит только строки, содержащие слово ERROR."
+    ],
+    "en": [
+      "cat dumps the whole file at once—bad for a 50,000-line log.",
+      "tail -n 50 shows the last 50 lines, and tail -f streams new lines live.",
+      "grep \"ERROR\" app.log filters only lines containing ERROR."
+    ]
+  },
+  "aiTrap": {
+    "title": {
+      "ru": "Открывать 2-гигабайтный лог через cat",
+      "en": "Running cat on a 2GB log file"
+    },
+    "badCommand": "cat /var/log/nginx/access.log",
+    "explanation": {
+      "ru": "Терминал зависнет, выводя миллионы строк. Для больших файлов всегда используй tail, less или grep.",
+      "en": "Your terminal will freeze printing millions of lines. Always use tail, less, or grep for large files."
+    }
+  },
+  "steps": [
+    {
+      "id": "lnx-2-step-1",
+      "type": "builder",
+      "prompt": {
+        "ru": "Собери команду, чтобы следить за новыми строками в файле app.log в реальном времени.",
+        "en": "Build the command to follow new lines in app.log in real time."
+      },
+      "hint": {
+        "ru": "Используй tail -f app.log",
+        "en": "Use tail -f app.log"
+      },
+      "tokens": ["app.log", "-f", "tail", "cat"],
+      "expectedCommand": "tail -f app.log",
+      "explanation": {
+        "ru": "Флаг -f (follow) держит вывод открытым и печатает новые события сразу при их появлении.",
+        "en": "-f (follow) keeps streaming new log entries as they are written."
+      }
+    }
+  ]
+}

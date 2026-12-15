@@ -1,0 +1,53 @@
+{
+  "id": "firewall-ufw",
+  "order": 8,
+  "title": { "ru": "Файрвол на VPS (UFW)", "en": "VPS Firewall (UFW)" },
+  "summary": {
+    "ru": "Оставь открытыми только нужные порты (22, 80, 443) и закрой базы данных от интернета.",
+    "en": "Keep only required ports (22, 80, 443) open and shield databases from the public internet."
+  },
+  "commandsCovered": ["ufw allow", "ufw status"],
+  "theory": {
+    "ru": [
+      "Файрвол UFW (Uncomplicated Firewall) блокирует лишние входящие порты на уровне Linux.",
+      "Открытыми для всего мира должны быть только 22 (SSH), 80 (HTTP) и 443 (HTTPS). Порты PostgreSQL (5432) или Redis (6379) нельзя светить наружу.",
+      "Важно: прежде чем включать ufw enable, ОБЯЗАТЕЛЬНО разреши порт SSH (ufw allow 22), иначе выкинет с сервера."
+    ],
+    "en": [
+      "UFW (Uncomplicated Firewall) blocks unwanted incoming ports at the OS level.",
+      "Only expose 22 (SSH), 80 (HTTP), and 443 (HTTPS) publicly. Never expose PostgreSQL (5432) or Redis (6379) to the internet.",
+      "Crucial: run ufw allow 22 BEFORE ufw enable so you don't lock yourself out of SSH."
+    ]
+  },
+  "aiTrap": {
+    "title": {
+      "ru": "Включить ufw enable, забыв предварительно разрешить порт 22 (SSH)",
+      "en": "Running ufw enable before allowing port 22 (SSH)"
+    },
+    "badCommand": "sudo ufw default deny incoming && sudo ufw enable",
+    "explanation": {
+      "ru": "При следующем подключении по SSH порт 22 будет закрыт, и зайти на VPS можно будет только через VNC-консоль в панели хостинга.",
+      "en": "Port 22 will be blocked, locking you out until you use the hosting provider's web VNC console."
+    }
+  },
+  "steps": [
+    {
+      "id": "net-8-step-1",
+      "type": "builder",
+      "prompt": {
+        "ru": "Собери команду, чтобы разрешить входящие подключения по SSH (порт 22) в UFW.",
+        "en": "Build the command to allow incoming SSH (port 22) in UFW."
+      },
+      "hint": {
+        "ru": "ufw allow 22",
+        "en": "ufw allow 22"
+      },
+      "tokens": ["22", "ufw", "allow", "enable"],
+      "expectedCommand": "ufw allow 22",
+      "explanation": {
+        "ru": "Всегда разрешай 22 (и 80/443 при необходимости) ДО включения файрвола.",
+        "en": "Always allow 22 (and 80/443) BEFORE enabling the firewall."
+      }
+    }
+  ]
+}

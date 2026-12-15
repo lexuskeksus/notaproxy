@@ -1,0 +1,70 @@
+{
+  "id": "pipes-redirects",
+  "order": 3,
+  "title": { "ru": "Пайпы (|) и перенаправление (>)", "en": "Pipes (|) & Redirects (>)" },
+  "summary": {
+    "ru": "Комбинируй простые команды в мощные цепочки и не перезаписывай случайно файлы.",
+    "en": "Combine simple commands into pipelines and avoid overwriting files by mistake."
+  },
+  "commandsCovered": ["|", ">", ">>"],
+  "theory": {
+    "ru": [
+      "Символ | (пайп) передаёт вывод одной команды на вход другой: например, ps aux | grep node.",
+      "Одинарная стрелка > записывает вывод в файл, ПОЛНОСТЬЮ перезаписывая его содержимое.",
+      "Двойная стрелка >> дописывает вывод в конец файла, сохраняя старые строки."
+    ],
+    "en": [
+      "The pipe | passes output from one command as input to the next: e.g., ps aux | grep node.",
+      "Single > writes output to a file, OVERWRITING its entire previous contents.",
+      "Double >> appends output to the end of a file while keeping existing lines."
+    ]
+  },
+  "aiTrap": {
+    "title": {
+      "ru": "Использовать > вместо >> при добавлении строки в конфиг или .env",
+      "en": "Using > instead of >> when adding a line to a config or .env"
+    },
+    "badCommand": "echo \"PORT=8080\" > .env",
+    "explanation": {
+      "ru": "Одинарная стрелка > мгновенно сотрёт все остальные переменные и ключи в .env, оставив только одну строку PORT=8080!",
+      "en": "A single > wipes every other variable in .env, leaving only PORT=8080!"
+    }
+  },
+  "steps": [
+    {
+      "id": "lnx-3-step-1",
+      "type": "consequence",
+      "prompt": {
+        "ru": "В файле .env уже есть 10 важных ключей. Что сделает команда echo \"DEBUG=true\" > .env?",
+        "en": "Your .env file already has 10 important keys. What does echo \"DEBUG=true\" > .env do?"
+      },
+      "command": "echo \"DEBUG=true\" > .env",
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "ru": "Полностью сотрёт все 10 старых ключей и оставит только DEBUG=true",
+            "en": "Overwrites the file completely, erasing all 10 keys and leaving only DEBUG=true"
+          },
+          "isCorrect": true,
+          "explanation": {
+            "ru": "Точно! Для добавления в конец файла всегда используй >>.",
+            "en": "Exact! Always use >> to append safely."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "ru": "Аккуратно допишет DEBUG=true в конец файла",
+            "en": "Safely appends DEBUG=true to the end of the file"
+          },
+          "isCorrect": false,
+          "explanation": {
+            "ru": "Дописывает только >>, а одинарная > перезаписывает весь файл.",
+            "en": "Only >> appends; single > truncates and overwrites."
+          }
+        }
+      ]
+    }
+  ]
+}

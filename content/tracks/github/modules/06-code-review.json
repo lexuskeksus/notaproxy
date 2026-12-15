@@ -1,0 +1,69 @@
+{
+  "id": "code-review",
+  "order": 6,
+  "title": { "ru": "Code Review", "en": "Code Review" },
+  "summary": {
+    "ru": "Проверяй изменения построчно на GitHub — особенно если код писал ИИ.",
+    "en": "Review diffs line by line on GitHub—especially when code was AI-generated."
+  },
+  "commandsCovered": ["Files changed", "Request changes", "Approve"],
+  "theory": {
+    "ru": [
+      "Во вкладке Files changed на GitHub видно только те строки, которые изменились в PR.",
+      "Хорошее ревью проверяет не только «работает ли», но и граничные случаи: безопасность, утечку секретов, обработку ошибок.",
+      "Если нашёл проблему — оставляй комментарий к конкретной строке и выбирай Request changes вместо Approve."
+    ],
+    "en": [
+      "The Files changed tab on GitHub isolates the exact lines modified in a PR.",
+      "A solid review checks edge cases: security, leaked secrets, and error handling—not just the happy path.",
+      "If you spot an issue, comment on the specific line and choose Request changes instead of Approve."
+    ]
+  },
+  "aiTrap": {
+    "title": {
+      "ru": "Ставить Approve за 3 секунды, не открывая вкладку Files changed",
+      "en": "Clicking Approve in 3 seconds without opening Files changed"
+    },
+    "badCommand": "# LGTM! (without reading the diff)",
+    "explanation": {
+      "ru": "Формальное 'LGTM' (Looks Good To Me) пропускает баги в продакшен, где потом вся команда тратит ночь на их поиск.",
+      "en": "Rubber-stamping 'LGTM' ships bugs straight to production where everyone pays the price."
+    }
+  },
+  "steps": [
+    {
+      "id": "gh-6-step-1",
+      "type": "consequence",
+      "prompt": {
+        "ru": "При проверке чужого (или сгенерированного ИИ) PR ты заметил захардкоженный API-ключ в config.ts. Твои действия?",
+        "en": "While reviewing a PR you spot a hardcoded API key in config.ts. What should you do?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "ru": "Выбрать Request changes, указать строку с ключом и предупредить о перевыпуске ключа",
+            "en": "Select Request changes, flag the line, and advise rotating the exposed key"
+          },
+          "isCorrect": true,
+          "explanation": {
+            "ru": "Верно! Такой PR нельзя мержить, а ключ уже мог попасть в историю.",
+            "en": "Correct! Never merge exposed secrets, and always rotate the key."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "ru": "Нажать Approve, чтобы не задерживать релиз, а потом удалить ключ позже",
+            "en": "Click Approve so you don't block the release and delete it later"
+          },
+          "isCorrect": false,
+          "explanation": {
+            "ru": "Секрет попадёт в историю main и останется там навсегда.",
+            "en": "The secret will be baked into main's history permanently."
+          }
+        }
+      ]
+    }
+  ]
+}

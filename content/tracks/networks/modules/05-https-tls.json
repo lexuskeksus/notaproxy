@@ -1,0 +1,47 @@
+{
+  "id": "https-tls",
+  "order": 5,
+  "title": { "ru": "HTTPS, TLS и сертификаты", "en": "HTTPS, TLS & Certificates" },
+  "summary": {
+    "ru": "Пойми, как работает замочек в браузере и почему сертификаты Let's Encrypt нужно обновлять.",
+    "en": "Understand how browser HTTPS works and why Let's Encrypt certificates renew every 90 days."
+  },
+  "commandsCovered": ["HTTPS 443", "TLS", "Let's Encrypt"],
+  "theory": {
+    "ru": [
+      "HTTP передаёт данные открытым текстом, а HTTPS шифрует трафик с помощью TLS-сертификата на порту 443.",
+      "Let's Encrypt выдаёт бесплатные доверенные сертификаты на 90 дней, которые автоматически продлеваются (например, через Caddy или Certbot).",
+      "Если на сайте вдруг появилось предупреждение «Подключение не защищено» — проверь дату истечения сертификата и автопродление."
+    ],
+    "en": [
+      "HTTP sends plaintext, whereas HTTPS encrypts traffic using a TLS certificate on port 443.",
+      "Let's Encrypt issues free trusted certificates valid for 90 days, auto-renewed by Caddy or Certbot.",
+      "If browsers suddenly show 'Your connection is not private', check certificate expiration and auto-renewal."
+    ]
+  },
+  "aiTrap": {
+    "title": {
+      "ru": "Игнорировать ошибку SSL и советовать пользователям 'нажать Дополнительно -> Перейти'",
+      "en": "Ignoring an expired SSL cert and telling users to click 'Proceed anyway'"
+    },
+    "badCommand": "curl -k https://mysite.com",
+    "explanation": {
+      "ru": "Флаг -k (--insecure) в curl отключает проверку сертификата. Для разовой отладки допустимо, но в коде и продакшене это дыра в безопасности.",
+      "en": "curl -k (--insecure) disables certificate verification. Never disable TLS verification in production code."
+    }
+  },
+  "steps": [
+    {
+      "id": "net-5-step-1",
+      "type": "consequence",
+      "prompt": {
+        "ru": "Какой порт по умолчанию использует HTTPS-трафик?",
+        "en": "Which port does HTTPS traffic use by default?"
+      },
+      "options": [
+        { "id": "a", "label": { "ru": "443", "en": "443" }, "isCorrect": true, "explanation": { "ru": "Верно! HTTP — 80, HTTPS — 443.", "en": "Correct! HTTP uses 80, HTTPS uses 443." } },
+        { "id": "b", "label": { "ru": "80", "en": "80" }, "isCorrect": false, "explanation": { "ru": "Порт 80 используется для незашифрованного HTTP.", "en": "Port 80 is for unencrypted HTTP." } }
+      ]
+    }
+  ]
+}

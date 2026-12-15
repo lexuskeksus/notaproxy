@@ -1,0 +1,69 @@
+{
+  "id": "ssh-vps",
+  "order": 8,
+  "title": { "ru": "Безопасный SSH к VPS", "en": "Secure SSH to VPS" },
+  "summary": {
+    "ru": "Подключайся к серверу по SSH-ключам и защищай вход от брутфорса паролей.",
+    "en": "Connect to your VPS with SSH keys and protect login against password brute-force."
+  },
+  "commandsCovered": ["ssh user@ip", "ssh-copy-id"],
+  "theory": {
+    "ru": [
+      "SSH — основной способ управления VPS. Подключение выглядит так: ssh root@123.45.67.89.",
+      "Свежую VPS боты начинают подбирать по паролю уже через 5 минут после включения.",
+      "Хорошая практика: залить свой SSH-ключ через ssh-copy-id, а затем отключить вход по паролю (PasswordAuthentication no) в /etc/ssh/sshd_config."
+    ],
+    "en": [
+      "SSH is the standard way to manage a VPS: ssh user@123.45.67.89.",
+      "Bots start brute-forcing SSH passwords on fresh VPS IPs within minutes.",
+      "Best practice: copy your SSH key with ssh-copy-id, then disable password logins (PasswordAuthentication no) in /etc/ssh/sshd_config."
+    ]
+  },
+  "aiTrap": {
+    "title": {
+      "ru": "Отключить вход по паролю ДО того, как проверил вход по SSH-ключу",
+      "en": "Disabling SSH password login BEFORE testing your SSH key"
+    },
+    "badCommand": "sed -i 's/PasswordAuthentication yes/PasswordAuthentication no/' /etc/ssh/sshd_config && systemctl restart ssh",
+    "explanation": {
+      "ru": "Если ключ на самом деле не добавился или у него неверные права, ты заблокируешь себе доступ к серверу и пойдёшь в аварийную консоль провайдера.",
+      "en": "If your key wasn't installed properly, you'll lock yourself out and need the provider's recovery console."
+    }
+  },
+  "steps": [
+    {
+      "id": "lnx-8-step-1",
+      "type": "consequence",
+      "prompt": {
+        "ru": "Ты настроил SSH-ключ для своей VPS. Что нужно сделать ПЕРЕД тем, как отключать вход по паролю?",
+        "en": "You configured an SSH key for your VPS. What must you do BEFORE disabling password authentication?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "ru": "Открыть новое окно терминала и убедиться, что вход по ключу реально работает без пароля",
+            "en": "Open a new terminal window and verify key-based login actually works without a password"
+          },
+          "isCorrect": true,
+          "explanation": {
+            "ru": "Золотое правило администрирования: никогда не закрывай текущую SSH-сессию, пока не проверил новую в соседнем окне!",
+            "en": "Golden rule of sysadmin: never close your active SSH session before testing the new config in a second window!"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "ru": "Сразу перезагрузить сервер",
+            "en": "Immediately reboot the server"
+          },
+          "isCorrect": false,
+          "explanation": {
+            "ru": "После перезагрузки при ошибке в ключе ты останешься снаружи.",
+            "en": "If the key setup has a typo, rebooting locks you out."
+          }
+        }
+      ]
+    }
+  ]
+}

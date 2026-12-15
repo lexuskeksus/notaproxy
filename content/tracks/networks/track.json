@@ -1,14 +1,25 @@
 {
   "id": "networks",
   "order": 5,
-  "status": "coming_soon",
+  "status": "active",
   "title": { "ru": "Сети", "en": "Networks" },
   "subtitle": { "ru": "DNS, порты, прокси", "en": "DNS, Ports, Proxy" },
   "description": {
-    "ru": "DNS, порты, HTTPS, Nginx/Caddy и диагностика соединений.",
-    "en": "DNS, ports, HTTPS, Nginx/Caddy, and connection debugging."
+    "ru": "Разберись с localhost vs 0.0.0.0, DNS, HTTPS, обратным прокси, CORS и диагностикой 502 ошибок.",
+    "en": "Master localhost vs 0.0.0.0, DNS, HTTPS, reverse proxies, CORS, and debugging 502 errors."
   },
   "icon": "network",
   "accentColor": "#4F46E5",
-  "moduleFiles": []
+  "moduleFiles": [
+    "01-ip-ports.json",
+    "02-dns-records.json",
+    "03-http-methods-codes.json",
+    "04-curl-debugging.json",
+    "05-https-tls.json",
+    "06-reverse-proxy.json",
+    "07-cors-explained.json",
+    "08-firewall-ufw.json",
+    "09-ping-traceroute.json",
+    "10-webhooks-timeouts.json"
+  ]
 }

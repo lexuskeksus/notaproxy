@@ -1,0 +1,53 @@
+{
+  "id": "ping-traceroute",
+  "order": 9,
+  "title": { "ru": "Проверка доступности порта", "en": "Testing Port Reachability" },
+  "summary": {
+    "ru": "Узнай, почему ping проходит, а сайт или порт базы данных не отвечает.",
+    "en": "Learn why ping can succeed while a website or database port refuses connections."
+  },
+  "commandsCovered": ["ping", "nc -zv"],
+  "theory": {
+    "ru": [
+      "ping проверяет только базовую доступность сервера по протоколу ICMP — он НЕ проверяет, запущен ли сайт на порту 443.",
+      "Более того, многие серверы вообще блокируют ICMP, поэтому ping молчит, хотя сайт работает.",
+      "Чтобы проверить конкретный TCP-порт (например, открыт ли 443 на сервере), используют nc -zv <хост> <порт>."
+    ],
+    "en": [
+      "ping only tests basic ICMP reachability—it does NOT check whether your web server is listening on port 443.",
+      "Moreover, many servers block ICMP, so ping may fail even when the site works.",
+      "To test an actual TCP port, use nc -zv <host> <port>."
+    ]
+  },
+  "aiTrap": {
+    "title": {
+      "ru": "Пытаться пинговать адрес вместе с портом (ping 1.2.3.4:8080)",
+      "en": "Trying to ping an IP with a port (ping 1.2.3.4:8080)"
+    },
+    "badCommand": "ping notaproxy.site:443",
+    "explanation": {
+      "ru": "У протокола ICMP (ping) вообще нет понятия портов! Для проверки портов используй nc -zv или curl.",
+      "en": "ICMP (ping) has no concept of ports! Use nc -zv or curl to test ports."
+    }
+  },
+  "steps": [
+    {
+      "id": "net-9-step-1",
+      "type": "builder",
+      "prompt": {
+        "ru": "Собери команду netcat (nc), чтобы проверить, открыт ли TCP-порт 443 на notaproxy.site.",
+        "en": "Build the netcat (nc) command to test if TCP port 443 is open on notaproxy.site."
+      },
+      "hint": {
+        "ru": "nc -zv notaproxy.site 443",
+        "en": "nc -zv notaproxy.site 443"
+      },
+      "tokens": ["443", "nc", "notaproxy.site", "-zv"],
+      "expectedCommand": "nc -zv notaproxy.site 443",
+      "explanation": {
+        "ru": "-z сканирует без отправки данных, -v выводит подробный результат (succeeded / refused).",
+        "en": "-z scans without sending data, -v prints a clear succeeded or refused result."
+      }
+    }
+  ]
+}

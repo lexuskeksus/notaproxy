@@ -1,0 +1,162 @@
+[
+  {
+    "id": "diag-lnx-1",
+    "moduleId": "navigation",
+    "question": {
+      "ru": "Какая команда покажет скрытые файлы вроде .env и .gitignore в текущей папке?",
+      "en": "Which command reveals hidden dotfiles like .env and .gitignore in the current folder?"
+    },
+    "options": [
+      { "id": "a", "label": { "ru": "ls -la", "en": "ls -la" }, "isCorrect": true },
+      { "id": "b", "label": { "ru": "pwd", "en": "pwd" }, "isCorrect": false }
+    ],
+    "explanation": {
+      "ru": "Флаг -a включает отображение скрытых файлов, начинающихся с точки.",
+      "en": "The -a flag shows hidden files starting with a dot."
+    }
+  },
+  {
+    "id": "diag-lnx-2",
+    "moduleId": "read-logs",
+    "question": {
+      "ru": "Как следить за новыми строками в файле лога в реальном времени?",
+      "en": "How do you follow new lines appended to a log file in real time?"
+    },
+    "options": [
+      { "id": "a", "label": { "ru": "tail -f app.log", "en": "tail -f app.log" }, "isCorrect": true },
+      { "id": "b", "label": { "ru": "cat app.log", "en": "cat app.log" }, "isCorrect": false }
+    ],
+    "explanation": {
+      "ru": "tail -f выводит новые строки по мере их записи.",
+      "en": "tail -f streams new log lines as they are written."
+    }
+  },
+  {
+    "id": "diag-lnx-3",
+    "moduleId": "pipes-redirects",
+    "question": {
+      "ru": "Какой оператор ДОПИСЫВАЕТ вывод в конец файла, не стирая его старое содержимое?",
+      "en": "Which operator APPENDS output to the end of a file without overwriting existing content?"
+    },
+    "options": [
+      { "id": "a", "label": { "ru": ">>", "en": ">>" }, "isCorrect": true },
+      { "id": "b", "label": { "ru": ">", "en": ">" }, "isCorrect": false }
+    ],
+    "explanation": {
+      "ru": ">> дописывает в конец, а одинарная > полностью перезаписывает файл.",
+      "en": ">> appends, whereas single > overwrites the entire file."
+    }
+  },
+  {
+    "id": "diag-lnx-4",
+    "moduleId": "permissions",
+    "question": {
+      "ru": "Как сделать скрипт deploy.sh запускаемым, не открывая его всем на запись?",
+      "en": "How do you make deploy.sh executable without granting write permissions to everyone?"
+    },
+    "options": [
+      { "id": "a", "label": { "ru": "chmod +x deploy.sh", "en": "chmod +x deploy.sh" }, "isCorrect": true },
+      { "id": "b", "label": { "ru": "chmod 777 deploy.sh", "en": "chmod 777 deploy.sh" }, "isCorrect": false }
+    ],
+    "explanation": {
+      "ru": "chmod +x добавляет только право на выполнение.",
+      "en": "chmod +x adds only the execute permission."
+    }
+  },
+  {
+    "id": "diag-lnx-5",
+    "moduleId": "processes-ports",
+    "question": {
+      "ru": "Какая команда показывает открытые порты и процессы, которые их слушают?",
+      "en": "Which command lists listening ports and the processes owning them?"
+    },
+    "options": [
+      { "id": "a", "label": { "ru": "ss -tulpn", "en": "ss -tulpn" }, "isCorrect": true },
+      { "id": "b", "label": { "ru": "df -h", "en": "df -h" }, "isCorrect": false }
+    ],
+    "explanation": {
+      "ru": "ss -tulpn показывает TCP/UDP порты и их PID.",
+      "en": "ss -tulpn displays TCP/UDP sockets and their PIDs."
+    }
+  },
+  {
+    "id": "diag-lnx-6",
+    "moduleId": "systemd-services",
+    "question": {
+      "ru": "Как проверить статус фоновой службы nginx?",
+      "en": "How do you check the status of the nginx background service?"
+    },
+    "options": [
+      { "id": "a", "label": { "ru": "systemctl status nginx", "en": "systemctl status nginx" }, "isCorrect": true },
+      { "id": "b", "label": { "ru": "nginx --status", "en": "nginx --status" }, "isCorrect": false }
+    ],
+    "explanation": {
+      "ru": "systemctl status управляет отчётами о состоянии служб systemd.",
+      "en": "systemctl status reports the state and recent logs of systemd units."
+    }
+  },
+  {
+    "id": "diag-lnx-7",
+    "moduleId": "disk-space",
+    "question": {
+      "ru": "Какая команда покажет свободное место на дисках в GB/MB?",
+      "en": "Which command shows free disk space in GB/MB?"
+    },
+    "options": [
+      { "id": "a", "label": { "ru": "df -h", "en": "df -h" }, "isCorrect": true },
+      { "id": "b", "label": { "ru": "free -h", "en": "free -h" }, "isCorrect": false }
+    ],
+    "explanation": {
+      "ru": "df -h показывает диски, а free -h — оперативную память (RAM).",
+      "en": "df -h shows disks, while free -h shows RAM."
+    }
+  },
+  {
+    "id": "diag-lnx-8",
+    "moduleId": "ssh-vps",
+    "question": {
+      "ru": "Что важно проверить перед отключением входа по паролю в SSH?",
+      "en": "What is crucial to verify before disabling SSH password authentication?"
+    },
+    "options": [
+      { "id": "a", "label": { "ru": "Что вход по SSH-ключу успешно работает в новом окне терминала", "en": "That SSH key login works in a separate terminal window" }, "isCorrect": true },
+      { "id": "b", "label": { "ru": "Ничего, можно сразу закрыть все окна", "en": "Nothing, you can close all sessions right away" }, "isCorrect": false }
+    ],
+    "explanation": {
+      "ru": "Проверка в отдельной сессии страхует от блокировки доступа к VPS.",
+      "en": "Testing in a new session prevents locking yourself out of the VPS."
+    }
+  },
+  {
+    "id": "diag-lnx-9",
+    "moduleId": "env-variables",
+    "question": {
+      "ru": "Сохраняется ли переменная, заданная через export FOO=bar, в другом открытом окне терминала?",
+      "en": "Does a variable set with export FOO=bar persist in another terminal window?"
+    },
+    "options": [
+      { "id": "a", "label": { "ru": "Нет, только в текущей сессии и её дочерних процессах", "en": "No, only in the current shell session and its child processes" }, "isCorrect": true },
+      { "id": "b", "label": { "ru": "Да, для всех пользователей", "en": "Yes, for all users" }, "isCorrect": false }
+    ],
+    "explanation": {
+      "ru": "export работает только в пределах текущей сессии оболочки.",
+      "en": "export only affects the current shell session."
+    }
+  },
+  {
+    "id": "diag-lnx-10",
+    "moduleId": "rm-safety",
+    "question": {
+      "ru": "Попадают ли файлы в Корзину после команды rm в терминале Linux?",
+      "en": "Do files go to the Trash bin after running rm in a Linux terminal?"
+    },
+    "options": [
+      { "id": "a", "label": { "ru": "Нет, rm удаляет файлы напрямую и безвозвратно", "en": "No, rm deletes files directly and permanently" }, "isCorrect": true },
+      { "id": "b", "label": { "ru": "Да, их можно восстановить из ~/.Trash", "en": "Yes, they can be restored from ~/.Trash" }, "isCorrect": false }
+    ],
+    "explanation": {
+      "ru": "В стандартном CLI Linux нет корзины — проверяйте путь перед удалением.",
+      "en": "Standard Linux CLI has no Trash—always verify paths before deleting."
+    }
+  }
+]

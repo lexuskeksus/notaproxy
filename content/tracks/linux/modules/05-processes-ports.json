@@ -1,0 +1,69 @@
+{
+  "id": "processes-ports",
+  "order": 5,
+  "title": { "ru": "Процессы и занятые порты", "en": "Processes & Busy Ports" },
+  "summary": {
+    "ru": "Находи, кто занимает порт 8080 или съедает 100% CPU на сервере.",
+    "en": "Find out what is holding port 8080 or eating 100% CPU on your server."
+  },
+  "commandsCovered": ["ps aux", "ss -tulpn", "kill"],
+  "theory": {
+    "ru": [
+      "Ошибка EADDRINUSE: address already in use означает, что нужный порт уже занят другим процессом.",
+      "Команда ss -tulpn показывает все открытые порты и какой именно процесс (PID) их слушает.",
+      "Узнав PID процесса, его можно корректно остановить командой kill <PID> (и только если завис — kill -9 <PID>)."
+    ],
+    "en": [
+      "EADDRINUSE: address already in use means another process is already listening on that port.",
+      "ss -tulpn lists all listening ports and the exact process (PID) owning each one.",
+      "Once you have the PID, stop it gracefully with kill <PID> (use kill -9 <PID> only if frozen)."
+    ]
+  },
+  "aiTrap": {
+    "title": {
+      "ru": "Делать killall node на сервере, где крутятся и другие проекты",
+      "en": "Running killall node on a VPS hosting multiple projects"
+    },
+    "badCommand": "sudo killall -9 node",
+    "explanation": {
+      "ru": "killall убьёт ВСЕ процессы Node.js на сервере, включая соседние рабочие проекты. Всегда находи точный PID!",
+      "en": "killall terminates EVERY Node.js process on the server, including other live projects. Always target the exact PID!"
+    }
+  },
+  "steps": [
+    {
+      "id": "lnx-5-step-1",
+      "type": "consequence",
+      "prompt": {
+        "ru": "На одной VPS работают два твоих проекта на Node.js. Один завис. Почему опасно запускать killall node?",
+        "en": "Two Node.js projects run on the same VPS. One froze. Why is killall node dangerous?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "ru": "Оно убьёт оба проекта сразу; нужно найти PID конкретного процесса и остановить его через kill <PID>",
+            "en": "It kills both projects; find the specific PID and stop it with kill <PID>"
+          },
+          "isCorrect": true,
+          "explanation": {
+            "ru": "Верно! Точечный kill по PID сохранит соседний проект живым.",
+            "en": "Correct! Targeting the exact PID keeps your other project running."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "ru": "killall остановит только самый старый процесс",
+            "en": "killall only stops the oldest process"
+          },
+          "isCorrect": false,
+          "explanation": {
+            "ru": "Нет, killall отправляет сигнал всем процессам с этим именем.",
+            "en": "No, killall signals every process matching that name."
+          }
+        }
+      ]
+    }
+  ]
+}

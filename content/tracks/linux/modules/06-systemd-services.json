@@ -1,0 +1,53 @@
+{
+  "id": "systemd-services",
+  "order": 6,
+  "title": { "ru": "Сервисы и systemd", "en": "Services & systemd" },
+  "summary": {
+    "ru": "Управляй фоновыми службами (Nginx, Docker) и читай их системные логи.",
+    "en": "Manage background services (Nginx, Docker) and read their system logs."
+  },
+  "commandsCovered": ["systemctl status", "systemctl restart", "journalctl -u"],
+  "theory": {
+    "ru": [
+      "В современном Linux фоновыми службами управляет systemd через команду systemctl.",
+      "systemctl status nginx покажет, работает ли Nginx, сколько памяти он ест и последние строки ошибок.",
+      "Если конфиг изменился, применяй изменения через systemctl reload nginx (без обрыва соединений) или restart."
+    ],
+    "en": [
+      "Modern Linux manages background daemons with systemd via systemctl.",
+      "systemctl status nginx shows whether Nginx is active, its memory usage, and recent errors.",
+      "After editing configs, use systemctl reload nginx (zero-downtime) or restart."
+    ]
+  },
+  "aiTrap": {
+    "title": {
+      "ru": "Запускать сервер в обычной SSH-сессии вместо сервиса/Docker",
+      "en": "Running a production server in an interactive SSH session instead of a service/Docker"
+    },
+    "badCommand": "node server.js",
+    "explanation": {
+      "ru": "Как только ты закроешь окно терминала или оборвётся интернет, процесс получит SIGHUP и умрёт. Прод должен работать под systemd или Docker.",
+      "en": "As soon as you close the SSH window, the process dies. Production apps must run under systemd or Docker."
+    }
+  },
+  "steps": [
+    {
+      "id": "lnx-6-step-1",
+      "type": "builder",
+      "prompt": {
+        "ru": "Собери команду для проверки состояния и последних логов службы nginx.",
+        "en": "Build the command to check the status and recent logs of the nginx service."
+      },
+      "hint": {
+        "ru": "systemctl status nginx",
+        "en": "systemctl status nginx"
+      },
+      "tokens": ["nginx", "systemctl", "status", "restart"],
+      "expectedCommand": "systemctl status nginx",
+      "explanation": {
+        "ru": "systemctl status сразу покажет active (running) или failed с причиной падения.",
+        "en": "systemctl status immediately shows active (running) or failed with the error reason."
+      }
+    }
+  ]
+}

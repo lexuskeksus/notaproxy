@@ -1,0 +1,69 @@
+{
+  "id": "ip-ports",
+  "order": 1,
+  "title": { "ru": "127.0.0.1 vs 0.0.0.0 и порты", "en": "127.0.0.1 vs 0.0.0.0 & Ports" },
+  "summary": {
+    "ru": "Пойми, почему сервер на localhost внутри Docker или VPS не открывается снаружи.",
+    "en": "Understand why a server bound to localhost inside Docker or a VPS isn't reachable externally."
+  },
+  "commandsCovered": ["127.0.0.1", "0.0.0.0", "PORT"],
+  "theory": {
+    "ru": [
+      "IP-адрес находит нужный компьютер/сервер, а порт (80, 443, 3000, 5432) — конкретную программу на нём.",
+      "127.0.0.1 (localhost) — это «только я сам»: подключения принимаются только с этой же машины/контейнера.",
+      "0.0.0.0 означает «слушать на всех сетевых интерфейсах» — именно это нужно серверу внутри Docker-контейнера, чтобы принимать трафик извне."
+    ],
+    "en": [
+      "An IP address locates the machine, while a port (80, 443, 3000, 5432) identifies the specific app.",
+      "127.0.0.1 (localhost) means 'only this machine/container'—external connections are rejected.",
+      "0.0.0.0 means 'listen on all network interfaces'—required inside Docker containers to accept external traffic."
+    ]
+  },
+  "aiTrap": {
+    "title": {
+      "ru": "Запустить dev-сервер в Docker на 127.0.0.1 и гадать, почему браузер не открывает сайт",
+      "en": "Binding a server inside Docker to 127.0.0.1 and wondering why the browser can't connect"
+    },
+    "badCommand": "vite --host 127.0.0.1",
+    "explanation": {
+      "ru": "Контейнер слушает только себя изнутри. Проброс -p 8080:5173 не поможет, пока сервер не переключить на --host 0.0.0.0.",
+      "en": "The container only listens to itself internally. Port mapping -p 8080:5173 won't work until you bind to 0.0.0.0."
+    }
+  },
+  "steps": [
+    {
+      "id": "net-1-step-1",
+      "type": "consequence",
+      "prompt": {
+        "ru": "Ты поднял приложение внутри Docker-контейнера с -p 8080:3000, но приложение слушает 127.0.0.1:3000. Откроется ли сайт с твоего ноутбука?",
+        "en": "You ran an app inside Docker with -p 8080:3000, but the app binds to 127.0.0.1:3000. Will it open from your laptop?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "ru": "Нет — 127.0.0.1 внутри контейнера недоступен снаружи; нужно слушать 0.0.0.0:3000",
+            "en": "No — 127.0.0.1 inside a container blocks external traffic; bind to 0.0.0.0:3000"
+          },
+          "isCorrect": true,
+          "explanation": {
+            "ru": "Верно! Это одна из самых частых причин ошибки Connection Reset / Empty Reply в Docker.",
+            "en": "Correct! This is one of the most common causes of Connection Reset in Docker."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "ru": "Да, флаг -p автоматически перепишет 127.0.0.1",
+            "en": "Yes, -p automatically rewrites 127.0.0.1"
+          },
+          "isCorrect": false,
+          "explanation": {
+            "ru": "Нет, Docker пробрасывает трафик на сетевой интерфейс контейнера, а не на loopback 127.0.0.1.",
+            "en": "No, Docker forwards traffic to the container's network interface, not loopback 127.0.0.1."
+          }
+        }
+      ]
+    }
+  ]
+}
