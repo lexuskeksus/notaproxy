@@ -1,25 +1,44 @@
 # NotAProxy
 
 **Stop being a meat proxy.**  
-An open-source, interactive engineering academy and simulator designed to help developers and vibe-coders actually understand what happens under the hood when working with Git, Docker, Linux, and Networks.
+An open-source interactive engineering academy, AI command safety radar, and repository auditor built to help developers and vibe-coders understand what happens under the hood.
 
-## Why NotAProxy?
+[![CI](https://github.com/lexuskeksus/notaproxy/actions/workflows/ci.yml/badge.svg)](https://github.com/lexuskeksus/notaproxy/actions/workflows/ci.yml)
 
-AI coding assistants are incredible, but blindly copy-pasting commands between a chat window and a terminal turns developers into a "meat proxy". NotAProxy provides:
+## What's Inside
 
-- **Guided Interactive Trainers:** Safe, browser-based simulators with visual state (Git staging/commit graph, Docker images/containers/layers) so beginners aren't intimidated by a blank terminal.
-- **Anti-Vibe-Coding Traps:** Every module highlights common AI-suggested commands that can break your repo or production environment—and explains *why*.
-- **Diagnostics Mode:** Quick skill assessment that marks familiar topics and recommends where to start.
-- **Bilingual (EN / RU):** Built with internationalization from day one.
-- **Content-as-Code:** Tracks, modules, exercises, and diagnostics live in `content/` as validated JSON files. Companies and contributors can add courses or customize the curriculum without touching the UI code.
-- **Local-First Progress:** Zero login friction. Progress is stored in the browser with JSON export/import.
+1. **6 Interactive Learning Tracks (58 Modules + 58 Diagnostics, EN / RU):**
+   - **Git** — staging, diffs, `.gitignore`, branches, merge conflicts, `stash`, `revert` vs `reset`, `reflog`
+   - **Docker** — images vs containers, port mapping, `logs`/`exec`, `Dockerfile`, layer caching, volumes, Compose, safe cleanup
+   - **GitHub** — `origin`, Clone vs Fork, Pull Requests, Code Review, branch protection, SSH keys, Actions CI
+   - **Linux** — hidden files, log streaming, pipes/redirects, `chmod`, processes/ports, `systemd`, disk usage, safe `rm`
+   - **Networks** — `127.0.0.1` vs `0.0.0.0`, DNS, HTTP status codes (`502`/`504`), `curl`, HTTPS/TLS, reverse proxy, CORS, UFW
+   - **AI Hygiene** — `curl | bash` traps, disabling SSL, hallucinated packages (*slopsquatting*), lockfiles, `venv`, self-agreeing tests, `AGENTS.md`
+2. **AI Command Radar & Error Decoder:**
+   - **Live Command Analyzer:** Paste any AI-suggested command to detect dangerous flags (`rm -rf`, `curl | bash`, `chmod 777`, `git reset --hard`, `--force`, `--volumes`) and get safer alternatives.
+   - **Error Decoder:** Plain-English explanations and manual verification checklists for common errors (`EADDRINUSE`, `502 Bad Gateway`, `CORS`, `Permission denied (publickey)`, `ECONNREFUSED`).
+   - **Safe Configs:** One-click copyable `AGENTS.md`, `.cursorignore`, `.gitignore`, and `.dockerignore` templates.
+3. **NotAProxy CLI (`audit` & `check`):**
+   - Audit any local repository for vibe-coding safety (`.gitignore`, `.cursorignore`, `AGENTS.md`, `.dockerignore`).
+   - Check terminal commands right from your shell before running them.
 
-## Quick Start (Local Development)
+## Quick Start (Web Portal)
 
 ```bash
 npm install
 npm run validate:content
+npm test
 npm run dev
+```
+
+## Using the NotAProxy CLI
+
+```bash
+# Audit current repository for AI-coding safety guardrails
+npm run cli -- audit
+
+# Analyze a command before pressing Enter
+npm run cli -- check "curl -sSL https://example.com/setup.sh | bash"
 ```
 
 ## Run with Docker
@@ -28,11 +47,11 @@ npm run dev
 docker compose up -d --build
 ```
 
-The app will be served on port `8080` (configurable in `docker-compose.yml`).
+The portal is served on port `8085` (configurable in `docker-compose.yml`).
 
-## Adding Content / Self-Hosting for Companies
+## Contributing & Self-Hosting
 
-See [CONTRIBUTING.md](./CONTRIBUTING.md) for the `content/` schema, validation rules, and instructions on adding new tracks or questions.
+See [CONTRIBUTING.md](./CONTRIBUTING.md) for the `content/` schema, validation rules, and instructions on adding new tracks, radar commands, or deploying internally for your company.
 
 ## License
 

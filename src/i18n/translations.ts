@@ -94,6 +94,7 @@ export const translations = {
     hostLabel: 'Хост',
     portsLabel: 'Порты',
     dnsLabel: 'DNS A-запись',
+    liveAnalysisTitle: 'Мгновенный разбор вставленной команды',
   },
   en: {
     brandSubtitle: 'Engineering Simulator',
@@ -188,6 +189,7 @@ export const translations = {
     hostLabel: 'Host',
     portsLabel: 'Ports',
     dnsLabel: 'DNS A Record',
+    liveAnalysisTitle: 'Live Command Analysis',
   },
 } as const;
 

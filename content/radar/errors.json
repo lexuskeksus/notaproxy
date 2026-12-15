@@ -145,5 +145,83 @@
       ]
     },
     "avoidCommand": "pip install --break-system-packages"
+  },
+  {
+    "id": "err-docker-port-allocated",
+    "errorText": "Bind for 0.0.0.0:80 failed: port is already allocated",
+    "category": "docker",
+    "meaning": {
+      "ru": "Порт 80 на сервере уже занят другим контейнером или Nginx.",
+      "en": "Host port 80 is already bound by another container or Nginx."
+    },
+    "checklist": {
+      "ru": [
+        "Проверь, что уже слушает порт: docker ps и ss -tulpn | grep :80.",
+        "Назначь новому контейнеру свободный внутренний порт (например, 8085:80) и проксируй через Nginx."
+      ],
+      "en": [
+        "Check what owns the port: docker ps and ss -tulpn | grep :80.",
+        "Map the new container to a free host port (e.g. 8085:80) behind Nginx."
+      ]
+    }
+  },
+  {
+    "id": "err-npm-eresolve",
+    "errorText": "npm ERR! ERESOLVE unable to resolve dependency tree",
+    "category": "packages",
+    "meaning": {
+      "ru": "Два пакета в package.json требуют несовместимые версии одной и той же библиотеки.",
+      "en": "Two packages in package.json require conflicting peer dependency versions."
+    },
+    "checklist": {
+      "ru": [
+        "Прочитай в ошибке, какие именно два пакета конфликтуют, и обнови устаревший.",
+        "Не удаляй сразу package-lock.json — сначала проверь совместимость версий."
+      ],
+      "en": [
+        "Read which two packages conflict in the log and align their versions.",
+        "Avoid deleting package-lock.json blindly before checking compatibility."
+      ]
+    },
+    "avoidCommand": "npm install --force"
+  },
+  {
+    "id": "err-git-non-fast-forward",
+    "errorText": "rejected (non-fast-forward) on git push",
+    "category": "git",
+    "meaning": {
+      "ru": "На GitHub в этой ветке уже есть новые коммиты, которых нет у тебя локально.",
+      "en": "The remote branch on GitHub has newer commits that you don't have locally yet."
+    },
+    "checklist": {
+      "ru": [
+        "Сначала скачай обновления: git fetch origin.",
+        "Объедини изменения через git pull --rebase (или git pull) и повтори git push."
+      ],
+      "en": [
+        "Fetch remote updates first: git fetch origin.",
+        "Integrate them with git pull --rebase (or git pull), then push again."
+      ]
+    },
+    "avoidCommand": "git push --force"
+  },
+  {
+    "id": "err-docker-daemon",
+    "errorText": "Cannot connect to the Docker daemon",
+    "category": "docker",
+    "meaning": {
+      "ru": "Служба Docker не запущена (или у текущего пользователя нет прав на сокет Docker).",
+      "en": "The Docker daemon is not running (or your user lacks socket permissions)."
+    },
+    "checklist": {
+      "ru": [
+        "На Windows/macOS проверь, запущен ли Docker Desktop.",
+        "На Linux VPS проверь службу: systemctl status docker."
+      ],
+      "en": [
+        "On Windows/macOS, ensure Docker Desktop is running.",
+        "On Linux VPS, check systemctl status docker."
+      ]
+    }
   }
 ]

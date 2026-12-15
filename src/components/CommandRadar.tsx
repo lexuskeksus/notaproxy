@@ -20,6 +20,7 @@ import type {
   RadarRiskLevel,
 } from '@/types/content';
 import { getT } from '@/i18n/translations';
+import { analyzeCommand } from '@/utils/commandAnalyzer';
 
 interface CommandRadarProps {
   commands: RadarCommandEntry[];
@@ -44,6 +45,8 @@ export const CommandRadar: React.FC<CommandRadarProps> = ({
   const [errorQuery, setErrorQuery] = useState('');
   const [riskFilter, setRiskFilter] = useState<'all' | RadarRiskLevel>('all');
   const [copiedId, setCopiedId] = useState<string | null>(null);
+
+  const liveAnalysis = useMemo(() => analyzeCommand(query), [query]);
 
   const filteredCommands = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -213,6 +216,46 @@ export const CommandRadar: React.FC<CommandRadarProps> = ({
               })}
             </div>
           </div>
+
+          {liveAnalysis.findings.length > 0 && (
+            <div className="rounded-2xl border-2 border-emerald-200 bg-emerald-50/40 p-5 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="text-xs font-semibold uppercase tracking-wider text-slate-600">
+                  {t.liveAnalysisTitle}
+                </span>
+                <span
+                  className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full border text-xs font-medium ${
+                    riskBadge(liveAnalysis.overallRisk).cls
+                  }`}
+                >
+                  {riskBadge(liveAnalysis.overallRisk).icon}
+                  {riskBadge(liveAnalysis.overallRisk).label}
+                </span>
+              </div>
+              <div className="space-y-2">
+                {liveAnalysis.findings.map((f) => (
+                  <div
+                    key={f.ruleId}
+                    className="rounded-xl bg-white border border-slate-200 p-3.5 space-y-1.5"
+                  >
+                    <div className="text-sm font-semibold text-slate-900">
+                      {f.title[lang]}
+                    </div>
+                    <p className="text-xs text-slate-600">{f.explanation[lang]}</p>
+                    {f.saferAlternative && (
+                      <div className="text-xs flex items-center gap-1.5 pt-1">
+                        <ShieldCheck className="w-3.5 h-3.5 text-[#0F764A]" />
+                        <span className="text-slate-500">{t.radarSaferLabel}</span>
+                        <code className="font-mono text-[#0F764A] bg-emerald-50 px-2 py-0.5 rounded">
+                          {f.saferAlternative}
+                        </code>
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
 
           {filteredCommands.length === 0 ? (
             <div className="rounded-2xl bg-white border border-slate-200 p-8 text-center text-sm text-slate-500">
