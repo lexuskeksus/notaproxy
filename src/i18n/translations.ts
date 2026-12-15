@@ -95,6 +95,9 @@ export const translations = {
     portsLabel: 'Порты',
     dnsLabel: 'DNS A-запись',
     liveAnalysisTitle: 'Мгновенный разбор вставленной команды',
+    signInGitHub: 'Войти',
+    signOut: 'Выйти',
+    syncedWithGitHub: 'Синхронизировано с GitHub',
   },
   en: {
     brandSubtitle: 'Engineering Simulator',
@@ -190,6 +193,9 @@ export const translations = {
     portsLabel: 'Ports',
     dnsLabel: 'DNS A Record',
     liveAnalysisTitle: 'Live Command Analysis',
+    signInGitHub: 'Sign in',
+    signOut: 'Sign out',
+    syncedWithGitHub: 'Synced with GitHub',
   },
 } as const;
 

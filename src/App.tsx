@@ -1,11 +1,12 @@
 import React, { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
-import { Cloud, Download, Lock, Moon, Radar, RotateCcw, Sun, Terminal, Upload } from 'lucide-react';
+import { Cloud, Download, Github, Lock, LogOut, Moon, Radar, RotateCcw, Sun, Terminal, Upload } from 'lucide-react';
 import type { Language, UserProgress } from '@/types/content';
 import { getT } from '@/i18n/translations';
 import { loadAllTracks, loadConfigTemplates, loadRadarCommands, loadRadarErrors } from '@/utils/contentLoader';
 import {
   createInitialProgress,
   loadProgress,
+  mergeProgress,
   saveProgress,
   updateModuleStatus,
 } from '@/utils/storage';
@@ -31,6 +32,12 @@ type ViewState =
   | { name: 'diagnostics'; trackId: string }
   | { name: 'radar' };
 
+interface AuthUser {
+  id: string;
+  login: string;
+  avatarUrl: string;
+}
+
 export const App: React.FC = () => {
   const tracks = useMemo(() => loadAllTracks(), []);
   const radarCommands = useMemo(() => loadRadarCommands(), []);
@@ -38,6 +45,9 @@ export const App: React.FC = () => {
   const configTemplates = useMemo(() => loadConfigTemplates(), []);
   const [progress, setProgress] = useState<UserProgress>(() => loadProgress());
   const [view, setView] = useState<ViewState>({ name: 'dashboard' });
+  const [oauthEnabled, setOauthEnabled] = useState(false);
+  const [authUser, setAuthUser] = useState<AuthUser | null>(null);
+  const [cloudReady, setCloudReady] = useState(false);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   const lang: Language = progress.language ?? 'ru';
@@ -47,6 +57,57 @@ export const App: React.FC = () => {
   useEffect(() => {
     saveProgress(progress);
   }, [progress]);
+
+  // Check GitHub OAuth session on mount
+  useEffect(() => {
+    let active = true;
+    fetch('/api/auth/status')
+      .then((r) => (r.ok ? r.json() : null))
+      .then(async (data) => {
+        if (!active || !data) return;
+        setOauthEnabled(Boolean(data.enabled));
+        if (data.user) {
+          setAuthUser(data.user);
+          try {
+            const pResp = await fetch('/api/progress');
+            if (pResp.ok) {
+              const pData = await pResp.json();
+              if (active && pData.progress) {
+                setProgress((local) => mergeProgress(local, pData.progress));
+              }
+            }
+          } catch {
+            // Ignore cloud fetch errors
+          }
+          if (active) setCloudReady(true);
+        }
+      })
+      .catch(() => {
+        // Running static-only without API backend
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  // Debounced cloud sync when logged in
+  useEffect(() => {
+    if (!authUser || !cloudReady) return;
+    const timer = setTimeout(() => {
+      fetch('/api/progress', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(progress),
+      }).catch(() => {});
+    }, 600);
+    return () => clearTimeout(timer);
+  }, [progress, authUser, cloudReady]);
+
+  const handleLogout = async () => {
+    await fetch('/api/auth/logout', { method: 'POST' }).catch(() => {});
+    setAuthUser(null);
+    setCloudReady(false);
+  };
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', theme === 'dark');
@@ -260,6 +321,38 @@ export const App: React.FC = () => {
             >
               <RotateCcw className="w-4 h-4" />
             </button>
+
+            {oauthEnabled && !authUser && (
+              <a
+                href="/api/auth/github"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-white text-xs font-medium transition-colors"
+              >
+                <Github className="w-3.5 h-3.5" />
+                <span className="hidden sm:inline">{t.signInGitHub}</span>
+              </a>
+            )}
+
+            {authUser && (
+              <div className="inline-flex items-center gap-1.5 pl-1.5 pr-1 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                {authUser.avatarUrl && (
+                  <img
+                    src={authUser.avatarUrl}
+                    alt={authUser.login}
+                    className="w-5 h-5 rounded-full"
+                  />
+                )}
+                <span className="hidden md:inline text-xs font-medium text-slate-700 dark:text-slate-200">
+                  @{authUser.login}
+                </span>
+                <button
+                  onClick={handleLogout}
+                  title={t.signOut}
+                  className="p-1 rounded text-slate-500 hover:text-rose-600 cursor-pointer"
+                >
+                  <LogOut className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            )}
           </div>
         </div>
       </header>
@@ -349,7 +442,7 @@ export const App: React.FC = () => {
         </div>
         <div className="inline-flex items-center gap-1.5">
           <Lock className="w-3.5 h-3.5" />
-          {t.localAccessOnly}
+          {authUser ? `${t.syncedWithGitHub} (@${authUser.login})` : t.localAccessOnly}
         </div>
       </footer>
     </div>

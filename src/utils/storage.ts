@@ -92,3 +92,47 @@ export function getModuleStatus(
 ): ModuleProgressStatus {
   return progress.modules[trackId]?.[moduleId] ?? 'not_started';
 }
+
+const STATUS_RANK: Record<ModuleProgressStatus, number> = {
+  not_started: 0,
+  familiar: 1,
+  completed: 2,
+};
+
+export function mergeProgress(local: UserProgress, cloud: UserProgress): UserProgress {
+  const mergedModules: Record<string, Record<string, ModuleProgressStatus>> = {
+    ...cloud.modules,
+  };
+
+  for (const [trackId, modMap] of Object.entries(local.modules)) {
+    const existing = mergedModules[trackId] ?? {};
+    const nextTrack: Record<string, ModuleProgressStatus> = { ...existing };
+    for (const [modId, st] of Object.entries(modMap)) {
+      const prevSt = nextTrack[modId] ?? 'not_started';
+      nextTrack[modId] = STATUS_RANK[st] > STATUS_RANK[prevSt] ? st : prevSt;
+    }
+    mergedModules[trackId] = nextTrack;
+  }
+
+  const recentMap = new Map<string, UserProgress['recentActivity'][number]>();
+  for (const item of [...local.recentActivity, ...cloud.recentActivity]) {
+    const key = `${item.trackId}:${item.moduleId}`;
+    const prev = recentMap.get(key);
+    if (!prev || item.updatedAt > prev.updatedAt) {
+      recentMap.set(key, item);
+    }
+  }
+
+  const recentActivity = Array.from(recentMap.values())
+    .sort((a, b) => (a.updatedAt < b.updatedAt ? 1 : -1))
+    .slice(0, 12);
+
+  return {
+    version: 1,
+    language: local.language ?? cloud.language ?? 'ru',
+    theme: local.theme ?? cloud.theme ?? 'light',
+    modules: mergedModules,
+    recentActivity,
+    lastActive: local.lastActive ?? cloud.lastActive,
+  };
+}
