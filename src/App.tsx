@@ -1,8 +1,8 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Cloud, Download, Lock, RotateCcw, Terminal, Upload } from 'lucide-react';
+import { Cloud, Download, Lock, Radar, RotateCcw, Terminal, Upload } from 'lucide-react';
 import type { Language, UserProgress } from '@/types/content';
 import { getT } from '@/i18n/translations';
-import { loadAllTracks } from '@/utils/contentLoader';
+import { loadAllTracks, loadRadarCommands } from '@/utils/contentLoader';
 import {
   createInitialProgress,
   loadProgress,
@@ -13,15 +13,18 @@ import { Dashboard } from '@/components/Dashboard';
 import { TrackView } from '@/components/TrackView';
 import { ModuleTrainer } from '@/components/ModuleTrainer';
 import { DiagnosticsView } from '@/components/DiagnosticsView';
+import { CommandRadar } from '@/components/CommandRadar';
 
 type ViewState =
   | { name: 'dashboard' }
   | { name: 'track'; trackId: string }
   | { name: 'trainer'; trackId: string; moduleId: string }
-  | { name: 'diagnostics'; trackId: string };
+  | { name: 'diagnostics'; trackId: string }
+  | { name: 'radar' };
 
 export const App: React.FC = () => {
   const tracks = useMemo(() => loadAllTracks(), []);
+  const radarCommands = useMemo(() => loadRadarCommands(), []);
   const [progress, setProgress] = useState<UserProgress>(() => loadProgress());
   const [view, setView] = useState<ViewState>({ name: 'dashboard' });
   const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -128,7 +131,7 @@ export const App: React.FC = () => {
   };
 
   const activeTrack =
-    view.name !== 'dashboard'
+    view.name !== 'dashboard' && view.name !== 'radar'
       ? tracks.find((tr) => tr.meta.id === view.trackId)
       : undefined;
 
@@ -158,6 +161,18 @@ export const App: React.FC = () => {
           </button>
 
           <div className="flex items-center gap-2">
+            <button
+              onClick={() => setView({ name: 'radar' })}
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${
+                view.name === 'radar'
+                  ? 'bg-emerald-50 border-emerald-300 text-[#0F764A]'
+                  : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
+              }`}
+            >
+              <Radar className="w-3.5 h-3.5 text-[#0F764A]" />
+              <span className="hidden sm:inline">{t.radarNav}</span>
+            </button>
+
             {/* Language Switcher */}
             <div className="inline-flex rounded-lg bg-slate-100 p-0.5 border border-slate-200/70">
               <button
@@ -271,6 +286,14 @@ export const App: React.FC = () => {
             onMarkFamiliarModules={(ids) =>
               handleMarkFamiliarModules(activeTrack.meta.id, ids)
             }
+          />
+        )}
+
+        {view.name === 'radar' && (
+          <CommandRadar
+            commands={radarCommands}
+            lang={lang}
+            onBackDashboard={() => setView({ name: 'dashboard' })}
           />
         )}
       </main>

@@ -1,0 +1,53 @@
+{
+  "id": "fake-packages",
+  "order": 3,
+  "title": { "ru": "Выдуманные пакеты (Slopsquatting)", "en": "Hallucinated Packages (Slopsquatting)" },
+  "summary": {
+    "ru": "Проверяй существование и популярность библиотеки перед npm install или pip install.",
+    "en": "Verify a package exists and is legitimate before running npm install or pip install."
+  },
+  "commandsCovered": ["npm view", "pip show"],
+  "theory": {
+    "ru": [
+      "Модели иногда выдумывают правдоподобные названия пакетов, которых никогда не существовало.",
+      "Злоумышленники отслеживают частые галлюцинации ИИ и регистрируют такие имена в npm/PyPI с вредоносным кодом (атака slopsquatting).",
+      "Перед установкой незнакомого пакета проверь его карточку командой: npm view <имя_пакета> (или открой страницу на npmjs.com / pypi.org)."
+    ],
+    "en": [
+      "LLMs sometimes hallucinate plausible-sounding package names that never existed.",
+      "Attackers monitor common AI hallucinations and register those names on npm/PyPI with malware (slopsquatting).",
+      "Before installing an unfamiliar package, inspect it with: npm view <package_name> (or check npmjs.com / pypi.org)."
+    ]
+  },
+  "aiTrap": {
+    "title": {
+      "ru": "Ставить любой пакет из ответа ИИ без проверки, есть ли у него скачивания и репозиторий",
+      "en": "Installing any package AI mentions without checking downloads or repo"
+    },
+    "badCommand": "npm install react-fast-auth-helper-v2",
+    "explanation": {
+      "ru": "Если пакет создан вчера, у него 12 скачиваний и нет исходников на GitHub — почти наверняка это либо галлюцинация, либо ловушка.",
+      "en": "If a package was published yesterday with 12 downloads and no GitHub repo, stay away."
+    }
+  },
+  "steps": [
+    {
+      "id": "ai-3-step-1",
+      "type": "builder",
+      "prompt": {
+        "ru": "ИИ посоветовал пакет zod. Собери команду, чтобы посмотреть информацию о нём в реестре npm до установки.",
+        "en": "AI suggested the zod package. Build the command to inspect its npm registry info before installing."
+      },
+      "hint": {
+        "ru": "Формула: npm view <имя_пакета>",
+        "en": "Pattern: npm view <package_name>"
+      },
+      "tokens": ["zod", "view", "npm", "install"],
+      "expectedCommand": "npm view zod",
+      "explanation": {
+        "ru": "npm view покажет автора, версию, лицензию и ссылку на репозиторий без скачивания кода на диск.",
+        "en": "npm view shows the maintainer, version, license, and repo link without installing anything."
+      }
+    }
+  ]
+}

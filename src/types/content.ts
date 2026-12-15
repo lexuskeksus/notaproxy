@@ -11,7 +11,20 @@ export interface LocalizedList {
 }
 
 export type TrackStatus = 'active' | 'coming_soon';
-export type TrackIconName = 'git' | 'docker' | 'github' | 'linux' | 'network' | 'terminal';
+export type TrackIconName = 'git' | 'docker' | 'github' | 'linux' | 'network' | 'terminal' | 'shield';
+
+export type RadarRiskLevel = 'safe' | 'caution' | 'danger';
+
+export interface RadarCommandEntry {
+  id: string;
+  command: string;
+  aliases?: string[];
+  category: 'git' | 'docker' | 'linux' | 'network' | 'packages';
+  risk: RadarRiskLevel;
+  summary: LocalizedText;
+  why: LocalizedText;
+  saferAlternative?: string;
+}
 
 export interface TrackMeta {
   id: string;

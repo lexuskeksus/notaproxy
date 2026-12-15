@@ -1,0 +1,47 @@
+{
+  "id": "lockfile-trap",
+  "order": 4,
+  "title": { "ru": "Ловушка удаления package-lock.json", "en": "The Lockfile Deletion Trap" },
+  "summary": {
+    "ru": "Не сноси lock-файл при каждой ошибке зависимостей — используй воспроизводимую установку.",
+    "en": "Stop deleting your lockfile on every dependency error—use reproducible installs."
+  },
+  "commandsCovered": ["npm ci", "package-lock.json"],
+  "theory": {
+    "ru": [
+      "package.json задаёт диапазоны версий (^1.2.0), а package-lock.json фиксирует ТОЧНЫЕ проверенные версии каждого подпакета.",
+      "Если удалить package-lock.json, при следующем npm install могут приехать свежие версии со сломанным API.",
+      "Для чистой переустановки строго по lock-файлу используется команда npm ci (Clean Install)."
+    ],
+    "en": [
+      "package.json allows version ranges (^1.2.0), while package-lock.json pins the EXACT tested versions.",
+      "Deleting package-lock.json lets npm install pull newer versions with breaking changes.",
+      "For a clean reinstall matching the exact lockfile, use npm ci (Clean Install)."
+    ]
+  },
+  "aiTrap": {
+    "title": {
+      "ru": "Чинить ошибку сборки сносом package-lock.json",
+      "en": "Fixing a build error by deleting package-lock.json"
+    },
+    "badCommand": "rm -rf node_modules package-lock.json && npm install",
+    "explanation": {
+      "ru": "Удаление lock-файла часто порождает новые баги на сервере и в CI, потому что версии разъезжаются.",
+      "en": "Deleting the lockfile causes version drift between your laptop, CI, and production."
+    }
+  },
+  "steps": [
+    {
+      "id": "ai-4-step-1",
+      "type": "consequence",
+      "prompt": {
+        "ru": "Какая команда переустановит зависимости строго по зафиксированным версиям из package-lock.json (как в Docker/CI)?",
+        "en": "Which command reinstalls dependencies strictly matching exact versions in package-lock.json?"
+      },
+      "options": [
+        { "id": "a", "label": { "ru": "npm ci", "en": "npm ci" }, "isCorrect": true, "explanation": { "ru": "Верно! npm ci очищает node_modules и ставит точные версии из lock-файла.", "en": "Correct! npm ci wipes node_modules and installs exact locked versions." } },
+        { "id": "b", "label": { "ru": "rm -rf package-lock.json && npm install", "en": "rm -rf package-lock.json && npm install" }, "isCorrect": false, "explanation": { "ru": "Удаление lock-файла как раз сбрасывает зафиксированные версии.", "en": "Deleting the lockfile discards your pinned versions." } }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "ai-hygiene",
+  "order": 6,
+  "status": "active",
+  "title": { "ru": "ИИ-гигиена", "en": "AI Hygiene" },
+  "subtitle": { "ru": "Безопасный вайб-кодинг", "en": "Safe Vibe-Coding" },
+  "description": {
+    "ru": "Защита от слепого копипаста: curl | bash, отключение SSL, выдуманные пакеты, venv, тесты и AGENTS.md.",
+    "en": "Avoid blind copy-pasting: curl | bash, disabled SSL, hallucinated packages, venv, tests, and AGENTS.md."
+  },
+  "icon": "shield",
+  "accentColor": "#0F764A",
+  "moduleFiles": [
+    "01-curl-pipe-bash.json",
+    "02-disabling-ssl.json",
+    "03-fake-packages.json",
+    "04-lockfile-trap.json",
+    "05-python-venv.json",
+    "06-self-agreeing-tests.json",
+    "07-context-checkpoints.json",
+    "08-rules-files.json"
+  ]
+}

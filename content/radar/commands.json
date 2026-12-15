@@ -1,0 +1,308 @@
+[
+  {
+    "id": "radar-git-status",
+    "command": "git status",
+    "category": "git",
+    "risk": "safe",
+    "summary": {
+      "ru": "Показывает текущую ветку и изменённые/новые файлы. Ничего не меняет.",
+      "en": "Shows current branch and modified/untracked files. Read-only."
+    },
+    "why": {
+      "ru": "Полностью безопасная команда. Запускай её перед любыми действиями с Git.",
+      "en": "Completely safe. Run it before any Git operation."
+    }
+  },
+  {
+    "id": "radar-git-diff",
+    "command": "git diff",
+    "aliases": ["git diff --staged"],
+    "category": "git",
+    "risk": "safe",
+    "summary": {
+      "ru": "Показывает построчно, что именно изменилось в файлах.",
+      "en": "Shows line-by-line changes in your files."
+    },
+    "why": {
+      "ru": "Лучший способ проверить правки ИИ-агента до коммита.",
+      "en": "Best way to audit AI edits before committing."
+    }
+  },
+  {
+    "id": "radar-git-reset-hard",
+    "command": "git reset --hard",
+    "aliases": ["git reset --hard HEAD", "git reset --hard HEAD~1"],
+    "category": "git",
+    "risk": "danger",
+    "summary": {
+      "ru": "Откатывает ветку и БЕЗВОЗВРАТНО стирает все несохранённые правки в файлах.",
+      "en": "Moves branch back and PERMANENTLY wipes all uncommitted file edits."
+    },
+    "why": {
+      "ru": "Вся работа, которую вы не успели закоммитить, исчезнет с диска. Коммиты можно найти в reflog, но незакоммиченные файлы — нет.",
+      "en": "Uncommitted work vanishes from disk. Committed snapshots may be in reflog, but uncommitted edits are gone."
+    },
+    "saferAlternative": "git stash"
+  },
+  {
+    "id": "radar-git-push-force",
+    "command": "git push --force",
+    "aliases": ["git push -f", "git push origin main --force"],
+    "category": "git",
+    "risk": "danger",
+    "summary": {
+      "ru": "Насильно перезаписывает историю веток на GitHub, стирая чужие или старые коммиты.",
+      "en": "Force-overwrites remote branch history on GitHub."
+    },
+    "why": {
+      "ru": "В общей ветке (особенно main) это ломает репозитории всей команды.",
+      "en": "On shared branches like main, this breaks teammates' local repositories."
+    },
+    "saferAlternative": "git revert <commit-hash>"
+  },
+  {
+    "id": "radar-git-clean",
+    "command": "git clean -fd",
+    "aliases": ["git clean -fdx"],
+    "category": "git",
+    "risk": "danger",
+    "summary": {
+      "ru": "Безвозвратно удаляет все новые (untracked) файлы и папки из проекта.",
+      "en": "Permanently deletes all untracked files and folders."
+    },
+    "why": {
+      "ru": "Может снести ваш .env, локальные заметки или новые файлы, которые ещё не добавили в Git.",
+      "en": "Can wipe .env files or newly created files not yet added to Git."
+    },
+    "saferAlternative": "git clean -nd (dry-run preview first)"
+  },
+  {
+    "id": "radar-git-add-dot",
+    "command": "git add .",
+    "category": "git",
+    "risk": "caution",
+    "summary": {
+      "ru": "Добавляет в индекс ВСЕ изменённые и новые файлы текущей папки.",
+      "en": "Stages ALL modified and new files in the current directory."
+    },
+    "why": {
+      "ru": "Легко случайно закоммитить .env с секретами, логи или временные файлы, если не настроен .gitignore.",
+      "en": "Easy to accidentally stage .env secrets or temp logs if .gitignore is incomplete."
+    },
+    "saferAlternative": "git status && git add <specific-file>"
+  },
+  {
+    "id": "radar-curl-pipe-bash",
+    "command": "curl | bash",
+    "aliases": ["curl -sSL | sh", "wget -qO- | sh"],
+    "category": "linux",
+    "risk": "danger",
+    "summary": {
+      "ru": "Скачивает скрипт из интернета и сразу выполняет его с вашими правами (или root).",
+      "en": "Downloads a remote script and executes it immediately."
+    },
+    "why": {
+      "ru": "Вы не видите код до запуска. Если ссылка ведёт на скомпрометированный или выдуманный ИИ домен, злоумышленник получает контроль над машиной.",
+      "en": "You never inspect the code first. A compromised or hallucinated URL gives attackers shell access."
+    },
+    "saferAlternative": "curl -fsSL <url> -o install.sh && less install.sh"
+  },
+  {
+    "id": "radar-chmod-777",
+    "command": "chmod 777",
+    "aliases": ["chmod -R 777"],
+    "category": "linux",
+    "risk": "danger",
+    "summary": {
+      "ru": "Открывает чтение, запись и запуск файлов абсолютно всем пользователям и процессам в системе.",
+      "en": "Grants read, write, and execute permissions to every user and process."
+    },
+    "why": {
+      "ru": "Критическая дыра в безопасности на VPS. Кроме того, SSH перестанет принимать ключи с такими правами.",
+      "en": "Severe security hole on a VPS; SSH will also reject private keys with 777 permissions."
+    },
+    "saferAlternative": "chmod +x script.sh (or chmod 600 for secrets)"
+  },
+  {
+    "id": "radar-rm-rf",
+    "command": "rm -rf",
+    "aliases": ["sudo rm -rf"],
+    "category": "linux",
+    "risk": "danger",
+    "summary": {
+      "ru": "Рекурсивно и без подтверждения удаляет папки и файлы мимо Корзины.",
+      "en": "Recursively deletes files and folders without confirmation or Trash."
+    },
+    "why": {
+      "ru": "Опечатка или пустая переменная вроде rm -rf $DIR/* способна уничтожить весь сервер.",
+      "en": "A typo or empty variable like rm -rf $DIR/* can wipe the entire system."
+    },
+    "saferAlternative": "ls <target-path> (verify first, never use unquoted $VAR)"
+  },
+  {
+    "id": "radar-killall-node",
+    "command": "killall node",
+    "aliases": ["pkill -f node"],
+    "category": "linux",
+    "risk": "caution",
+    "summary": {
+      "ru": "Останавливает ВСЕ запущенные процессы Node.js на компьютере или сервере.",
+      "en": "Terminates ALL running Node.js processes on the machine."
+    },
+    "why": {
+      "ru": "На VPS с несколькими проектами эта команда уронит и соседние рабочие сервисы.",
+      "en": "On a shared VPS, it will kill other live Node.js projects too."
+    },
+    "saferAlternative": "ss -tulpn && kill <PID>"
+  },
+  {
+    "id": "radar-ufw-enable",
+    "command": "ufw enable",
+    "category": "network",
+    "risk": "caution",
+    "summary": {
+      "ru": "Включает файрвол Linux (блокирует все входящие порты, которые не были разрешены).",
+      "en": "Enables the Linux firewall (blocks all unallowed incoming ports)."
+    },
+    "why": {
+      "ru": "Если забыть предварительно выполнить ufw allow 22, файрвол заблокирует ваш собственный вход по SSH.",
+      "en": "If you forget ufw allow 22 first, you will lock yourself out of SSH."
+    },
+    "saferAlternative": "ufw allow 22 && ufw allow 80,443/tcp && ufw enable"
+  },
+  {
+    "id": "radar-npm-strict-ssl",
+    "command": "npm config set strict-ssl false",
+    "aliases": ["git config --global http.sslVerify false"],
+    "category": "packages",
+    "risk": "danger",
+    "summary": {
+      "ru": "Глобально отключает проверку SSL-сертификатов при скачивании пакетов или кода.",
+      "en": "Globally disables TLS/SSL certificate verification for downloads."
+    },
+    "why": {
+      "ru": "Открывает дверь для атак «человек посередине» (MITM) — вам могут подменить пакеты на вредоносные.",
+      "en": "Exposes you to Man-in-the-Middle attacks when installing dependencies."
+    }
+  },
+  {
+    "id": "radar-rm-lockfile",
+    "command": "rm -rf node_modules package-lock.json",
+    "category": "packages",
+    "risk": "caution",
+    "summary": {
+      "ru": "Удаляет установленные зависимости и файл фиксации точных версий.",
+      "en": "Deletes installed dependencies and the exact version lockfile."
+    },
+    "why": {
+      "ru": "Удаление package-lock.json при следующей установке может подтянуть несовместимые свежие версии пакетов.",
+      "en": "Deleting package-lock.json can pull breaking newer package versions on reinstall."
+    },
+    "saferAlternative": "npm ci (reinstalls exact locked versions)"
+  },
+  {
+    "id": "radar-docker-prune-volumes",
+    "command": "docker system prune -a --volumes",
+    "category": "docker",
+    "risk": "danger",
+    "summary": {
+      "ru": "Удаляет все остановленные контейнеры, неиспользуемые образы, сети И тома с данными.",
+      "en": "Deletes all stopped containers, unused images, networks, AND data volumes."
+    },
+    "why": {
+      "ru": "Если контейнер с базой данных был временно остановлен, флаг --volumes навсегда сотрёт базу!",
+      "en": "If a database container happened to be stopped, --volumes permanently wipes its data!"
+    },
+    "saferAlternative": "docker system df && docker image prune"
+  },
+  {
+    "id": "radar-docker-ps",
+    "command": "docker ps -a",
+    "aliases": ["docker ps"],
+    "category": "docker",
+    "risk": "safe",
+    "summary": {
+      "ru": "Показывает список всех контейнеров (и работающих, и упавших/остановленных).",
+      "en": "Lists all containers (both running and stopped/crashed)."
+    },
+    "why": {
+      "ru": "Безопасная диагностическая команда.",
+      "en": "Safe read-only diagnostic command."
+    }
+  },
+  {
+    "id": "radar-docker-compose-up",
+    "command": "docker compose up -d --build",
+    "aliases": ["docker-compose up -d"],
+    "category": "docker",
+    "risk": "safe",
+    "summary": {
+      "ru": "Пересобирает образы и запускает все сервисы из docker-compose.yml в фоне.",
+      "en": "Rebuilds images and starts all services in docker-compose.yml in detached mode."
+    },
+    "why": {
+      "ru": "Стандартная и безопасная команда деплоя. Тома (volumes) при этом сохраняются.",
+      "en": "Standard deployment command. Persistent volumes remain intact."
+    }
+  },
+  {
+    "id": "radar-curl-k",
+    "command": "curl -k",
+    "aliases": ["curl --insecure"],
+    "category": "network",
+    "risk": "caution",
+    "summary": {
+      "ru": "Отключает проверку TLS/SSL-сертификата для одного запроса curl.",
+      "en": "Skips TLS/SSL certificate validation for a single curl request."
+    },
+    "why": {
+      "ru": "Допустимо для быстрой отладки локального сервера, но нельзя переносить в продакшен-код.",
+      "en": "Okay for quick local debugging, never ship insecure TLS flags in production code."
+    },
+    "saferAlternative": "curl -I https://your-domain"
+  },
+  {
+    "id": "radar-npx-kill-port",
+    "command": "npx kill-port 3000",
+    "category": "packages",
+    "risk": "caution",
+    "summary": {
+      "ru": "Находит и завершает процесс, который занимает порт 3000.",
+      "en": "Finds and kills whatever process is listening on port 3000."
+    },
+    "why": {
+      "ru": "Удобно на локальном ноутбуке, но на VPS сначала проверьте через ss -tulpn, чей это порт.",
+      "en": "Handy locally, but on a VPS check ss -tulpn first to see what owns the port."
+    },
+    "saferAlternative": "ss -tulpn | grep 3000"
+  },
+  {
+    "id": "radar-python-venv",
+    "command": "python -m venv venv",
+    "aliases": ["python3 -m venv .venv"],
+    "category": "packages",
+    "risk": "safe",
+    "summary": {
+      "ru": "Создаёт изолированное виртуальное окружение Python внутри папки проекта.",
+      "en": "Creates an isolated Python virtual environment inside your project."
+    },
+    "why": {
+      "ru": "Защищает системный Python от конфликтов версий библиотек.",
+      "en": "Protects your system Python from dependency conflicts."
+    }
+  },
+  {
+    "id": "radar-git-revert",
+    "command": "git revert",
+    "category": "git",
+    "risk": "safe",
+    "summary": {
+      "ru": "Создаёт новый коммит, отменяющий изменения старого, не переписывая историю.",
+      "en": "Creates a new commit that undoes a past commit without rewriting history."
+    },
+    "why": {
+      "ru": "Самый безопасный способ откатить баг в общей ветке main.",
+      "en": "Safest way to roll back a bug on a shared main branch."
+    }
+  }
+]

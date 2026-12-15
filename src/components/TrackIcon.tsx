@@ -1,5 +1,5 @@
 import React from 'react';
-import { Container, GitBranch, Github, Globe, Terminal } from 'lucide-react';
+import { Container, GitBranch, Github, Globe, ShieldAlert, Terminal } from 'lucide-react';
 import type { TrackIconName } from '@/types/content';
 
 interface TrackIconProps {
@@ -37,6 +37,12 @@ export const TrackIcon: React.FC<TrackIconProps> = ({ name, className = 'w-6 h-6
       return (
         <div className="w-9 h-9 rounded-xl bg-indigo-50 flex items-center justify-center text-indigo-600">
           <Globe className={className} />
+        </div>
+      );
+    case 'shield':
+      return (
+        <div className="w-9 h-9 rounded-xl bg-emerald-50 flex items-center justify-center text-[#0F764A]">
+          <ShieldAlert className={className} />
         </div>
       );
     default:

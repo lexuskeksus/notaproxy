@@ -1,0 +1,53 @@
+{
+  "id": "python-venv",
+  "order": 5,
+  "title": { "ru": "Изоляция Python (venv)", "en": "Python Isolation (venv)" },
+  "summary": {
+    "ru": "Не ставь библиотеки в системный Python — создавай отдельное виртуальное окружение.",
+    "en": "Never pollute system Python—create a dedicated virtual environment per project."
+  },
+  "commandsCovered": ["python -m venv venv", "pip install -r"],
+  "theory": {
+    "ru": [
+      "Если запускать pip install глобально, проекты начнут конфликтовать из-за разных версий одних и тех же библиотек (а в новом Ubuntu это вообще запрещено ошибкой externally-managed-environment).",
+      "Для каждого проекта создают изолированную папку окружения: python -m venv venv (или .venv).",
+      "Папку venv/ обязательно добавляют в .gitignore, а список библиотек хранят в requirements.txt."
+    ],
+    "en": [
+      "Running pip install globally causes version conflicts across projects (and triggers externally-managed-environment errors on modern Ubuntu).",
+      "Create an isolated environment per project: python -m venv venv (or .venv).",
+      "Always add venv/ to .gitignore and track dependencies in requirements.txt."
+    ]
+  },
+  "aiTrap": {
+    "title": {
+      "ru": "Обходить защиту системного Python флагом --break-system-packages",
+      "en": "Bypassing system Python protection with --break-system-packages"
+    },
+    "badCommand": "pip install openai --break-system-packages",
+    "explanation": {
+      "ru": "Флаг буквально называется «сломать системные пакеты». На VPS это может положить системные утилиты вроде apt или certbot.",
+      "en": "The flag is literally named --break-system-packages. On a VPS it can break OS tools like apt or certbot."
+    }
+  },
+  "steps": [
+    {
+      "id": "ai-5-step-1",
+      "type": "builder",
+      "prompt": {
+        "ru": "Собери команду для создания виртуального окружения Python в папке venv.",
+        "en": "Build the command to create a Python virtual environment in the venv folder."
+      },
+      "hint": {
+        "ru": "Формула: python -m venv <имя_папки>",
+        "en": "Pattern: python -m venv <folder_name>"
+      },
+      "tokens": ["venv", "-m", "python", "venv", "pip"],
+      "expectedCommand": "python -m venv venv",
+      "explanation": {
+        "ru": "После создания окружение активируется (source venv/bin/activate на Linux/Mac или venv\\Scripts\\activate на Windows).",
+        "en": "Once created, activate it (source venv/bin/activate on Linux/Mac or venv\\Scripts\\activate on Windows)."
+      }
+    }
+  ]
+}

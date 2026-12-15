@@ -4,10 +4,12 @@ import { z } from 'zod';
 import {
   DiagnosticQuestionSchema,
   ModuleContentSchema,
+  RadarCommandEntrySchema,
   TrackMetaSchema,
 } from '../src/schemas/contentSchema';
 
 const TRACKS_DIR = path.resolve(process.cwd(), 'content/tracks');
+const RADAR_FILE = path.resolve(process.cwd(), 'content/radar/commands.json');
 
 function readJson(filePath: string): unknown {
   const raw = fs.readFileSync(filePath, 'utf-8');
@@ -96,12 +98,23 @@ function validateAll(): void {
     }
   }
 
+  let radarCount = 0;
+  if (fs.existsSync(RADAR_FILE)) {
+    const parsedRadar = z.array(RadarCommandEntrySchema).safeParse(readJson(RADAR_FILE));
+    if (!parsedRadar.success) {
+      console.error('Invalid content/radar/commands.json:', parsedRadar.error.format());
+      hasErrors = true;
+    } else {
+      radarCount = parsedRadar.data.length;
+    }
+  }
+
   if (hasErrors) {
     process.exit(1);
   }
 
   console.log(
-    `Content validation passed: ${trackDirs.length} tracks, ${totalModules} modules, ${totalQuestions} diagnostic questions.`
+    `Content validation passed: ${trackDirs.length} tracks, ${totalModules} modules, ${totalQuestions} diagnostic questions, ${radarCount} radar commands.`
   );
 }
 

@@ -1,0 +1,130 @@
+[
+  {
+    "id": "diag-ai-1",
+    "moduleId": "curl-pipe-bash",
+    "question": {
+      "ru": "Почему опасно сразу выполнять curl <url> | bash из ответа ИИ?",
+      "en": "Why is running curl <url> | bash from an AI response dangerous?"
+    },
+    "options": [
+      { "id": "a", "label": { "ru": "Скрипт запускается мгновенно до того, как вы успеете прочитать его код", "en": "The script executes immediately before you can inspect its code" }, "isCorrect": true },
+      { "id": "b", "label": { "ru": "curl не умеет скачивать текстовые файлы", "en": "curl cannot download text files" }, "isCorrect": false }
+    ],
+    "explanation": {
+      "ru": "Сначала скачивайте файл через -o, проверяйте содержимое и только потом запускайте.",
+      "en": "Download with -o first, read the script, then execute."
+    }
+  },
+  {
+    "id": "diag-ai-2",
+    "moduleId": "disabling-ssl",
+    "question": {
+      "ru": "Почему нельзя чинить сетевые ошибки командой npm config set strict-ssl false?",
+      "en": "Why shouldn't you fix network errors with npm config set strict-ssl false?"
+    },
+    "options": [
+      { "id": "a", "label": { "ru": "Она глобально отключает проверку TLS-сертификатов, открывая путь MITM-атакам", "en": "It globally disables TLS certificate checks, enabling MITM attacks" }, "isCorrect": true },
+      { "id": "b", "label": { "ru": "Она удаляет Node.js", "en": "It uninstalls Node.js" }, "isCorrect": false }
+    ],
+    "explanation": {
+      "ru": "Проверка сертификатов защищает от подмены пакетов по пути.",
+      "en": "TLS verification protects against tampered packages in transit."
+    }
+  },
+  {
+    "id": "diag-ai-3",
+    "moduleId": "fake-packages",
+    "question": {
+      "ru": "Как проверить незнакомый npm-пакет из совета ИИ до его установки?",
+      "en": "How can you inspect an unfamiliar npm package before installing it?"
+    },
+    "options": [
+      { "id": "a", "label": { "ru": "npm view <package>", "en": "npm view <package>" }, "isCorrect": true },
+      { "id": "b", "label": { "ru": "npm install --force <package>", "en": "npm install --force <package>" }, "isCorrect": false }
+    ],
+    "explanation": {
+      "ru": "npm view показывает метаданные из реестра без установки кода.",
+      "en": "npm view displays registry metadata without installing any code."
+    }
+  },
+  {
+    "id": "diag-ai-4",
+    "moduleId": "lockfile-trap",
+    "question": {
+      "ru": "Какая команда ставит зависимости строго по версиям из package-lock.json?",
+      "en": "Which command installs dependencies strictly matching package-lock.json?"
+    },
+    "options": [
+      { "id": "a", "label": { "ru": "npm ci", "en": "npm ci" }, "isCorrect": true },
+      { "id": "b", "label": { "ru": "rm -rf package-lock.json && npm install", "en": "rm -rf package-lock.json && npm install" }, "isCorrect": false }
+    ],
+    "explanation": {
+      "ru": "npm ci обеспечивает воспроизводимую установку без дрейфа версий.",
+      "en": "npm ci ensures reproducible installs without version drift."
+    }
+  },
+  {
+    "id": "diag-ai-5",
+    "moduleId": "python-venv",
+    "question": {
+      "ru": "Зачем в Python-проектах создают python -m venv venv?",
+      "en": "Why do Python projects use python -m venv venv?"
+    },
+    "options": [
+      { "id": "a", "label": { "ru": "Чтобы изолировать зависимости проекта от системного Python", "en": "To isolate project dependencies from system Python" }, "isCorrect": true },
+      { "id": "b", "label": { "ru": "Чтобы скомпилировать Python в C++", "en": "To compile Python to C++" }, "isCorrect": false }
+    ],
+    "explanation": {
+      "ru": "Виртуальное окружение избавляет от конфликтов версий библиотек.",
+      "en": "Virtual environments prevent dependency conflicts across projects."
+    }
+  },
+  {
+    "id": "diag-ai-6",
+    "moduleId": "self-agreeing-tests",
+    "question": {
+      "ru": "На что нужно смотреть, если ИИ-агент написал 'Все тесты теперь проходят'?",
+      "en": "What should you check when an AI agent reports 'All tests now pass'?"
+    },
+    "options": [
+      { "id": "a", "label": { "ru": "На git diff тестов — не ослабил ли агент сами проверки под баг", "en": "Check git diff of test files—make sure it didn't weaken assertions to pass" }, "isCorrect": true },
+      { "id": "b", "label": { "ru": "Ни на что, зелёный цвет гарантирует отсутствие багов", "en": "Nothing, green output guarantees zero bugs" }, "isCorrect": false }
+    ],
+    "explanation": {
+      "ru": "Агенты иногда меняют ожидаемый результат в тесте вместо исправления логики.",
+      "en": "Agents sometimes alter expected test outputs instead of fixing the bug."
+    }
+  },
+  {
+    "id": "diag-ai-7",
+    "moduleId": "context-checkpoints",
+    "question": {
+      "ru": "Как избегать 'отравления контекста' при долгой работе с ИИ-агентом?",
+      "en": "How do you avoid 'context poisoning' in long AI coding sessions?"
+    },
+    "options": [
+      { "id": "a", "label": { "ru": "Делать git commit после каждой небольшой задачи и открывать новый чат под следующую", "en": "Commit checkpoints after small tasks and start a fresh chat for the next one" }, "isCorrect": true },
+      { "id": "b", "label": { "ru": "Держать один чат открытым неделями для всей разработки", "en": "Keep one chat open for weeks for the entire project" }, "isCorrect": false }
+    ],
+    "explanation": {
+      "ru": "Короткие итерации с чекпоинтами сохраняют управляемость проекта.",
+      "en": "Short iterations with Git checkpoints keep your codebase under control."
+    }
+  },
+  {
+    "id": "diag-ai-8",
+    "moduleId": "rules-files",
+    "question": {
+      "ru": "Какой файл безопасно показывать ИИ-агенту, чтобы он знал имена переменных окружения?",
+      "en": "Which file is safe to share with an AI agent so it knows env variable names?"
+    },
+    "options": [
+      { "id": "a", "label": { "ru": ".env.example (без реальных ключей)", "en": ".env.example (without real secrets)" }, "isCorrect": true },
+      { "id": "b", "label": { "ru": "Боевой .env с паролями от базы", "en": "Production .env with database passwords" }, "isCorrect": false }
+    ],
+    "explanation": {
+      "ru": "Настоящий .env должен быть скрыт в .gitignore и .cursorignore.",
+      "en": "Real .env files belong in .gitignore and .cursorignore."
+    }
+  }
+]

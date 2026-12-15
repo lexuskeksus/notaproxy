@@ -125,9 +125,20 @@ export const TrackMetaSchema = z.object({
   title: LocalizedTextSchema,
   subtitle: LocalizedTextSchema,
   description: LocalizedTextSchema,
-  icon: z.enum(['git', 'docker', 'github', 'linux', 'network', 'terminal']),
+  icon: z.enum(['git', 'docker', 'github', 'linux', 'network', 'terminal', 'shield']),
   accentColor: z.string().min(1),
   moduleFiles: z.array(z.string().min(1)),
+});
+
+export const RadarCommandEntrySchema = z.object({
+  id: z.string().min(1),
+  command: z.string().min(1),
+  aliases: z.array(z.string().min(1)).optional(),
+  category: z.enum(['git', 'docker', 'linux', 'network', 'packages']),
+  risk: z.enum(['safe', 'caution', 'danger']),
+  summary: LocalizedTextSchema,
+  why: LocalizedTextSchema,
+  saferAlternative: z.string().min(1).optional(),
 });
 
 export const DiagnosticQuestionSchema = z.object({

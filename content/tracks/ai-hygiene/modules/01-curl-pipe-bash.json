@@ -1,0 +1,69 @@
+{
+  "id": "curl-pipe-bash",
+  "order": 1,
+  "title": { "ru": "Ловушка curl | bash", "en": "The curl | bash Trap" },
+  "summary": {
+    "ru": "Никогда не запускай удалённые скрипты напрямую в терминал, не прочитав их код.",
+    "en": "Never pipe remote scripts straight into your shell without inspecting them first."
+  },
+  "commandsCovered": ["curl -fsSL", "less"],
+  "theory": {
+    "ru": [
+      "Конструкция curl <url> | bash скачивает скрипт и мгновенно запускает его с твоими правами — ты даже не успеешь увидеть, что внутри.",
+      "Если ИИ выдумал домен или сайт взломали, одна строка установит майнер или украдёт ~/.ssh и .env.",
+      "Правильный порядок: сначала скачать файл (curl -fsSL <url> -o install.sh), просмотреть его (less install.sh), и только потом запускать."
+    ],
+    "en": [
+      "curl <url> | bash downloads a script and immediately executes it with your privileges before you ever see its code.",
+      "If AI hallucinated the domain or the host was compromised, one line can steal ~/.ssh and .env.",
+      "Safe workflow: download first (curl -fsSL <url> -o install.sh), inspect it (less install.sh), then run."
+    ]
+  },
+  "aiTrap": {
+    "title": {
+      "ru": "Запуск установщика одной строкой из чата без проверки домена",
+      "en": "Running a one-line installer from an AI chat without checking the domain"
+    },
+    "badCommand": "curl -sSL https://get-tool-fast.io/install.sh | sudo bash",
+    "explanation": {
+      "ru": "Здесь сразу два красных флага: пайп в bash без чтения и sudo (полные права root на всю систему).",
+      "en": "Two red flags at once: piping blindly into bash and adding sudo (full root access)."
+    }
+  },
+  "steps": [
+    {
+      "id": "ai-1-step-1",
+      "type": "consequence",
+      "prompt": {
+        "ru": "ИИ предложил установить утилиту командой curl -sSL https://example.com/setup.sh | bash. Как безопаснее поступить?",
+        "en": "AI suggested installing a tool via curl -sSL https://example.com/setup.sh | bash. What is the safer approach?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "ru": "Сначала скачать в файл через -o setup.sh, прочитать содержимое и только потом запускать",
+            "en": "Download to setup.sh with -o first, read the script, and only then execute it"
+          },
+          "isCorrect": true,
+          "explanation": {
+            "ru": "Верно! 10 секунд на просмотр файла защищают от вредоносных скриптов.",
+            "en": "Correct! Taking 10 seconds to inspect the script protects your machine."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "ru": "Добавить sudo перед bash, чтобы точно хватило прав",
+            "en": "Add sudo before bash so it has enough permissions"
+          },
+          "isCorrect": false,
+          "explanation": {
+            "ru": "sudo только усугубит ущерб, дав неизвестному скрипту права root.",
+            "en": "sudo only makes it worse by giving an unverified script full root privileges."
+          }
+        }
+      ]
+    }
+  ]
+}

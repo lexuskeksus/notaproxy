@@ -1,0 +1,69 @@
+{
+  "id": "context-checkpoints",
+  "order": 7,
+  "title": { "ru": "Отравление контекста и чекпоинты", "en": "Context Poisoning & Checkpoints" },
+  "summary": {
+    "ru": "Разбивай задачи на шаги и сохраняйся через Git до того, как длинный чат сломает проект.",
+    "en": "Break tasks into small steps and save Git checkpoints before a long chat breaks your codebase."
+  },
+  "commandsCovered": ["git commit", "New Chat"],
+  "theory": {
+    "ru": [
+      "Чем длиннее один чат с ИИ, тем больше в нём старых ошибок и противоречий — это называется отравлением контекста (Context Poisoning).",
+      "На 15-м промпте агент начинает «забывать» архитектуру, дублировать файлы и ломать то, что работало 10 минут назад.",
+      "Правило: 1 небольшая задача -> проверка -> git commit (чекпоинт) -> при смене задачи открывай новый чистый чат."
+    ],
+    "en": [
+      "The longer a single AI chat runs, the more stale errors accumulate—known as Context Poisoning.",
+      "By prompt 15, the agent forgets earlier rules, duplicates files, and breaks working features.",
+      "Rule: 1 small task -> review -> git commit (checkpoint) -> open a fresh chat for the next task."
+    ]
+  },
+  "aiTrap": {
+    "title": {
+      "ru": "Просить ИИ 'сделай весь сайт с авторизацией, оплатой и админкой' в одном бесконечном чате без коммитов",
+      "en": "Asking AI to 'build the whole app with auth, payments, and admin' in one endless chat with zero commits"
+    },
+    "badCommand": "# 42 prompts in one thread, 0 git commits",
+    "explanation": {
+      "ru": "Когда проект развалится на 43-м промпте, откатиться к работающей версии будет невозможно.",
+      "en": "When it breaks on prompt 43, you'll have no clean save point to roll back to."
+    }
+  },
+  "steps": [
+    {
+      "id": "ai-7-step-1",
+      "type": "consequence",
+      "prompt": {
+        "ru": "Ты закончил форму логина с ИИ и хочешь переходить к настройке Docker. Что сделать в первую очередь?",
+        "en": "You finished the login form with AI and want to move on to Docker setup. What should you do first?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "ru": "Проверить diff, сделать git commit как точку сохранения и начать новый чистый чат под Docker",
+            "en": "Review git diff, make a checkpoint commit, and start a fresh chat for Docker"
+          },
+          "isCorrect": true,
+          "explanation": {
+            "ru": "Идеально! Чистый контекст + чекпоинт в Git избавляют от 90% проблем вайб-кодинга.",
+            "en": "Ideal! Fresh context + a Git checkpoint prevents 90% of vibe-coding headaches."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "ru": "Продолжить в том же чате без коммитов",
+            "en": "Keep going in the same thread without committing"
+          },
+          "isCorrect": false,
+          "explanation": {
+            "ru": "Старый контекст про UI будет мешать задаче про Docker, а без коммита нет страховки.",
+            "en": "Stale UI context clutters the Docker task, and without a commit you have no rollback."
+          }
+        }
+      ]
+    }
+  ]
+}
