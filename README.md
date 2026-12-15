@@ -3,7 +3,22 @@
 **Stop being a meat proxy.**  
 An open-source interactive engineering academy, AI command safety radar, and repository auditor built to help developers and vibe-coders understand what happens under the hood.
 
+**Live Demo:** **[https://notaproxy.site](https://notaproxy.site)**  
 [![CI](https://github.com/lexuskeksus/notaproxy/actions/workflows/ci.yml/badge.svg)](https://github.com/lexuskeksus/notaproxy/actions/workflows/ci.yml)
+
+---
+
+## Screenshots
+
+| Dashboard & Mission | Interactive Trainer |
+| :---: | :---: |
+| ![Dashboard](docs/screenshots/dashboard.jpg) | ![Interactive Trainer](docs/screenshots/trainer.jpg) |
+
+| AI Command Radar |
+| :---: |
+| ![AI Command Radar](docs/screenshots/radar.png) |
+
+---
 
 ## What's Inside
 
@@ -21,6 +36,8 @@ An open-source interactive engineering academy, AI command safety radar, and rep
 3. **NotAProxy CLI (`audit` & `check`):**
    - Audit any local repository for vibe-coding safety (`.gitignore`, `.cursorignore`, `AGENTS.md`, `.dockerignore`).
    - Check terminal commands right from your shell before running them.
+4. **Optional GitHub OAuth Cloud Sync:**
+   - Guests learn immediately with zero login friction (`localStorage` + JSON export/import), or optionally sign in with GitHub to sync progress across devices.
 
 ## Quick Start (Web Portal)
 
@@ -41,17 +58,20 @@ npm run cli -- audit
 npm run cli -- check "curl -sSL https://example.com/setup.sh | bash"
 ```
 
-## Run with Docker
+## Self-Host with Docker (For Individuals & Companies)
 
 ```bash
+git clone https://github.com/lexuskeksus/notaproxy.git
+cd notaproxy
+# Optional: add or replace tracks in content/tracks/
 docker compose up -d --build
 ```
 
 The portal is served on port `8085` (configurable in `docker-compose.yml`).
 
-## Contributing & Self-Hosting
+## Contributing
 
-See [CONTRIBUTING.md](./CONTRIBUTING.md) for the `content/` schema, validation rules, and instructions on adding new tracks, radar commands, or deploying internally for your company.
+See [CONTRIBUTING.md](./CONTRIBUTING.md) for the `content/` schema, validation rules, and instructions on adding new tracks or radar commands.
 
 ## License
 
