@@ -1,0 +1,219 @@
+[
+  {
+    "id": "diag-docker-1",
+    "moduleId": "image-vs-container",
+    "question": {
+      "ru": "Какая команда покажет и работающие, и упавшие/остановленные контейнеры?",
+      "en": "Which command lists both running and stopped/crashed containers?"
+    },
+    "options": [
+      { "id": "a", "label": { "ru": "docker ps -a", "en": "docker ps -a" }, "isCorrect": true },
+      { "id": "b", "label": { "ru": "docker ps", "en": "docker ps" }, "isCorrect": false },
+      { "id": "c", "label": { "ru": "docker images", "en": "docker images" }, "isCorrect": false }
+    ],
+    "explanation": {
+      "ru": "Флаг -a (all) включает в вывод остановленные контейнеры.",
+      "en": "The -a (all) flag includes exited/stopped containers."
+    }
+  },
+  {
+    "id": "diag-docker-2",
+    "moduleId": "run-ports",
+    "question": {
+      "ru": "Что означает флаг -p 8080:80 при запуске контейнера?",
+      "en": "What does -p 8080:80 mean when running a container?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "ru": "Порт 8080 на сервере перенаправляется на порт 80 внутри контейнера",
+          "en": "Host port 8080 forwards traffic to port 80 inside the container"
+        },
+        "isCorrect": true
+      },
+      {
+        "id": "b",
+        "label": {
+          "ru": "Порт 80 на сервере перенаправляется на порт 8080 внутри контейнера",
+          "en": "Host port 80 forwards traffic to port 8080 inside the container"
+        },
+        "isCorrect": false
+      }
+    ],
+    "explanation": {
+      "ru": "Формат всегда HOST:CONTAINER.",
+      "en": "The format is always HOST:CONTAINER."
+    }
+  },
+  {
+    "id": "diag-docker-3",
+    "moduleId": "logs-exec",
+    "question": {
+      "ru": "Как открыть интерактивный терминал внутри УЖЕ запущенного контейнера web?",
+      "en": "How do you open an interactive shell inside an ALREADY running container named web?"
+    },
+    "options": [
+      { "id": "a", "label": { "ru": "docker exec -it web sh", "en": "docker exec -it web sh" }, "isCorrect": true },
+      { "id": "b", "label": { "ru": "docker run -it web sh", "en": "docker run -it web sh" }, "isCorrect": false }
+    ],
+    "explanation": {
+      "ru": "docker exec подключается к существующему контейнеру, а docker run создаёт новый.",
+      "en": "docker exec enters an existing container; docker run creates a new one."
+    }
+  },
+  {
+    "id": "diag-docker-4",
+    "moduleId": "stop-rm",
+    "question": {
+      "ru": "Какую команду лучше использовать для штатной остановки контейнера с базой данных?",
+      "en": "Which command should you use to gracefully stop a database container?"
+    },
+    "options": [
+      { "id": "a", "label": { "ru": "docker stop <name>", "en": "docker stop <name>" }, "isCorrect": true },
+      { "id": "b", "label": { "ru": "docker kill <name>", "en": "docker kill <name>" }, "isCorrect": false }
+    ],
+    "explanation": {
+      "ru": "docker stop отправляет SIGTERM, давая процессу время корректно завершить работу.",
+      "en": "docker stop sends SIGTERM so the process can shut down cleanly."
+    }
+  },
+  {
+    "id": "diag-docker-5",
+    "moduleId": "dockerfile-basics",
+    "question": {
+      "ru": "В чём разница между RUN и CMD в Dockerfile?",
+      "en": "What is the difference between RUN and CMD in a Dockerfile?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "ru": "RUN выполняется при сборке образа, а CMD — при запуске контейнера",
+          "en": "RUN runs during image build; CMD runs when the container starts"
+        },
+        "isCorrect": true
+      },
+      {
+        "id": "b",
+        "label": {
+          "ru": "CMD выполняется при сборке образа, а RUN — при запуске контейнера",
+          "en": "CMD runs during image build; RUN runs when the container starts"
+        },
+        "isCorrect": false
+      }
+    ],
+    "explanation": {
+      "ru": "RUN запекает результат в слой образа, а CMD определяет стартовый процесс контейнера.",
+      "en": "RUN bakes changes into an image layer; CMD sets the container's startup command."
+    }
+  },
+  {
+    "id": "diag-docker-6",
+    "moduleId": "layers-cache",
+    "question": {
+      "ru": "Почему в Dockerfile сначала копируют package.json и делают npm install, а код проекта копируют позже?",
+      "en": "Why do Dockerfiles copy package.json and run npm install before copying the rest of the source code?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "ru": "Чтобы кэшировать слой с зависимостями и не переустанавливать их при каждой правке кода",
+          "en": "To cache the dependencies layer and avoid reinstalling packages on every code edit"
+        },
+        "isCorrect": true
+      },
+      {
+        "id": "b",
+        "label": {
+          "ru": "Иначе npm install не сможет прочитать package.json",
+          "en": "Otherwise npm install cannot read package.json"
+        },
+        "isCorrect": false
+      }
+    ],
+    "explanation": {
+      "ru": "Кэш слоёв ускоряет повторные сборки в разы.",
+      "en": "Layer caching makes rebuilds dramatically faster."
+    }
+  },
+  {
+    "id": "diag-docker-7",
+    "moduleId": "dockerignore",
+    "question": {
+      "ru": "Учитывает ли Docker файл .gitignore при выполнении COPY . .?",
+      "en": "Does Docker respect .gitignore when running COPY . .?"
+    },
+    "options": [
+      { "id": "a", "label": { "ru": "Нет, для этого нужен отдельный .dockerignore", "en": "No, you need a separate .dockerignore" }, "isCorrect": true },
+      { "id": "b", "label": { "ru": "Да, автоматически", "en": "Yes, automatically" }, "isCorrect": false }
+    ],
+    "explanation": {
+      "ru": "Без .dockerignore локальные .env и node_modules попадут в контекст сборки.",
+      "en": "Without .dockerignore, local .env and node_modules are sent in the build context."
+    }
+  },
+  {
+    "id": "diag-docker-8",
+    "moduleId": "volumes",
+    "question": {
+      "ru": "Зачем базе данных в Docker нужен volume (-v)?",
+      "en": "Why does a database in Docker need a volume (-v)?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "ru": "Чтобы данные сохранялись после удаления или обновления контейнера",
+          "en": "So data persists after removing or upgrading the container"
+        },
+        "isCorrect": true
+      },
+      {
+        "id": "b",
+        "label": {
+          "ru": "Чтобы ускорить скачивание образа",
+          "en": "To speed up image downloads"
+        },
+        "isCorrect": false
+      }
+    ],
+    "explanation": {
+      "ru": "Том хранит данные независимо от жизненного цикла контейнера.",
+      "en": "Volumes persist data independently of the container lifecycle."
+    }
+  },
+  {
+    "id": "diag-docker-9",
+    "moduleId": "compose",
+    "question": {
+      "ru": "Как сервис api должен обращаться к сервису db внутри одной сети Docker Compose?",
+      "en": "How should the api service connect to the db service inside a Docker Compose network?"
+    },
+    "options": [
+      { "id": "a", "label": { "ru": "По имени сервиса: db", "en": "By service name: db" }, "isCorrect": true },
+      { "id": "b", "label": { "ru": "Через localhost", "en": "Via localhost" }, "isCorrect": false }
+    ],
+    "explanation": {
+      "ru": "Внутри контейнера localhost указывает на него самого, а не на соседний контейнер.",
+      "en": "Inside a container, localhost refers to itself, not sibling containers."
+    }
+  },
+  {
+    "id": "diag-docker-10",
+    "moduleId": "prune-safety",
+    "question": {
+      "ru": "Какая команда безопасно показывает, сколько места занимают образы, контейнеры и тома Docker?",
+      "en": "Which command safely shows disk space used by Docker images, containers, and volumes?"
+    },
+    "options": [
+      { "id": "a", "label": { "ru": "docker system df", "en": "docker system df" }, "isCorrect": true },
+      { "id": "b", "label": { "ru": "docker system prune -a --volumes", "en": "docker system prune -a --volumes" }, "isCorrect": false }
+    ],
+    "explanation": {
+      "ru": "docker system df — безопасный отчёт без удаления данных.",
+      "en": "docker system df is a safe read-only disk usage report."
+    }
+  }
+]

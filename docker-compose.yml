@@ -1,0 +1,7 @@
+services:
+  notaproxy:
+    build: .
+    container_name: notaproxy-web
+    restart: unless-stopped
+    ports:
+      - "8085:80"

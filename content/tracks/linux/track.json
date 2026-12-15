@@ -1,0 +1,14 @@
+{
+  "id": "linux",
+  "order": 4,
+  "status": "coming_soon",
+  "title": { "ru": "Linux", "en": "Linux" },
+  "subtitle": { "ru": "Система и терминал", "en": "OS & Terminal" },
+  "description": {
+    "ru": "Права доступа, процессы, systemd, логи и работа на VPS.",
+    "en": "Permissions, processes, systemd, logs, and VPS management."
+  },
+  "icon": "linux",
+  "accentColor": "#D97706",
+  "moduleFiles": []
+}

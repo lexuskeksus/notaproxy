@@ -1,0 +1,70 @@
+{
+  "id": "prune-safety",
+  "order": 10,
+  "title": { "ru": "Безопасная очистка диска", "en": "Safe Disk Cleanup" },
+  "summary": {
+    "ru": "Освобождай место на VPS от старых слоёв, не удаляя случайно тома с базами данных.",
+    "en": "Free up VPS disk space from old layers without accidentally wiping database volumes."
+  },
+  "commandsCovered": ["docker system df", "docker image prune"],
+  "theory": {
+    "ru": [
+      "Со временем старые образы и кэш сборки занимают гигабайты на SSD. Посмотреть, что именно ест место, можно через docker system df.",
+      "docker image prune удаляет только «висячие» (dangling) неиспользуемые образы.",
+      "Никогда не добавляй --volumes к prune без полной уверенности — это сотрёт все неиспользуемые тома с данными."
+    ],
+    "en": [
+      "Over time old images and build cache eat gigabytes of SSD space. Inspect usage with docker system df.",
+      "docker image prune safely removes only dangling, untagged images.",
+      "Never add --volumes to prune unless you're 100% sure—it wipes unattached data volumes."
+    ]
+  },
+  "aiTrap": {
+    "title": {
+      "ru": "Запустить docker system prune -a --volumes при остановленном проекте",
+      "en": "Running docker system prune -a --volumes while a project is stopped"
+    },
+    "badCommand": "docker system prune -a --volumes -f",
+    "explanation": {
+      "ru": "Если в этот момент контейнер базы данных был остановлен (на перезагрузке), флаг --volumes удалит его том с данными без возможности восстановления!",
+      "en": "If your database container happened to be stopped, --volumes permanently deletes its data volume!"
+    }
+  },
+  "steps": [
+    {
+      "id": "docker-10-step-1",
+      "type": "consequence",
+      "prompt": {
+        "ru": "На VPS заканчивается место на диске. Какая команда безопасно покажет, сколько места занимают образы, контейнеры и тома?",
+        "en": "Your VPS is running low on disk space. Which command safely inspects space used by images, containers, and volumes?"
+      },
+      "command": "docker system df",
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "ru": "Покажет отчёт по занимаемому месту без удаления каких-либо файлов",
+            "en": "Prints a disk usage breakdown without deleting anything"
+          },
+          "isCorrect": true,
+          "explanation": {
+            "ru": "Верно! Сначала диагностируем через docker system df, потом точечно чистим.",
+            "en": "Correct! Diagnose with docker system df first, then clean selectively."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "ru": "Удалит все остановленные контейнеры",
+            "en": "Deletes all stopped containers"
+          },
+          "isCorrect": false,
+          "explanation": {
+            "ru": "df — это только отчёт (disk free), он ничего не удаляет.",
+            "en": "df is read-only (disk free), it never deletes anything."
+          }
+        }
+      ]
+    }
+  ]
+}

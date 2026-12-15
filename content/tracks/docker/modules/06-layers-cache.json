@@ -1,0 +1,69 @@
+{
+  "id": "layers-cache",
+  "order": 6,
+  "title": { "ru": "Слои и кэш сборки", "en": "Layers & Build Cache" },
+  "summary": {
+    "ru": "Ускорь сборку в 10 раз: узнай, почему package.json копируют до основного кода.",
+    "en": "Speed up builds 10x: learn why package.json is copied before your source code."
+  },
+  "commandsCovered": ["COPY package*.json", "docker build --no-cache"],
+  "theory": {
+    "ru": [
+      "Docker кэширует каждый слой Dockerfile. Если слой не изменился, Docker берёт его из кэша мгновенно.",
+      "Но если изменился хотя бы один слой (например, COPY . .), все слои НИЖЕ него пересобираются заново.",
+      "Поэтому сначала копируют package.json и делают npm install, и только потом копируют весь остальной код."
+    ],
+    "en": [
+      "Docker caches each Dockerfile layer. Unchanged layers are reused instantly.",
+      "However, if any layer changes (like COPY . .), every layer BELOW it is invalidated and rebuilt.",
+      "That's why you copy package.json and run npm install first, then copy the rest of your code."
+    ]
+  },
+  "aiTrap": {
+    "title": {
+      "ru": "Написать COPY . . в самом начале Dockerfile перед установкой зависимостей",
+      "en": "Putting COPY . . at the top of the Dockerfile before installing dependencies"
+    },
+    "badCommand": "COPY . .\nRUN npm install",
+    "explanation": {
+      "ru": "При каждом изменении одной строчки в README или CSS Docker будет заново скачивать все node_modules с нуля.",
+      "en": "Every single edit to a CSS file or README will force Docker to re-download all node_modules from scratch."
+    }
+  },
+  "steps": [
+    {
+      "id": "docker-6-step-1",
+      "type": "consequence",
+      "prompt": {
+        "ru": "В Dockerfile сначала идёт COPY package.json ./, затем RUN npm install, и в конце COPY . .. Ты изменил одну строку в src/App.tsx. Что произойдёт при docker build?",
+        "en": "Your Dockerfile has COPY package.json ./, then RUN npm install, then COPY . .. You edit one line in src/App.tsx. What happens on docker build?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "ru": "npm install возьмётся из кэша за 0 секунд, пересоберётся только последний слой COPY . .",
+            "en": "npm install is reused from cache in 0s; only the final COPY . . layer rebuilds"
+          },
+          "isCorrect": true,
+          "explanation": {
+            "ru": "Да! Так устроена быстрая сборка в продакшене.",
+            "en": "Yes! That's how fast production Docker builds work."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "ru": "Docker удалит старый образ и заново скачает Node.js и все пакеты",
+            "en": "Docker deletes the old image and re-downloads Node.js and all packages"
+          },
+          "isCorrect": false,
+          "explanation": {
+            "ru": "Нет, верхние слои остались неизменными, поэтому кэш сработает.",
+            "en": "No, the upper layers didn't change, so the cache hits."
+          }
+        }
+      ]
+    }
+  ]
+}

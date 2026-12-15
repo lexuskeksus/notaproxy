@@ -1,0 +1,25 @@
+{
+  "id": "git",
+  "order": 1,
+  "status": "active",
+  "title": { "ru": "Git", "en": "Git" },
+  "subtitle": { "ru": "Контроль версий", "en": "Version Control" },
+  "description": {
+    "ru": "Пойми, как устроены индекс, ветки, история и безопасный откат, чтобы не потерять код после советов ИИ.",
+    "en": "Understand staging, branches, history, and safe rollbacks so you never lose code after AI suggestions."
+  },
+  "icon": "git",
+  "accentColor": "#F05032",
+  "moduleFiles": [
+    "01-repo-status.json",
+    "02-staging-commit.json",
+    "03-diff-history.json",
+    "04-gitignore.json",
+    "05-unstage-restore.json",
+    "06-branches.json",
+    "07-merge-conflicts.json",
+    "08-stash.json",
+    "09-reset-vs-revert.json",
+    "10-reflog-rescue.json"
+  ]
+}

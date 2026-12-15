@@ -1,0 +1,192 @@
+[
+  {
+    "id": "diag-git-1",
+    "moduleId": "repo-status",
+    "question": {
+      "ru": "Какая команда показывает текущую ветку и список изменённых файлов, ничего не меняя в проекте?",
+      "en": "Which command shows your current branch and modified files without changing anything?"
+    },
+    "options": [
+      { "id": "a", "label": { "ru": "git status", "en": "git status" }, "isCorrect": true },
+      { "id": "b", "label": { "ru": "git init", "en": "git init" }, "isCorrect": false },
+      { "id": "c", "label": { "ru": "git commit", "en": "git commit" }, "isCorrect": false }
+    ],
+    "explanation": {
+      "ru": "git status — безопасная команда только для чтения состояния репозитория.",
+      "en": "git status is a safe, read-only command for inspecting repository state."
+    }
+  },
+  {
+    "id": "diag-git-2",
+    "moduleId": "staging-commit",
+    "question": {
+      "ru": "Зачем в Git нужен шаг git add перед git commit?",
+      "en": "Why does Git have git add before git commit?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "ru": "Чтобы явно выбрать, какие именно изменения попадут в следующий коммит",
+          "en": "To explicitly choose which changes go into the next commit"
+        },
+        "isCorrect": true
+      },
+      {
+        "id": "b",
+        "label": {
+          "ru": "Чтобы сразу отправить файлы на GitHub",
+          "en": "To immediately upload files to GitHub"
+        },
+        "isCorrect": false
+      }
+    ],
+    "explanation": {
+      "ru": "Индекс (staging area) позволяет собирать аккуратные коммиты из нужных файлов.",
+      "en": "The staging area lets you craft clean commits with only the intended files."
+    }
+  },
+  {
+    "id": "diag-git-3",
+    "moduleId": "diff-history",
+    "question": {
+      "ru": "Как посмотреть изменения в файлах, которые УЖЕ добавлены в индекс через git add?",
+      "en": "How do you inspect changes in files that have ALREADY been staged with git add?"
+    },
+    "options": [
+      { "id": "a", "label": { "ru": "git diff --staged", "en": "git diff --staged" }, "isCorrect": true },
+      { "id": "b", "label": { "ru": "git diff", "en": "git diff" }, "isCorrect": false },
+      { "id": "c", "label": { "ru": "git status -v", "en": "git status -v" }, "isCorrect": false }
+    ],
+    "explanation": {
+      "ru": "Обычный git diff сравнивает рабочую папку с индексом; для самого индекса нужен флаг --staged.",
+      "en": "Plain git diff compares working tree vs index; use --staged to inspect the index."
+    }
+  },
+  {
+    "id": "diag-git-4",
+    "moduleId": "gitignore",
+    "question": {
+      "ru": "Файл .env уже попал в прошлый коммит. Вы дописали .env в .gitignore. Что ещё нужно сделать, чтобы Git перестал его отслеживать?",
+      "en": ".env was already committed earlier. You added .env to .gitignore. What else is needed to untrack it?"
+    },
+    "options": [
+      { "id": "a", "label": { "ru": "git rm --cached .env", "en": "git rm --cached .env" }, "isCorrect": true },
+      { "id": "b", "label": { "ru": "Ничего, .gitignore сработает сам", "en": "Nothing, .gitignore handles it automatically" }, "isCorrect": false }
+    ],
+    "explanation": {
+      "ru": "git rm --cached убирает файл из индекса Git, сохраняя его на диске.",
+      "en": "git rm --cached removes the file from Git's index while keeping it on disk."
+    }
+  },
+  {
+    "id": "diag-git-5",
+    "moduleId": "unstage-restore",
+    "question": {
+      "ru": "Какая команда уберёт файл из индекса, НЕ удаляя ваши правки в нём?",
+      "en": "Which command unstages a file WITHOUT discarding your local edits?"
+    },
+    "options": [
+      { "id": "a", "label": { "ru": "git restore --staged <file>", "en": "git restore --staged <file>" }, "isCorrect": true },
+      { "id": "b", "label": { "ru": "git restore <file>", "en": "git restore <file>" }, "isCorrect": false }
+    ],
+    "explanation": {
+      "ru": "Без --staged команда git restore стирает несохранённые правки в файле.",
+      "en": "Without --staged, git restore discards uncommitted changes in the file."
+    }
+  },
+  {
+    "id": "diag-git-6",
+    "moduleId": "branches",
+    "question": {
+      "ru": "Какая команда создаёт новую ветку feat/ui и сразу переключается на неё?",
+      "en": "Which command creates a new branch feat/ui and switches to it immediately?"
+    },
+    "options": [
+      { "id": "a", "label": { "ru": "git switch -c feat/ui", "en": "git switch -c feat/ui" }, "isCorrect": true },
+      { "id": "b", "label": { "ru": "git branch feat/ui", "en": "git branch feat/ui" }, "isCorrect": false }
+    ],
+    "explanation": {
+      "ru": "git branch только создаёт ветку, а git switch -c создаёт и переключает.",
+      "en": "git branch only creates it; git switch -c creates and switches in one step."
+    }
+  },
+  {
+    "id": "diag-git-7",
+    "moduleId": "merge-conflicts",
+    "question": {
+      "ru": "Как отменить слияние, если вы столкнулись с конфликтами и хотите вернуться к исходному состоянию?",
+      "en": "How do you cancel a merge if you hit conflicts and want to go back to the pre-merge state?"
+    },
+    "options": [
+      { "id": "a", "label": { "ru": "git merge --abort", "en": "git merge --abort" }, "isCorrect": true },
+      { "id": "b", "label": { "ru": "git reset --soft", "en": "git reset --soft" }, "isCorrect": false }
+    ],
+    "explanation": {
+      "ru": "git merge --abort безопасно прерывает незавершённое слияние.",
+      "en": "git merge --abort safely cancels an in-progress merge."
+    }
+  },
+  {
+    "id": "diag-git-8",
+    "moduleId": "stash",
+    "question": {
+      "ru": "Что делает команда git stash?",
+      "en": "What does git stash do?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "ru": "Временно прячет незакоммиченные правки и очищает рабочую папку",
+          "en": "Temporarily shelves uncommitted changes and cleans the working tree"
+        },
+        "isCorrect": true
+      },
+      {
+        "id": "b",
+        "label": {
+          "ru": "Удаляет последний коммит",
+          "en": "Deletes the last commit"
+        },
+        "isCorrect": false
+      }
+    ],
+    "explanation": {
+      "ru": "git stash позволяет быстро переключиться на другую ветку без создания лишнего WIP-коммита.",
+      "en": "git stash lets you switch branches cleanly without making a messy WIP commit."
+    }
+  },
+  {
+    "id": "diag-git-9",
+    "moduleId": "reset-vs-revert",
+    "question": {
+      "ru": "Какую команду безопасно использовать для отката уже запушенного в общую ветку main коммита?",
+      "en": "Which command is safe to undo a commit that was already pushed to shared main?"
+    },
+    "options": [
+      { "id": "a", "label": { "ru": "git revert <hash>", "en": "git revert <hash>" }, "isCorrect": true },
+      { "id": "b", "label": { "ru": "git reset --hard HEAD~1", "en": "git reset --hard HEAD~1" }, "isCorrect": false }
+    ],
+    "explanation": {
+      "ru": "git revert создаёт новый коммит, не ломая историю других разработчиков.",
+      "en": "git revert adds a new undo commit without rewriting shared history."
+    }
+  },
+  {
+    "id": "diag-git-10",
+    "moduleId": "reflog-rescue",
+    "question": {
+      "ru": "Где искать хэш коммита, который пропал из git log после случайного git reset --hard?",
+      "en": "Where can you find the hash of a commit that disappeared from git log after an accidental git reset --hard?"
+    },
+    "options": [
+      { "id": "a", "label": { "ru": "git reflog", "en": "git reflog" }, "isCorrect": true },
+      { "id": "b", "label": { "ru": "git status", "en": "git status" }, "isCorrect": false }
+    ],
+    "explanation": {
+      "ru": "git reflog хранит локальную историю всех перемещений HEAD.",
+      "en": "git reflog records every local HEAD movement, even after resets."
+    }
+  }
+]

@@ -1,0 +1,87 @@
+{
+  "id": "run-ports",
+  "order": 2,
+  "title": { "ru": "Запуск и проброс портов", "en": "Running & Port Mapping" },
+  "summary": {
+    "ru": "Запусти контейнер в фоне и открой его порт наружу, чтобы сайт открылся в браузере.",
+    "en": "Run a container in detached mode and publish its port to reach it from the browser."
+  },
+  "commandsCovered": ["docker run", "-d", "-p"],
+  "theory": {
+    "ru": [
+      "По умолчанию сеть контейнера изолирована: даже если внутри крутится Nginx на порту 80, снаружи он недоступен.",
+      "Флаг -p HOST:CONTAINER (например, -p 8080:80) связывает порт 8080 на твоём сервере с портом 80 внутри контейнера.",
+      "Флаг -d (detached) запускает контейнер в фоне, не блокируя терминал."
+    ],
+    "en": [
+      "Container networking is isolated by default: even if Nginx listens on port 80 inside, it's unreachable from outside.",
+      "-p HOST:CONTAINER (e.g., -p 8080:80) maps port 8080 on your host to port 80 inside the container.",
+      "-d (detached) runs the container in the background without blocking your terminal."
+    ]
+  },
+  "aiTrap": {
+    "title": {
+      "ru": "Перепутать порядок портов в -p (написать 80:8080 вместо 8080:80)",
+      "en": "Swapping port order in -p (writing 80:8080 instead of 8080:80)"
+    },
+    "badCommand": "docker run -d -p 80:8080 nginx:alpine",
+    "explanation": {
+      "ru": "Слева всегда порт СНАРУЖИ (на сервере/VPS), справа — порт ВНУТРИ контейнера. Официальный nginx слушает 80-й порт внутри, поэтому 80:8080 не сработает.",
+      "en": "Left is always the HOST port, right is the CONTAINER port. Official nginx listens on 80 inside, so 80:8080 won't route traffic."
+    }
+  },
+  "steps": [
+    {
+      "id": "docker-2-step-1",
+      "type": "builder",
+      "prompt": {
+        "ru": "Собери команду для запуска nginx:alpine в фоне (-d) с пробросом порта 8080 на 80-й порт контейнера.",
+        "en": "Assemble the command to run nginx:alpine in detached mode (-d) mapping host port 8080 to container port 80."
+      },
+      "hint": {
+        "ru": "Порядок: docker run -d -p 8080:80 nginx:alpine",
+        "en": "Order: docker run -d -p 8080:80 nginx:alpine"
+      },
+      "tokens": ["-p", "run", "8080:80", "docker", "nginx:alpine", "-d"],
+      "expectedCommand": "docker run -d -p 8080:80 nginx:alpine",
+      "explanation": {
+        "ru": "Отлично! Теперь запросы на localhost:8080 попадут внутрь контейнера на порт 80.",
+        "en": "Great! Requests to localhost:8080 now route to port 80 inside the container."
+      }
+    },
+    {
+      "id": "docker-2-step-2",
+      "type": "terminal",
+      "simulator": "docker",
+      "prompt": {
+        "ru": "Запусти контейнер из образа nginx:alpine с именем web и пробросом -p 8080:80 в фоне (-d).",
+        "en": "Run a container from nginx:alpine named web with -p 8080:80 in detached mode (-d)."
+      },
+      "hint": {
+        "ru": "Введи: docker run -d --name web -p 8080:80 nginx:alpine",
+        "en": "Type: docker run -d --name web -p 8080:80 nginx:alpine"
+      },
+      "initialState": {
+        "kind": "docker",
+        "images": [{ "name": "nginx", "tag": "alpine", "size": "43MB" }],
+        "containers": []
+      },
+      "acceptedCommands": [
+        "docker run -d --name web -p 8080:80 nginx:alpine",
+        "docker run -d -p 8080:80 --name web nginx:alpine"
+      ],
+      "terminalOutput": "7c4d9f1a2b3e8d0c1f4a5b6c7d8e9f0a",
+      "resultingState": {
+        "kind": "docker",
+        "images": [{ "name": "nginx", "tag": "alpine", "size": "43MB" }],
+        "containers": [
+          { "name": "web", "image": "nginx:alpine", "status": "running", "ports": "8080->80" }
+        ]
+      },
+      "explanation": {
+        "ru": "Контейнер web запущен и слушает 8080->80!",
+        "en": "Container web is running and mapping 8080->80!"
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "networks",
+  "order": 5,
+  "status": "coming_soon",
+  "title": { "ru": "Сети", "en": "Networks" },
+  "subtitle": { "ru": "DNS, порты, прокси", "en": "DNS, Ports, Proxy" },
+  "description": {
+    "ru": "DNS, порты, HTTPS, Nginx/Caddy и диагностика соединений.",
+    "en": "DNS, ports, HTTPS, Nginx/Caddy, and connection debugging."
+  },
+  "icon": "network",
+  "accentColor": "#4F46E5",
+  "moduleFiles": []
+}

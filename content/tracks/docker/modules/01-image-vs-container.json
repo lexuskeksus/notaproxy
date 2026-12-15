@@ -1,0 +1,102 @@
+{
+  "id": "image-vs-container",
+  "order": 1,
+  "title": { "ru": "Образ vs Контейнер", "en": "Image vs Container" },
+  "summary": {
+    "ru": "Пойми главное отличие между чертежом (образом) и работающим процессом (контейнером).",
+    "en": "Understand the key difference between a blueprint (image) and a running process (container)."
+  },
+  "commandsCovered": ["docker images", "docker ps", "docker ps -a"],
+  "theory": {
+    "ru": [
+      "Образ (Image) — это неизменяемый шаблон с кодом, библиотеками и настройками (как класс в коде или ISO-образ).",
+      "Контейнер (Container) — это запущенный экземпляр образа. Из одного образа можно запустить 5 независимых контейнеров.",
+      "Обычный docker ps показывает только запущенные контейнеры. Чтобы увидеть и остановленные, нужен флаг -a."
+    ],
+    "en": [
+      "An Image is an immutable template containing code, dependencies, and config (like a class or snapshot).",
+      "A Container is a running instance of an image. You can run multiple containers from a single image.",
+      "Plain docker ps only lists running containers—add -a to see stopped ones too."
+    ]
+  },
+  "aiTrap": {
+    "title": {
+      "ru": "Искать упавший контейнер через docker ps и думать, что он исчез",
+      "en": "Running docker ps after a crash and thinking the container vanished"
+    },
+    "badCommand": "docker ps",
+    "explanation": {
+      "ru": "Если контейнер упал через 1 секунду после старта, docker ps его не покажет. Всегда проверяй docker ps -a и docker logs!",
+      "en": "If a container crashes 1 second after startup, docker ps hides it. Always check docker ps -a and docker logs!"
+    }
+  },
+  "steps": [
+    {
+      "id": "docker-1-step-1",
+      "type": "consequence",
+      "prompt": {
+        "ru": "Ты запустил контейнер, он упал с ошибкой, и docker ps показывает пустую таблицу. Куда делся контейнер?",
+        "en": "You started a container, it crashed immediately, and docker ps is empty. Where did it go?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "ru": "Он остался в системе в статусе Exited — его видно через docker ps -a",
+            "en": "It is still on disk with status Exited—visible via docker ps -a"
+          },
+          "isCorrect": true,
+          "explanation": {
+            "ru": "Верно! Остановленные контейнеры не удаляются сами (если не передан флаг --rm).",
+            "en": "Correct! Stopped containers stay around (unless started with --rm)."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "ru": "Docker автоматически удалил и контейнер, и образ",
+            "en": "Docker automatically deleted both the container and image"
+          },
+          "isCorrect": false,
+          "explanation": {
+            "ru": "Нет, Docker сохраняет остановленный контейнер, чтобы ты мог посмотреть его логи.",
+            "en": "No, Docker keeps stopped containers so you can inspect their logs."
+          }
+        }
+      ]
+    },
+    {
+      "id": "docker-1-step-2",
+      "type": "terminal",
+      "simulator": "docker",
+      "prompt": {
+        "ru": "Выведи список всех контейнеров (включая остановленный api-worker) в терминале.",
+        "en": "List all containers (including the stopped api-worker) in the terminal."
+      },
+      "hint": {
+        "ru": "Введи docker ps -a",
+        "en": "Type docker ps -a"
+      },
+      "initialState": {
+        "kind": "docker",
+        "images": [{ "name": "node", "tag": "20-alpine", "size": "135MB" }],
+        "containers": [
+          { "name": "api-worker", "image": "node:20-alpine", "status": "stopped" }
+        ]
+      },
+      "acceptedCommands": ["docker ps -a", "docker container ls -a"],
+      "terminalOutput": "CONTAINER ID   IMAGE            STATUS                      NAMES\n9f1c2e4a8b01   node:20-alpine   Exited (1) 12 seconds ago   api-worker",
+      "resultingState": {
+        "kind": "docker",
+        "images": [{ "name": "node", "tag": "20-alpine", "size": "135MB" }],
+        "containers": [
+          { "name": "api-worker", "image": "node:20-alpine", "status": "stopped" }
+        ]
+      },
+      "explanation": {
+        "ru": "Вот он — api-worker со статусом Exited (1). Теперь понятно, что процесс внутри завершился с ошибкой.",
+        "en": "There it is—api-worker with Exited (1). Now you know the process crashed."
+      }
+    }
+  ]
+}

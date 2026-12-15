@@ -1,0 +1,88 @@
+{
+  "id": "merge-conflicts",
+  "order": 7,
+  "title": { "ru": "Слияние и конфликты", "en": "Merging & Conflicts" },
+  "summary": {
+    "ru": "Перестань бояться маркеров <<<<<<< и ======= — научись осознанно решать конфликты.",
+    "en": "Stop fearing <<<<<<< and ======= markers—learn to resolve merge conflicts calmly."
+  },
+  "commandsCovered": ["git merge", "git merge --abort"],
+  "theory": {
+    "ru": [
+      "Конфликт слияния — это не поломка. Это ситуация, когда две ветки изменили одни и те же строки, и Git честно спрашивает человека, какой вариант оставить.",
+      "Внутри файла появляются маркеры: <<<<<<< HEAD (твой текущий код), ======= (разделитель) и >>>>>>> ветка (входящий код).",
+      "Если запутался в конфликте и хочешь всё отменить как было до слияния — выполни git merge --abort."
+    ],
+    "en": [
+      "A merge conflict isn't a crash—it happens when two branches edited the same lines, and Git asks you which version to keep.",
+      "Inside the file you'll see <<<<<<< HEAD (your current code), ======= (divider), and >>>>>>> branch (incoming code).",
+      "If you get stuck mid-merge and want to cancel everything cleanly, run git merge --abort."
+    ]
+  },
+  "aiTrap": {
+    "title": {
+      "ru": "Слепо нажимать 'Accept Incoming' или просить ИИ перезаписать конфликт не глядя",
+      "en": "Blindly clicking 'Accept Incoming' on every conflict"
+    },
+    "badCommand": "git checkout --theirs .",
+    "explanation": {
+      "ru": "Так можно случайно затереть чужие фиксы или важные проверки безопасности, просто потому что хотелось быстрее убрать красные строчки.",
+      "en": "You might overwrite critical bugfixes or security checks just to make the conflict markers disappear."
+    }
+  },
+  "steps": [
+    {
+      "id": "git-7-step-1",
+      "type": "consequence",
+      "prompt": {
+        "ru": "Ты начал git merge feat/ui, получил 5 конфликтов и понял, что сейчас не готов их разбирать. Как безопасно откатить попытку слияния?",
+        "en": "You ran git merge feat/ui, hit 5 conflicts, and aren't ready to resolve them yet. How do you safely cancel the merge?"
+      },
+      "command": "git merge --abort",
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "ru": "Отменит незавершённое слияние и вернёт ветку ровно в то состояние, которое было до git merge",
+            "en": "Aborts the in-progress merge and restores the branch to its exact pre-merge state"
+          },
+          "isCorrect": true,
+          "explanation": {
+            "ru": "Да! git merge --abort — идеальная кнопка «Отмена» во время конфликта.",
+            "en": "Yes! git merge --abort is the clean undo button during a conflict."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "ru": "Удалит ветку feat/ui навсегда",
+            "en": "Deletes the feat/ui branch permanently"
+          },
+          "isCorrect": false,
+          "explanation": {
+            "ru": "Нет, ветка feat/ui останется нетронутой.",
+            "en": "No, feat/ui remains completely untouched."
+          }
+        }
+      ]
+    },
+    {
+      "id": "git-7-step-2",
+      "type": "builder",
+      "prompt": {
+        "ru": "Ты находишься на ветке main и готов влить в неё готовую ветку feat/login.",
+        "en": "You are on main and ready to merge the finished feat/login branch into it."
+      },
+      "hint": {
+        "ru": "Используй git merge <имя_ветки>.",
+        "en": "Use git merge <branch_name>."
+      },
+      "tokens": ["feat/login", "git", "switch", "merge"],
+      "expectedCommand": "git merge feat/login",
+      "explanation": {
+        "ru": "git merge feat/login объединяет изменения из feat/login в текущую ветку main.",
+        "en": "git merge feat/login integrates changes from feat/login into your current main branch."
+      }
+    }
+  ]
+}

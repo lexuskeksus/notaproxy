@@ -1,0 +1,68 @@
+{
+  "id": "stash",
+  "order": 8,
+  "title": { "ru": "Временный карман (git stash)", "en": "Temporary Shelf (git stash)" },
+  "summary": {
+    "ru": "Убери незаконченные правки в карман, чтобы срочно переключиться на другую ветку.",
+    "en": "Tuck away unfinished edits so you can switch branches cleanly."
+  },
+  "commandsCovered": ["git stash", "git stash pop"],
+  "theory": {
+    "ru": [
+      "Бывает, ты редактируешь код, он ещё не готов для коммита, но нужно срочно переключиться на main и починить баг.",
+      "git stash прячет твои незакоммиченные правки в специальный стек (карман) и делает рабочую папку чистой.",
+      "Когда вернёшься обратно — команда git stash pop достанет правки и удалит запись из кармана."
+    ],
+    "en": [
+      "Sometimes you have half-finished edits not ready to commit, but need to switch to main urgently.",
+      "git stash saves your uncommitted changes onto a temporary stack and leaves your working tree clean.",
+      "When you return, git stash pop restores those edits and removes them from the stash."
+    ]
+  },
+  "aiTrap": {
+    "title": {
+      "ru": "Забыть про 10 старых stash'ей и сделать git stash clear",
+      "en": "Forgetting 10 old stashes and running git stash clear"
+    },
+    "badCommand": "git stash clear",
+    "explanation": {
+      "ru": "Эта команда без предупреждения удаляет все спрятанные наработки. Проверяй список через git stash list перед очисткой.",
+      "en": "This silently deletes every stashed change. Always check git stash list before clearing."
+    }
+  },
+  "steps": [
+    {
+      "id": "git-8-step-1",
+      "type": "terminal",
+      "simulator": "git",
+      "prompt": {
+        "ru": "Файл api.ts изменён, но не готов к коммиту. Спрячь изменения в stash.",
+        "en": "api.ts is modified but not ready to commit. Stash the changes."
+      },
+      "hint": {
+        "ru": "Введи git stash",
+        "en": "Type git stash"
+      },
+      "initialState": {
+        "kind": "git",
+        "branch": "feat/api",
+        "commits": [{ "id": "a1b2c3d", "message": "init" }],
+        "workingTree": [{ "name": "api.ts", "status": "modified" }],
+        "stashed": 0
+      },
+      "acceptedCommands": ["git stash", "git stash push"],
+      "terminalOutput": "Saved working directory and index state WIP on feat/api",
+      "resultingState": {
+        "kind": "git",
+        "branch": "feat/api",
+        "commits": [{ "id": "a1b2c3d", "message": "init" }],
+        "workingTree": [{ "name": "api.ts", "status": "clean" }],
+        "stashed": 1
+      },
+      "explanation": {
+        "ru": "Рабочая директория чистая, а правки лежат в stash (1). Теперь можно спокойно переключать ветки.",
+        "en": "Working tree is clean and your edits are safely in stash (1)."
+      }
+    }
+  ]
+}

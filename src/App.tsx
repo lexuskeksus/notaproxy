@@ -1,0 +1,284 @@
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { Cloud, Download, Lock, RotateCcw, Terminal, Upload } from 'lucide-react';
+import type { Language, UserProgress } from '@/types/content';
+import { getT } from '@/i18n/translations';
+import { loadAllTracks } from '@/utils/contentLoader';
+import {
+  createInitialProgress,
+  loadProgress,
+  saveProgress,
+  updateModuleStatus,
+} from '@/utils/storage';
+import { Dashboard } from '@/components/Dashboard';
+import { TrackView } from '@/components/TrackView';
+import { ModuleTrainer } from '@/components/ModuleTrainer';
+import { DiagnosticsView } from '@/components/DiagnosticsView';
+
+type ViewState =
+  | { name: 'dashboard' }
+  | { name: 'track'; trackId: string }
+  | { name: 'trainer'; trackId: string; moduleId: string }
+  | { name: 'diagnostics'; trackId: string };
+
+export const App: React.FC = () => {
+  const tracks = useMemo(() => loadAllTracks(), []);
+  const [progress, setProgress] = useState<UserProgress>(() => loadProgress());
+  const [view, setView] = useState<ViewState>({ name: 'dashboard' });
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
+
+  const lang: Language = progress.language ?? 'ru';
+  const t = getT(lang);
+
+  useEffect(() => {
+    saveProgress(progress);
+  }, [progress]);
+
+  const setLanguage = (nextLang: Language) => {
+    setProgress((prev) => ({ ...prev, language: nextLang }));
+  };
+
+  const handleOpenTrainer = (trackId: string, moduleId?: string) => {
+    const track = tracks.find((tr) => tr.meta.id === trackId);
+    if (!track || track.modules.length === 0) {
+      setView({ name: 'track', trackId });
+      return;
+    }
+    const targetModuleId = moduleId ?? track.modules[0].id;
+    setView({ name: 'trainer', trackId, moduleId: targetModuleId });
+  };
+
+  const handleCompleteModule = (trackId: string, moduleId: string) => {
+    const track = tracks.find((tr) => tr.meta.id === trackId);
+    const mod = track?.modules.find((m) => m.id === moduleId);
+    if (!track || !mod) return;
+
+    setProgress((prev) =>
+      updateModuleStatus(
+        prev,
+        trackId,
+        moduleId,
+        'completed',
+        mod.title,
+        track.meta.title
+      )
+    );
+  };
+
+  const handleMarkFamiliarModules = (trackId: string, moduleIds: string[]) => {
+    const track = tracks.find((tr) => tr.meta.id === trackId);
+    if (!track) return;
+
+    setProgress((prev) => {
+      let next = prev;
+      for (const modId of moduleIds) {
+        const mod = track.modules.find((m) => m.id === modId);
+        if (mod) {
+          next = updateModuleStatus(
+            next,
+            trackId,
+            modId,
+            'familiar',
+            mod.title,
+            track.meta.title
+          );
+        }
+      }
+      return next;
+    });
+  };
+
+  const handleExport = () => {
+    const blob = new Blob([JSON.stringify(progress, null, 2)], {
+      type: 'application/json',
+    });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `notaproxy-progress-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const handleImport = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(String(reader.result)) as UserProgress;
+        if (parsed && parsed.version === 1 && parsed.modules) {
+          setProgress(parsed);
+          alert(t.importSuccess);
+        } else {
+          alert(t.importError);
+        }
+      } catch {
+        alert(t.importError);
+      }
+    };
+    reader.readAsText(file);
+    e.target.value = '';
+  };
+
+  const handleReset = () => {
+    if (window.confirm(t.resetConfirm)) {
+      setProgress(createInitialProgress(lang));
+      setView({ name: 'dashboard' });
+    }
+  };
+
+  const activeTrack =
+    view.name !== 'dashboard'
+      ? tracks.find((tr) => tr.meta.id === view.trackId)
+      : undefined;
+
+  const activeModule =
+    view.name === 'trainer' && activeTrack
+      ? activeTrack.modules.find((m) => m.id === view.moduleId)
+      : undefined;
+
+  return (
+    <div className="min-h-screen flex flex-col bg-[#F8FAFC]">
+      {/* Top Navbar */}
+      <header className="sticky top-0 z-30 bg-white/85 backdrop-blur-md border-b border-slate-200/70">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
+          <button
+            onClick={() => setView({ name: 'dashboard' })}
+            className="flex items-center gap-2.5 text-left cursor-pointer"
+          >
+            <div className="w-8 h-8 rounded-lg bg-[#0F764A] text-white flex items-center justify-center shadow-xs">
+              <Terminal className="w-4 h-4" />
+            </div>
+            <div>
+              <div className="text-sm font-bold text-slate-900 leading-none">
+                NotAProxy
+              </div>
+              <div className="text-[11px] text-slate-500 mt-0.5">{t.brandSubtitle}</div>
+            </div>
+          </button>
+
+          <div className="flex items-center gap-2">
+            {/* Language Switcher */}
+            <div className="inline-flex rounded-lg bg-slate-100 p-0.5 border border-slate-200/70">
+              <button
+                onClick={() => setLanguage('ru')}
+                className={`px-2.5 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer ${
+                  lang === 'ru'
+                    ? 'bg-white text-slate-900 shadow-2xs'
+                    : 'text-slate-500 hover:text-slate-800'
+                }`}
+              >
+                RU
+              </button>
+              <button
+                onClick={() => setLanguage('en')}
+                className={`px-2.5 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer ${
+                  lang === 'en'
+                    ? 'bg-white text-slate-900 shadow-2xs'
+                    : 'text-slate-500 hover:text-slate-800'
+                }`}
+              >
+                EN
+              </button>
+            </div>
+
+            <button
+              onClick={handleExport}
+              title={t.exportProgress}
+              className="p-2 rounded-lg text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition-colors cursor-pointer"
+            >
+              <Download className="w-4 h-4" />
+            </button>
+            <button
+              onClick={() => fileInputRef.current?.click()}
+              title={t.importProgress}
+              className="p-2 rounded-lg text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition-colors cursor-pointer"
+            >
+              <Upload className="w-4 h-4" />
+            </button>
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept="application/json"
+              onChange={handleImport}
+              className="hidden"
+            />
+            <button
+              onClick={handleReset}
+              title={t.resetProgress}
+              className="p-2 rounded-lg text-slate-500 hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
+            >
+              <RotateCcw className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* Main Content */}
+      <main className="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-7">
+        {view.name === 'dashboard' && (
+          <Dashboard
+            tracks={tracks}
+            progress={progress}
+            lang={lang}
+            onSelectTrack={(trackId) => setView({ name: 'track', trackId })}
+            onOpenTrainer={handleOpenTrainer}
+            onOpenDiagnostics={(trackId) => setView({ name: 'diagnostics', trackId })}
+          />
+        )}
+
+        {view.name === 'track' && (
+          <TrackView
+            tracks={tracks}
+            selectedTrackId={view.trackId}
+            progress={progress}
+            lang={lang}
+            onSelectTrack={(trackId) => setView({ name: 'track', trackId })}
+            onBackDashboard={() => setView({ name: 'dashboard' })}
+            onOpenModule={(trackId, moduleId) =>
+              setView({ name: 'trainer', trackId, moduleId })
+            }
+            onOpenDiagnostics={(trackId) => setView({ name: 'diagnostics', trackId })}
+          />
+        )}
+
+        {view.name === 'trainer' && activeTrack && activeModule && (
+          <ModuleTrainer
+            track={activeTrack}
+            module={activeModule}
+            lang={lang}
+            onBackToTrack={() => setView({ name: 'track', trackId: activeTrack.meta.id })}
+            onCompleteModule={() =>
+              handleCompleteModule(activeTrack.meta.id, activeModule.id)
+            }
+          />
+        )}
+
+        {view.name === 'diagnostics' && activeTrack && (
+          <DiagnosticsView
+            track={activeTrack}
+            lang={lang}
+            onBackToTrack={() => setView({ name: 'track', trackId: activeTrack.meta.id })}
+            onMarkFamiliarModules={(ids) =>
+              handleMarkFamiliarModules(activeTrack.meta.id, ids)
+            }
+          />
+        )}
+      </main>
+
+      {/* Footer */}
+      <footer className="max-w-5xl w-full mx-auto px-4 sm:px-6 py-5 flex items-center justify-between text-xs text-slate-400">
+        <div className="inline-flex items-center gap-1.5">
+          <Cloud className="w-3.5 h-3.5" />
+          {t.progressSaved}
+        </div>
+        <div className="inline-flex items-center gap-1.5">
+          <Lock className="w-3.5 h-3.5" />
+          {t.localAccessOnly}
+        </div>
+      </footer>
+    </div>
+  );
+};
+
+export default App;

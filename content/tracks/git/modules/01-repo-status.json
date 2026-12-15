@@ -1,0 +1,119 @@
+{
+  "id": "repo-status",
+  "order": 1,
+  "title": { "ru": "Репозиторий и статус", "en": "Repository & Status" },
+  "summary": {
+    "ru": "Создай учебный репозиторий и научись читать состояние файлов до любого действия.",
+    "en": "Initialize a repository and learn to read file states before taking any action."
+  },
+  "commandsCovered": ["git init", "git status"],
+  "theory": {
+    "ru": [
+      "Обычная папка становится Git-репозиторием, когда внутри появляется скрытая папка .git.",
+      "Команда git status ничего не меняет — она лишь показывает, на какой ты ветке и какие файлы изменены, новы или готовы к коммиту.",
+      "Хорошая привычка: запускать git status перед любым действием, чтобы понимать текущую точку."
+    ],
+    "en": [
+      "A regular folder becomes a Git repository when a hidden .git directory is created inside it.",
+      "git status is read-only—it shows your current branch and which files are modified, untracked, or staged.",
+      "Build a habit: run git status before doing anything else so you always know where you stand."
+    ]
+  },
+  "aiTrap": {
+    "title": {
+      "ru": "ИИ просит сделать git init внутри уже существующего проекта",
+      "en": "AI tells you to run git init inside an existing project"
+    },
+    "badCommand": "cd src && git init",
+    "explanation": {
+      "ru": "Если запустить git init в подпапке проекта, появится вложенный репозиторий. Внешний Git перестанет нормально отслеживать файлы внутри, и всё смешается.",
+      "en": "Running git init inside a subfolder creates a nested repository. The parent repo stops tracking those files properly, causing confusing state."
+    }
+  },
+  "steps": [
+    {
+      "id": "git-1-step-1",
+      "type": "consequence",
+      "prompt": {
+        "ru": "Ты открыл папку проекта и хочешь проверить, какие файлы изменил ИИ-агент. Какая команда безопасна и ничего не сломает?",
+        "en": "You opened your project folder and want to see what files the AI agent modified. Which command is read-only and safe?"
+      },
+      "command": "git status",
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "ru": "Покажет текущую ветку и список изменённых/новых файлов без изменений в коде",
+            "en": "Shows the current branch and modified/untracked files without changing anything"
+          },
+          "isCorrect": true,
+          "explanation": {
+            "ru": "Верно! git status — твой главный радар. Он никогда не меняет файлы.",
+            "en": "Correct! git status is your main radar—it never modifies files."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "ru": "Автоматически сохранит все изменения в историю",
+            "en": "Automatically saves all changes to history"
+          },
+          "isCorrect": false,
+          "explanation": {
+            "ru": "Нет, для сохранения нужен git add и git commit. status только показывает состояние.",
+            "en": "No, saving requires git add and git commit. status only inspects state."
+          }
+        }
+      ]
+    },
+    {
+      "id": "git-1-step-2",
+      "type": "builder",
+      "prompt": {
+        "ru": "Собери команду, чтобы превратить текущую пустую папку в Git-репозиторий.",
+        "en": "Assemble the command to turn the current folder into a Git repository."
+      },
+      "hint": {
+        "ru": "Используй git и слово init (initialize).",
+        "en": "Use git followed by init."
+      },
+      "tokens": ["status", "git", "add", "init", "."],
+      "expectedCommand": "git init",
+      "explanation": {
+        "ru": "git init создаёт скрытую папку .git в корне проекта.",
+        "en": "git init creates the hidden .git directory in your project root."
+      }
+    },
+    {
+      "id": "git-1-step-3",
+      "type": "terminal",
+      "simulator": "git",
+      "prompt": {
+        "ru": "В папке появился новый файл index.html. Проверь состояние репозитория в терминале.",
+        "en": "A new file index.html appeared in the folder. Check the repository status in the terminal."
+      },
+      "hint": {
+        "ru": "Введи git status",
+        "en": "Type git status"
+      },
+      "initialState": {
+        "kind": "git",
+        "branch": "main",
+        "commits": [],
+        "workingTree": [{ "name": "index.html", "status": "untracked" }]
+      },
+      "acceptedCommands": ["git status"],
+      "terminalOutput": "On branch main\nNo commits yet\nUntracked files:\n  index.html",
+      "resultingState": {
+        "kind": "git",
+        "branch": "main",
+        "commits": [],
+        "workingTree": [{ "name": "index.html", "status": "untracked" }]
+      },
+      "explanation": {
+        "ru": "Отлично! Теперь ты видишь, что index.html имеет статус untracked — Git видит файл, но ещё не следит за ним.",
+        "en": "Great! Now you see index.html is untracked—Git sees the file, but isn't tracking it yet."
+      }
+    }
+  ]
+}

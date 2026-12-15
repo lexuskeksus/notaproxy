@@ -1,0 +1,14 @@
+{
+  "id": "github",
+  "order": 3,
+  "status": "coming_soon",
+  "title": { "ru": "GitHub", "en": "GitHub" },
+  "subtitle": { "ru": "Совместная работа", "en": "Collaboration" },
+  "description": {
+    "ru": "Pull Request'ы, code review, Actions и защита веток.",
+    "en": "Pull Requests, code review, Actions, and branch protection."
+  },
+  "icon": "github",
+  "accentColor": "#1E293B",
+  "moduleFiles": []
+}

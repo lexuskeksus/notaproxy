@@ -1,0 +1,87 @@
+{
+  "id": "reset-vs-revert",
+  "order": 9,
+  "title": { "ru": "Безопасный откат: revert vs reset", "en": "Safe Rollback: revert vs reset" },
+  "summary": {
+    "ru": "Разберись, когда можно переписывать историю локально, а когда нужен только git revert.",
+    "en": "Learn when to use git revert vs git reset so you don't break shared branches."
+  },
+  "commandsCovered": ["git revert", "git reset --soft", "git reset --hard"],
+  "theory": {
+    "ru": [
+      "git revert <хэш> создаёт НОВЫЙ коммит, который отменяет изменения старого. Историю он не переписывает — поэтому безопасен для main и командной работы.",
+      "git reset --hard <хэш> сдвигает ветку назад и стирает все несохранённые правки. Его можно применять только локально, пока код не ушёл на сервер.",
+      "git reset --soft HEAD~1 отменяет последний коммит, но оставляет все файлы в индексе."
+    ],
+    "en": [
+      "git revert <hash> creates a NEW commit that undoes an earlier commit. It preserves history, making it safe for main and shared repos.",
+      "git reset --hard <hash> moves the branch pointer backward and wipes uncommitted work. Only use it locally before pushing.",
+      "git reset --soft HEAD~1 undoes the last commit while keeping your changes staged."
+    ]
+  },
+  "aiTrap": {
+    "title": {
+      "ru": "ИИ советует git reset --hard HEAD~1 && git push --force на общей ветке",
+      "en": "AI suggests git reset --hard HEAD~1 && git push --force on a shared branch"
+    },
+    "badCommand": "git reset --hard HEAD~1 && git push --force",
+    "explanation": {
+      "ru": "Во-первых, --hard сотрёт локальные файлы. Во-вторых, --force перезапишет историю на GitHub и сломает работу всем коллегам.",
+      "en": "--hard destroys local uncommitted edits, and --force rewrites remote history, breaking teammates' repos."
+    }
+  },
+  "steps": [
+    {
+      "id": "git-9-step-1",
+      "type": "consequence",
+      "prompt": {
+        "ru": "Ты уже запушил коммит с багом в общую ветку main на GitHub. Какой способ отката правильный?",
+        "en": "You already pushed a buggy commit to shared main on GitHub. Which rollback method is safe?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "ru": "git revert <хэш> — создаст новый отменяющий коммит без переписывания истории",
+            "en": "git revert <hash> — creates a new undo commit without rewriting history"
+          },
+          "isCorrect": true,
+          "explanation": {
+            "ru": "Верно! История остаётся честной и ни у кого не возникнет конфликтов.",
+            "en": "Correct! History stays intact and teammates won't hit broken histories."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "ru": "git reset --hard HEAD~1 && git push --force",
+            "en": "git reset --hard HEAD~1 && git push --force"
+          },
+          "isCorrect": false,
+          "explanation": {
+            "ru": "Force-push в main — классическая причина поломки репозитория в команде.",
+            "en": "Force-pushing to main is a classic way to break team repositories."
+          }
+        }
+      ]
+    },
+    {
+      "id": "git-9-step-2",
+      "type": "builder",
+      "prompt": {
+        "ru": "Ты сделал локальный коммит с опечаткой в сообщении и хочешь отменить коммит, сохранив файлы в индексе.",
+        "en": "You made a local commit with a typo and want to undo the commit while keeping files staged."
+      },
+      "hint": {
+        "ru": "Используй git reset с флагом --soft и HEAD~1.",
+        "en": "Use git reset with --soft and HEAD~1."
+      },
+      "tokens": ["HEAD~1", "reset", "--soft", "--hard", "git"],
+      "expectedCommand": "git reset --soft HEAD~1",
+      "explanation": {
+        "ru": "--soft откатывает сам коммит, но все твои изменения остаются в индексе готовыми к новому коммиту.",
+        "en": "--soft undoes the commit itself while leaving all your changes staged."
+      }
+    }
+  ]
+}

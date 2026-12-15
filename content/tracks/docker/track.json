@@ -1,0 +1,25 @@
+{
+  "id": "docker",
+  "order": 2,
+  "status": "active",
+  "title": { "ru": "Docker", "en": "Docker" },
+  "subtitle": { "ru": "Контейнеризация", "en": "Containerization" },
+  "description": {
+    "ru": "Разберись с образами, контейнерами, портами, томами и Compose, чтобы уверенно деплоить на VPS.",
+    "en": "Master images, containers, ports, volumes, and Compose to deploy confidently on any VPS."
+  },
+  "icon": "docker",
+  "accentColor": "#2496ED",
+  "moduleFiles": [
+    "01-image-vs-container.json",
+    "02-run-ports.json",
+    "03-logs-exec.json",
+    "04-stop-rm.json",
+    "05-dockerfile-basics.json",
+    "06-layers-cache.json",
+    "07-dockerignore.json",
+    "08-volumes.json",
+    "09-compose.json",
+    "10-prune-safety.json"
+  ]
+}

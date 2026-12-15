@@ -1,0 +1,90 @@
+{
+  "id": "unstage-restore",
+  "order": 5,
+  "title": { "ru": "Отмена подготовки и правок", "en": "Unstaging & Discarding Edits" },
+  "summary": {
+    "ru": "Научись убирать лишний файл из индекса и откатывать неудачные правки в файле.",
+    "en": "Learn to unstage a file or discard unwanted local edits safely."
+  },
+  "commandsCovered": ["git restore --staged", "git restore"],
+  "theory": {
+    "ru": [
+      "Если добавил лишний файл в индекс через git add, его легко вернуть обратно командой git restore --staged <файл> (самое содержимое файла не изменится).",
+      "Если же нужно отменить правки в самом файле и вернуть его к виду последнего коммита — используется git restore <файл>.",
+      "Внимание: git restore без флага --staged безвозвратно стирает несохранённые правки в этом файле."
+    ],
+    "en": [
+      "If you staged the wrong file, unstage it with git restore --staged <file> (your file contents stay intact).",
+      "To discard uncommitted changes in a file and revert it to the last commit, use git restore <file>.",
+      "Warning: git restore without --staged permanently discards uncommitted edits in that file."
+    ]
+  },
+  "aiTrap": {
+    "title": {
+      "ru": "Путать git restore --staged и git restore",
+      "en": "Confusing git restore --staged with git restore"
+    },
+    "badCommand": "git restore .",
+    "explanation": {
+      "ru": "Вместо того чтобы просто убрать файлы из индекса, человек сносит все свои несохранённые правки за последний час.",
+      "en": "Instead of just unstaging files, running git restore . wipes all your uncommitted work."
+    }
+  },
+  "steps": [
+    {
+      "id": "git-5-step-1",
+      "type": "terminal",
+      "simulator": "git",
+      "prompt": {
+        "ru": "Ты случайно добавил secrets.txt в индекс. Убери его из индекса, не теряя сам файл.",
+        "en": "You accidentally staged secrets.txt. Unstage it without losing the file."
+      },
+      "hint": {
+        "ru": "Введи git restore --staged secrets.txt",
+        "en": "Type git restore --staged secrets.txt"
+      },
+      "initialState": {
+        "kind": "git",
+        "branch": "main",
+        "commits": [{ "id": "a1b2c3d", "message": "init" }],
+        "workingTree": [
+          { "name": "app.ts", "status": "staged" },
+          { "name": "secrets.txt", "status": "staged" }
+        ]
+      },
+      "acceptedCommands": ["git restore --staged secrets.txt"],
+      "terminalOutput": "unstaged: secrets.txt",
+      "resultingState": {
+        "kind": "git",
+        "branch": "main",
+        "commits": [{ "id": "a1b2c3d", "message": "init" }],
+        "workingTree": [
+          { "name": "app.ts", "status": "staged" },
+          { "name": "secrets.txt", "status": "modified" }
+        ]
+      },
+      "explanation": {
+        "ru": "Готово! secrets.txt больше не попадёт в коммит, а твои правки в нём сохранились.",
+        "en": "Done! secrets.txt won't be committed, and your local edits are still intact."
+      }
+    },
+    {
+      "id": "git-5-step-2",
+      "type": "builder",
+      "prompt": {
+        "ru": "А теперь откати неудачные правки ИИ в файле app.ts к состоянию последнего коммита.",
+        "en": "Now discard the broken AI edits in app.ts back to the last commit."
+      },
+      "hint": {
+        "ru": "Здесь уже без --staged.",
+        "en": "No --staged flag this time."
+      },
+      "tokens": ["app.ts", "git", "--staged", "restore"],
+      "expectedCommand": "git restore app.ts",
+      "explanation": {
+        "ru": "git restore app.ts возвращает файл к чистому состоянию последнего коммита.",
+        "en": "git restore app.ts resets the file back to the last committed version."
+      }
+    }
+  ]
+}

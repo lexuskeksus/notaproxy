@@ -1,0 +1,104 @@
+{
+  "id": "branches",
+  "order": 6,
+  "title": { "ru": "Ветки и переключение", "en": "Branches & Switching" },
+  "summary": {
+    "ru": "Создавай отдельные ветки под эксперименты с ИИ, чтобы main всегда оставался рабочим.",
+    "en": "Create separate branches for AI experiments so main stays clean and working."
+  },
+  "commandsCovered": ["git branch", "git switch -c"],
+  "theory": {
+    "ru": [
+      "Ветка в Git — это просто лёгкий указатель на коммит. Создание ветки занимает миллисекунды и не копирует файлы.",
+      "Никогда не отдавай ИИ-агенту правки прямо в ветке main: создай новую ветку через git switch -c feat/my-idea.",
+      "Если эксперимент провалился — просто вернись на main и удали ветку."
+    ],
+    "en": [
+      "A branch in Git is just a lightweight pointer to a commit—creating one takes milliseconds.",
+      "Never let an AI agent refactor directly on main: create a branch first with git switch -c feat/my-idea.",
+      "If the experiment fails, switch back to main and delete the branch cleanly."
+    ]
+  },
+  "aiTrap": {
+    "title": {
+      "ru": "Пускать ИИ-агента рефакторить 15 файлов прямо в ветке main",
+      "en": "Letting an AI agent refactor 15 files directly on main"
+    },
+    "badCommand": "# editing directly on main without a branch",
+    "explanation": {
+      "ru": "Если агент сломает половину проекта, отделять рабочее от сломанного на main будет больно. В отдельной ветке ты всегда в безопасности.",
+      "en": "If the agent breaks half the app, untangling main is painful. A feature branch keeps main safe."
+    }
+  },
+  "steps": [
+    {
+      "id": "git-6-step-1",
+      "type": "terminal",
+      "simulator": "git",
+      "prompt": {
+        "ru": "Создай и сразу переключись на новую ветку feat/login.",
+        "en": "Create and immediately switch to a new branch feat/login."
+      },
+      "hint": {
+        "ru": "Введи git switch -c feat/login (или git checkout -b feat/login).",
+        "en": "Type git switch -c feat/login (or git checkout -b feat/login)."
+      },
+      "initialState": {
+        "kind": "git",
+        "branch": "main",
+        "commits": [{ "id": "a1b2c3d", "message": "init" }],
+        "workingTree": [{ "name": "app.ts", "status": "clean" }]
+      },
+      "acceptedCommands": [
+        "git switch -c feat/login",
+        "git checkout -b feat/login"
+      ],
+      "terminalOutput": "Switched to a new branch 'feat/login'",
+      "resultingState": {
+        "kind": "git",
+        "branch": "feat/login",
+        "commits": [{ "id": "a1b2c3d", "message": "init" }],
+        "workingTree": [{ "name": "app.ts", "status": "clean" }]
+      },
+      "explanation": {
+        "ru": "Ты на новой ветке feat/login! Теперь любые эксперименты не затронут main.",
+        "en": "You are now on feat/login! Any experiments won't touch main."
+      }
+    },
+    {
+      "id": "git-6-step-2",
+      "type": "consequence",
+      "prompt": {
+        "ru": "Что произойдёт, если ты сделаешь 3 коммита в ветке feat/login, а потом выполнишь git switch main?",
+        "en": "What happens if you make 3 commits on feat/login and then run git switch main?"
+      },
+      "command": "git switch main",
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "ru": "Файлы в папке вернутся к состоянию main, а 3 коммита останутся сохранёнными в feat/login",
+            "en": "Working files revert to main's state, while the 3 commits stay safely on feat/login"
+          },
+          "isCorrect": true,
+          "explanation": {
+            "ru": "Верно! В этом и магия веток: каждый контекст изолирован.",
+            "en": "Correct! That's the power of branches—each context stays isolated."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "ru": "Новые коммиты автоматически сольются в main",
+            "en": "The new commits automatically merge into main"
+          },
+          "isCorrect": false,
+          "explanation": {
+            "ru": "Нет, переключение ветки ничего не сливает — для этого нужна команда git merge.",
+            "en": "No, switching branches doesn't merge anything—that requires git merge."
+          }
+        }
+      ]
+    }
+  ]
+}

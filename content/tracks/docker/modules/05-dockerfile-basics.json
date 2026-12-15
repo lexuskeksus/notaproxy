@@ -1,0 +1,87 @@
+{
+  "id": "dockerfile-basics",
+  "order": 5,
+  "title": { "ru": "Основы Dockerfile", "en": "Dockerfile Basics" },
+  "summary": {
+    "ru": "Читай и собирай Dockerfile: FROM, WORKDIR, COPY, RUN и CMD.",
+    "en": "Read and build a Dockerfile: FROM, WORKDIR, COPY, RUN, and CMD."
+  },
+  "commandsCovered": ["docker build -t", "FROM", "WORKDIR", "COPY", "CMD"],
+  "theory": {
+    "ru": [
+      "Dockerfile — это рецепт сборки образа. Каждая строка создаёт новый слой.",
+      "FROM задаёт базовый образ (например, node:20-alpine), WORKDIR устанавливает рабочую папку внутри образа.",
+      "RUN выполняется во время СБОРКИ образа (например, npm install), а CMD — когда контейнер ЗАПУСКАЕТСЯ."
+    ],
+    "en": [
+      "A Dockerfile is a build recipe. Each instruction creates a layer.",
+      "FROM sets the base image (e.g., node:20-alpine), WORKDIR sets the working directory inside.",
+      "RUN executes during BUILD time (e.g., npm install), while CMD executes when the container STARTS."
+    ]
+  },
+  "aiTrap": {
+    "title": {
+      "ru": "Забыть точку (контекст сборки) в конце docker build",
+      "en": "Forgetting the trailing dot (build context) in docker build"
+    },
+    "badCommand": "docker build -t my-app",
+    "explanation": {
+      "ru": "Без точки в конце Docker не знает, откуда брать файлы для COPY, и сразу выдаст ошибку синтаксиса.",
+      "en": "Without the trailing dot, Docker doesn't know which folder to use as the build context."
+    }
+  },
+  "steps": [
+    {
+      "id": "docker-5-step-1",
+      "type": "consequence",
+      "prompt": {
+        "ru": "В чём разница между RUN и CMD в Dockerfile?",
+        "en": "What is the difference between RUN and CMD in a Dockerfile?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "ru": "RUN выполняется один раз при сборке образа (docker build), а CMD задаёт команду старта контейнера (docker run)",
+            "en": "RUN executes during image build (docker build), while CMD defines the startup command (docker run)"
+          },
+          "isCorrect": true,
+          "explanation": {
+            "ru": "Точно! Зависимости ставим через RUN, а сервер запускаем через CMD.",
+            "en": "Exact! Install dependencies with RUN, start the app with CMD."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "ru": "Это полные синонимы",
+            "en": "They are complete synonyms"
+          },
+          "isCorrect": false,
+          "explanation": {
+            "ru": "Нет, если запустить сервер через RUN, сборка зависнет навсегда.",
+            "en": "No—running a server with RUN would hang the build forever."
+          }
+        }
+      ]
+    },
+    {
+      "id": "docker-5-step-2",
+      "type": "builder",
+      "prompt": {
+        "ru": "Собери команду, чтобы собрать образ с тегом my-app:v1 из текущей папки.",
+        "en": "Assemble the command to build an image tagged my-app:v1 from the current folder."
+      },
+      "hint": {
+        "ru": "Не забудь точку в конце!",
+        "en": "Don't forget the trailing dot!"
+      },
+      "tokens": ["my-app:v1", "docker", ".", "-t", "build"],
+      "expectedCommand": "docker build -t my-app:v1 .",
+      "explanation": {
+        "ru": "Флаг -t задаёт имя и тег образа, а точка указывает на текущую папку.",
+        "en": "-t tags the image name/version, and the dot specifies the current directory."
+      }
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "id": "diff-history",
+  "order": 3,
+  "title": { "ru": "Чтение изменений и истории", "en": "Reading Diffs & History" },
+  "summary": {
+    "ru": "Смотри, какие именно строки изменил ИИ, до того как делать коммит.",
+    "en": "Inspect the exact lines changed by AI before committing."
+  },
+  "commandsCovered": ["git diff", "git diff --staged", "git log --oneline"],
+  "theory": {
+    "ru": [
+      "git diff показывает построчно, что изменилось в рабочих файлах по сравнению с индексом.",
+      "Если ты уже сделал git add, обычный git diff будет пустым — для проверки индекса нужен git diff --staged.",
+      "git log --oneline выводит компактную историю коммитов: хэш и сообщение."
+    ],
+    "en": [
+      "git diff shows line-by-line changes in your working tree compared to the staging area.",
+      "Once you run git add, plain git diff shows nothing—use git diff --staged to inspect staged changes.",
+      "git log --oneline prints a compact commit history with short hashes and messages."
+    ]
+  },
+  "aiTrap": {
+    "title": {
+      "ru": "Коммит правок от нейросети без просмотра diff",
+      "en": "Committing AI edits without checking git diff"
+    },
+    "badCommand": "git commit -am \"ai fix\"",
+    "explanation": {
+      "ru": "Агенты иногда попутно удаляют важные проверки, меняют порты или оставляют отладочные заглушки. Быстрый git diff за 5 секунд спасает от часов отладки.",
+      "en": "Agents sometimes delete guards, change ports, or leave debug stubs behind. A 5-second git diff saves hours of debugging."
+    }
+  },
+  "steps": [
+    {
+      "id": "git-3-step-1",
+      "type": "consequence",
+      "prompt": {
+        "ru": "Ты уже выполнил git add config.ts, а теперь хочешь посмотреть, что именно попадёт в коммит. Что выведет обычный git diff?",
+        "en": "You already ran git add config.ts and now want to review what will be committed. What does plain git diff output?"
+      },
+      "command": "git diff",
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "ru": "Пустой вывод — потому что изменения уже перенесены в индекс (нужен --staged)",
+            "en": "Empty output—because the changes are already staged (you need --staged)"
+          },
+          "isCorrect": true,
+          "explanation": {
+            "ru": "Верно! Для просмотра уже подготовленных файлов используется git diff --staged.",
+            "en": "Correct! Use git diff --staged to inspect already staged files."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "ru": "Покажет все коммиты за последнюю неделю",
+            "en": "Shows all commits from the last week"
+          },
+          "isCorrect": false,
+          "explanation": {
+            "ru": "Историю коммитов показывает git log, а не diff.",
+            "en": "Commit history is shown by git log, not diff."
+          }
+        }
+      ]
+    },
+    {
+      "id": "git-3-step-2",
+      "type": "builder",
+      "prompt": {
+        "ru": "Собери команду, чтобы посмотреть компактный список прошлых коммитов в одну строку.",
+        "en": "Build the command to view a compact one-line list of past commits."
+      },
+      "hint": {
+        "ru": "Используй git log с флагом --oneline.",
+        "en": "Use git log with the --oneline flag."
+      },
+      "tokens": ["--oneline", "git", "diff", "log", "--staged"],
+      "expectedCommand": "git log --oneline",
+      "explanation": {
+        "ru": "git log --oneline — самый удобный способ быстро окинуть взглядом историю ветки.",
+        "en": "git log --oneline is the fastest way to scan your branch history."
+      }
+    },
+    {
+      "id": "git-3-step-3",
+      "type": "terminal",
+      "simulator": "git",
+      "prompt": {
+        "ru": "Файл server.ts уже в индексе (staged). Посмотри его изменения перед коммитом.",
+        "en": "server.ts is already staged. Inspect its changes before committing."
+      },
+      "hint": {
+        "ru": "Введи git diff --staged",
+        "en": "Type git diff --staged"
+      },
+      "initialState": {
+        "kind": "git",
+        "branch": "main",
+        "commits": [{ "id": "a1b2c3d", "message": "init" }],
+        "workingTree": [{ "name": "server.ts", "status": "staged" }]
+      },
+      "acceptedCommands": ["git diff --staged", "git diff --cached"],
+      "terminalOutput": "diff --git a/server.ts b/server.ts\n- const PORT = 3000;\n+ const PORT = 8080;",
+      "resultingState": {
+        "kind": "git",
+        "branch": "main",
+        "commits": [{ "id": "a1b2c3d", "message": "init" }],
+        "workingTree": [{ "name": "server.ts", "status": "staged" }]
+      },
+      "explanation": {
+        "ru": "Отлично! Ты сразу заметил, что порт поменялся с 3000 на 8080.",
+        "en": "Nice! You immediately spotted that the port changed from 3000 to 8080."
+      }
+    }
+  ]
+}

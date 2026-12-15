@@ -1,0 +1,68 @@
+{
+  "id": "stop-rm",
+  "order": 4,
+  "title": { "ru": "Остановка и удаление", "en": "Stopping & Removing" },
+  "summary": {
+    "ru": "Корректно останавливай и удаляй контейнеры, освобождая порты и память на VPS.",
+    "en": "Gracefully stop and remove containers to free up ports and memory on your VPS."
+  },
+  "commandsCovered": ["docker stop", "docker rm", "docker rmi"],
+  "theory": {
+    "ru": [
+      "docker stop <имя> отправляет процессу сигнал корректного завершения (SIGTERM), чтобы он успел закрыть соединения с БД.",
+      "docker rm <имя> удаляет остановленный контейнер (но сам образ остаётся, из него можно снова сделать docker run).",
+      "docker rmi <образ> удаляет сам образ с диска."
+    ],
+    "en": [
+      "docker stop <name> sends SIGTERM so the app can gracefully close DB connections.",
+      "docker rm <name> deletes a stopped container (the image stays on disk for future runs).",
+      "docker rmi <image> removes the image itself from disk."
+    ]
+  },
+  "aiTrap": {
+    "title": {
+      "ru": "Постоянно использовать docker kill вместо docker stop",
+      "en": "Always using docker kill instead of docker stop"
+    },
+    "badCommand": "docker kill postgres-db",
+    "explanation": {
+      "ru": "docker kill мгновенно обрывает процесс (SIGKILL), не давая базе данных сбросить кэш на диск. Для штатной остановки всегда используй docker stop.",
+      "en": "docker kill sends SIGKILL immediately, risking corrupted writes in databases. Always prefer docker stop."
+    }
+  },
+  "steps": [
+    {
+      "id": "docker-4-step-1",
+      "type": "terminal",
+      "simulator": "docker",
+      "prompt": {
+        "ru": "Останови работающий контейнер old-web.",
+        "en": "Stop the running container old-web."
+      },
+      "hint": {
+        "ru": "Введи docker stop old-web",
+        "en": "Type docker stop old-web"
+      },
+      "initialState": {
+        "kind": "docker",
+        "images": [{ "name": "nginx", "tag": "alpine", "size": "43MB" }],
+        "containers": [
+          { "name": "old-web", "image": "nginx:alpine", "status": "running", "ports": "80->80" }
+        ]
+      },
+      "acceptedCommands": ["docker stop old-web"],
+      "terminalOutput": "old-web",
+      "resultingState": {
+        "kind": "docker",
+        "images": [{ "name": "nginx", "tag": "alpine", "size": "43MB" }],
+        "containers": [
+          { "name": "old-web", "image": "nginx:alpine", "status": "stopped" }
+        ]
+      },
+      "explanation": {
+        "ru": "Контейнер old-web остановлен, порт 80 теперь свободен.",
+        "en": "old-web is stopped and port 80 is now free."
+      }
+    }
+  ]
+}
