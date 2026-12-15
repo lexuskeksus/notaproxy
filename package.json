@@ -4,9 +4,19 @@
   "private": false,
   "description": "Open-source interactive IT learning portal & engineering simulator. Stop being a meat proxy.",
   "type": "module",
+  "bin": {
+    "notaproxy": "./dist-cli/notaproxy.mjs"
+  },
+  "files": [
+    "dist-cli",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "build:cli": "esbuild bin/notaproxy.ts --bundle --platform=node --format=esm --outfile=dist-cli/notaproxy.mjs",
+    "prepublishOnly": "npm run build:cli",
     "preview": "vite preview",
     "test": "vitest run",
     "validate:content": "tsx scripts/validate-content.ts",

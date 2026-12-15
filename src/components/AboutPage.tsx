@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import type { Language } from '@/types/content';
 import { getT } from '@/i18n/translations';
+import { ModuleBuilder } from './ModuleBuilder';
 
 interface AboutPageProps {
   lang: Language;
@@ -202,9 +203,14 @@ npm run build`}
 {`git clone https://github.com/lexuskeksus/notaproxy.git
 cd notaproxy
 # Add or edit tracks in content/tracks/
-docker compose up -d --build`}
+docker compose up -d --build
+
+# Or protect any existing repo with safe AI guardrails (appends to AGENTS.md):
+npm run cli -- init --hook`}
         </pre>
       </section>
+
+      <ModuleBuilder lang={lang} />
     </div>
   );
 };

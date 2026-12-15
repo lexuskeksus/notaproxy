@@ -33,10 +33,12 @@ An open-source interactive engineering academy, AI command safety radar, and rep
    - **Live Command Analyzer:** Paste any AI-suggested command to detect dangerous flags (`rm -rf`, `curl | bash`, `chmod 777`, `git reset --hard`, `--force`, `--volumes`) and get safer alternatives.
    - **Error Decoder:** Plain-English explanations and manual verification checklists for common errors (`EADDRINUSE`, `502 Bad Gateway`, `CORS`, `Permission denied (publickey)`, `ECONNREFUSED`).
    - **Safe Configs:** One-click copyable `AGENTS.md`, `.cursorignore`, `.gitignore`, and `.dockerignore` templates.
-3. **NotAProxy CLI (`audit` & `check`):**
-   - Audit any local repository for vibe-coding safety (`.gitignore`, `.cursorignore`, `AGENTS.md`, `.dockerignore`).
-   - Check terminal commands right from your shell before running them.
-4. **Optional GitHub OAuth Cloud Sync:**
+3. **NotAProxy CLI (`init`, `audit`, `check`):**
+   - `init` — Safely add `AGENTS.md` guardrails (appending non-destructively if `AGENTS.md` already exists), `.cursorignore`, `.gitignore`, and an optional `.git/hooks/pre-commit` secret blocker.
+   - `audit` — Audit any local repository for vibe-coding safety.
+   - `check` — Check terminal commands right from your shell before running them.
+4. **No-Code Visual Module Builder & Optional GitHub OAuth Cloud Sync:**
+   - Build schema-valid JSON modules visually on the **About** page without writing code.
    - Guests learn immediately with zero login friction (`localStorage` + JSON export/import), or optionally sign in with GitHub to sync progress across devices.
 
 ## Quick Start (Web Portal)
@@ -51,6 +53,9 @@ npm run dev
 ## Using the NotAProxy CLI
 
 ```bash
+# Initialize safe AI guardrails (non-destructive append to existing AGENTS.md)
+npm run cli -- init --hook
+
 # Audit current repository for AI-coding safety guardrails
 npm run cli -- audit
 
