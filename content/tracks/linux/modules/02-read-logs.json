@@ -39,8 +39,8 @@
         "en": "Build the command to follow new lines in app.log in real time."
       },
       "hint": {
-        "ru": "Используй tail -f app.log",
-        "en": "Use tail -f app.log"
+        "ru": "Формула: команда чтения конца файла + флаг отслеживания + имя файла",
+        "en": "Pattern: tail command + follow flag + filename"
       },
       "tokens": ["app.log", "-f", "tail", "cat"],
       "expectedCommand": "tail -f app.log",

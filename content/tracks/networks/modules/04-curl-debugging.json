@@ -39,8 +39,8 @@
         "en": "Build the command to fetch only HTTP headers from http://localhost:8085."
       },
       "hint": {
-        "ru": "curl -I http://localhost:8085",
-        "en": "curl -I http://localhost:8085"
+        "ru": "Формула: curl <флаг_заголовков> <URL>",
+        "en": "Pattern: curl <headers_flag> <URL>"
       },
       "tokens": ["http://localhost:8085", "-I", "curl", "ping"],
       "expectedCommand": "curl -I http://localhost:8085",

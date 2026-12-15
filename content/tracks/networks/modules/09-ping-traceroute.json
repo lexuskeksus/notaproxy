@@ -39,8 +39,8 @@
         "en": "Build the netcat (nc) command to test if TCP port 443 is open on notaproxy.site."
       },
       "hint": {
-        "ru": "nc -zv notaproxy.site 443",
-        "en": "nc -zv notaproxy.site 443"
+        "ru": "Формула: nc <флаги> <хост> <порт>",
+        "en": "Pattern: nc <flags> <host> <port>"
       },
       "tokens": ["443", "nc", "notaproxy.site", "-zv"],
       "expectedCommand": "nc -zv notaproxy.site 443",

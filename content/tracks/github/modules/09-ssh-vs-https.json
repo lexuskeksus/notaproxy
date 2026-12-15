@@ -11,12 +11,14 @@
     "ru": [
       "GitHub давно отключил вход в Git по обычному паролю аккаунта.",
       "Есть два способа: HTTPS (через Personal Access Token / Git Credential Manager) и SSH-ключ (пара публичного и приватного ключа).",
-      "Публичный ключ (.pub) добавляют в настройки GitHub, а приватный НИКОГДА никому не показывают."
+      "Публичный ключ (.pub) добавляют в настройки GitHub, а приватный НИКОГДА никому не показывают.",
+      "Проверить, что ключ работает, можно командой: ssh -T git@github.com (-T отключает интерактивный терминал)."
     ],
     "en": [
       "GitHub disabled account password authentication for Git long ago.",
       "Two secure options exist: HTTPS (via Personal Access Token / Credential Manager) and SSH keys (public/private keypair).",
-      "Upload only the public key (.pub) to GitHub; NEVER share or commit your private key."
+      "Upload only the public key (.pub) to GitHub; NEVER share or commit your private key.",
+      "Test your SSH key anytime with: ssh -T git@github.com (-T disables PTY allocation)."
     ]
   },
   "aiTrap": {
@@ -39,8 +41,8 @@
         "en": "Assemble the command to test whether your SSH connection to GitHub works."
       },
       "hint": {
-        "ru": "ssh -T git@github.com",
-        "en": "ssh -T git@github.com"
+        "ru": "Формула: ssh <флаг_без_терминала> <пользователь@хост>",
+        "en": "Pattern: ssh <no_pty_flag> <user@host>"
       },
       "tokens": ["git@github.com", "ssh", "-T", "ping"],
       "expectedCommand": "ssh -T git@github.com",

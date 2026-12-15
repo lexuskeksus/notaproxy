@@ -39,8 +39,8 @@
         "en": "Build the command to make deploy.sh executable without granting world-write access."
       },
       "hint": {
-        "ru": "chmod +x deploy.sh",
-        "en": "chmod +x deploy.sh"
+        "ru": "Формула: chmod <право> <имя_скрипта>",
+        "en": "Pattern: chmod <permission> <script_name>"
       },
       "tokens": ["+x", "deploy.sh", "chmod", "777"],
       "expectedCommand": "chmod +x deploy.sh",

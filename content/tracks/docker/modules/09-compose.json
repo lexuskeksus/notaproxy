@@ -73,8 +73,8 @@
         "en": "Build the command to rebuild and start all services from docker-compose.yml in detached mode."
       },
       "hint": {
-        "ru": "docker compose up -d --build",
-        "en": "docker compose up -d --build"
+        "ru": "Формула: docker compose up <фон> <пересборка>",
+        "en": "Pattern: docker compose up <detached> <rebuild>"
       },
       "tokens": ["--build", "up", "compose", "docker", "-d"],
       "expectedCommand": "docker compose up -d --build",

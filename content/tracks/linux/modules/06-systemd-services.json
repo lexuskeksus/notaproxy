@@ -39,8 +39,8 @@
         "en": "Build the command to check the status and recent logs of the nginx service."
       },
       "hint": {
-        "ru": "systemctl status nginx",
-        "en": "systemctl status nginx"
+        "ru": "Формула: systemctl <действие> <имя_службы>",
+        "en": "Pattern: systemctl <action> <service_name>"
       },
       "tokens": ["nginx", "systemctl", "status", "restart"],
       "expectedCommand": "systemctl status nginx",

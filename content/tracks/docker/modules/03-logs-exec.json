@@ -72,8 +72,8 @@
         "en": "Build the command to open an interactive shell (sh) inside the running container web."
       },
       "hint": {
-        "ru": "Используй docker exec -it web sh",
-        "en": "Use docker exec -it web sh"
+        "ru": "Формула: docker exec -it <имя_контейнера> <оболочка>",
+        "en": "Pattern: docker exec -it <container_name> <shell>"
       },
       "tokens": ["web", "docker", "sh", "-it", "exec"],
       "expectedCommand": "docker exec -it web sh",

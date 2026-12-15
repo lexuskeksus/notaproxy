@@ -244,12 +244,21 @@ export const App: React.FC = () => {
 
         {view.name === 'trainer' && activeTrack && activeModule && (
           <ModuleTrainer
+            key={activeModule.id}
             track={activeTrack}
             module={activeModule}
             lang={lang}
             onBackToTrack={() => setView({ name: 'track', trackId: activeTrack.meta.id })}
             onCompleteModule={() =>
               handleCompleteModule(activeTrack.meta.id, activeModule.id)
+            }
+            nextModule={
+              activeTrack.modules[
+                activeTrack.modules.findIndex((m) => m.id === activeModule.id) + 1
+              ]
+            }
+            onOpenNextModule={(moduleId) =>
+              setView({ name: 'trainer', trackId: activeTrack.meta.id, moduleId })
             }
           />
         )}

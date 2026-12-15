@@ -39,8 +39,8 @@
         "en": "Assemble the command to push the new branch feat/ui to origin for the first time with -u."
       },
       "hint": {
-        "ru": "git push -u origin feat/ui",
-        "en": "git push -u origin feat/ui"
+        "ru": "Формула: git push -u <удалённый_репозиторий> <имя_ветки>",
+        "en": "Pattern: git push -u <remote_name> <branch_name>"
       },
       "tokens": ["origin", "feat/ui", "git", "-u", "push"],
       "expectedCommand": "git push -u origin feat/ui",

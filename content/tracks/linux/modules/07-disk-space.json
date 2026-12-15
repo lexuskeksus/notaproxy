@@ -39,8 +39,8 @@
         "en": "Build the command to check free disk space on your VPS in human-readable format."
       },
       "hint": {
-        "ru": "df -h",
-        "en": "df -h"
+        "ru": "Формула: команда проверки дисков + флаг понятных единиц (-h)",
+        "en": "Pattern: disk-free command + human-readable flag (-h)"
       },
       "tokens": ["-h", "df", "free", "du"],
       "expectedCommand": "df -h",

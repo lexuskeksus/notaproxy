@@ -11,12 +11,14 @@
     "ru": [
       "DNS — это телефонная книга интернета: переводит имя notaproxy.site в IP-адрес твоей VPS.",
       "A-запись привязывает домен к IPv4-адресу (например, 185.x.x.x). CNAME — это псевдоним на другое доменное имя.",
-      "TTL (Time To Live) задаёт в секундах, как долго провайдеры кэшируют DNS-ответ. Поэтому новый домен обновляется не мгновенно."
+      "TTL (Time To Live) задаёт в секундах, как долго провайдеры кэшируют DNS-ответ. Поэтому новый домен обновляется не мгновенно.",
+      "Синтаксис проверки через утилиту dig: dig <домен> <тип_записи> +short (например, dig example.com A +short выведет только чистый IP)."
     ],
     "en": [
       "DNS is the internet's phonebook: it translates notaproxy.site into your VPS IP address.",
       "An A record maps a domain to an IPv4 address. A CNAME aliases one domain name to another.",
-      "TTL (Time To Live) defines in seconds how long DNS resolvers cache the record—that's why changes aren't instant."
+      "TTL (Time To Live) defines in seconds how long DNS resolvers cache the record—that's why changes aren't instant.",
+      "Syntax for checking with dig: dig <domain> <record_type> +short (e.g. dig example.com A +short prints only the clean IP)."
     ]
   },
   "aiTrap": {
@@ -39,8 +41,8 @@
         "en": "Build the command to check the A record of notaproxy.site using dig."
       },
       "hint": {
-        "ru": "dig notaproxy.site A +short",
-        "en": "dig notaproxy.site A +short"
+        "ru": "Формула: dig <домен> <тип_записи> +short",
+        "en": "Pattern: dig <domain> <record_type> +short"
       },
       "tokens": ["A", "dig", "+short", "notaproxy.site"],
       "expectedCommand": "dig notaproxy.site A +short",

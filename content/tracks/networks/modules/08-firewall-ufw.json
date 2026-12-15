@@ -39,8 +39,8 @@
         "en": "Build the command to allow incoming SSH (port 22) in UFW."
       },
       "hint": {
-        "ru": "ufw allow 22",
-        "en": "ufw allow 22"
+        "ru": "Формула: ufw allow <номер_порта>",
+        "en": "Pattern: ufw allow <port_number>"
       },
       "tokens": ["22", "ufw", "allow", "enable"],
       "expectedCommand": "ufw allow 22",

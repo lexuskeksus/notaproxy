@@ -39,8 +39,8 @@
         "en": "Assemble the command to list ALL files (including hidden .env) with details."
       },
       "hint": {
-        "ru": "ls -la",
-        "en": "ls -la"
+        "ru": "Формула: команда просмотра списка + флаг подробного и скрытого вывода (-la)",
+        "en": "Pattern: list command + detailed & hidden flag (-la)"
       },
       "tokens": ["-la", "pwd", "ls", "cd"],
       "expectedCommand": "ls -la",

@@ -39,8 +39,8 @@
         "en": "Assemble the command to run nginx:alpine in detached mode (-d) mapping host port 8080 to container port 80."
       },
       "hint": {
-        "ru": "Порядок: docker run -d -p 8080:80 nginx:alpine",
-        "en": "Order: docker run -d -p 8080:80 nginx:alpine"
+        "ru": "Формула: docker run <фон> -p <порт_сервера>:<порт_контейнера> <образ>",
+        "en": "Pattern: docker run <detached> -p <host_port>:<container_port> <image>"
       },
       "tokens": ["-p", "run", "8080:80", "docker", "nginx:alpine", "-d"],
       "expectedCommand": "docker run -d -p 8080:80 nginx:alpine",

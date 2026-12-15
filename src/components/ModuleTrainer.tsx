@@ -23,6 +23,8 @@ interface ModuleTrainerProps {
   lang: Language;
   onBackToTrack: () => void;
   onCompleteModule: () => void;
+  nextModule?: ModuleContent;
+  onOpenNextModule?: (moduleId: string) => void;
 }
 
 function normalizeCmd(cmd: string): string {
@@ -35,6 +37,8 @@ export const ModuleTrainer: React.FC<ModuleTrainerProps> = ({
   lang,
   onBackToTrack,
   onCompleteModule,
+  nextModule,
+  onOpenNextModule,
 }) => {
   const t = getT(lang);
   const [stepIdx, setStepIdx] = useState(0);
@@ -130,12 +134,22 @@ export const ModuleTrainer: React.FC<ModuleTrainerProps> = ({
         </div>
         <h2 className="text-2xl font-bold text-slate-900">{t.moduleCompletedTitle}</h2>
         <p className="text-sm text-slate-600 leading-relaxed">{t.moduleCompletedDesc}</p>
-        <button
-          onClick={onBackToTrack}
-          className="inline-flex items-center gap-2 rounded-xl bg-[#0F764A] hover:bg-[#0B5D3A] text-white font-medium px-6 py-2.5 text-sm transition-colors cursor-pointer"
-        >
-          {t.backToTrack}
-        </button>
+        <div className="flex flex-wrap items-center justify-center gap-3">
+          <button
+            onClick={onBackToTrack}
+            className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 font-medium px-5 py-2.5 text-sm transition-colors cursor-pointer"
+          >
+            {t.backToTrack}
+          </button>
+          {nextModule && onOpenNextModule && (
+            <button
+              onClick={() => onOpenNextModule(nextModule.id)}
+              className="inline-flex items-center gap-2 rounded-xl bg-[#0F764A] hover:bg-[#0B5D3A] text-white font-medium px-6 py-2.5 text-sm transition-colors cursor-pointer"
+            >
+              {t.nextModuleBtn} →
+            </button>
+          )}
+        </div>
       </div>
     );
   }
