@@ -12,7 +12,7 @@ An open-source interactive engineering academy, AI command safety radar, and rep
 
 | Dashboard & Mission | Interactive Trainer |
 | :---: | :---: |
-| ![Dashboard](docs/screenshots/dashboard.jpg) | ![Interactive Trainer](docs/screenshots/trainer.jpg) |
+| ![Dashboard](docs/screenshots/dashboard.jpg) | ![Interactive Trainer](docs/screenshots/trainer.png) |
 
 | AI Command Radar |
 | :---: |
