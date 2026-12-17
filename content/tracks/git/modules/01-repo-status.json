@@ -26,8 +26,8 @@
     },
     "badCommand": "cd src && git init",
     "explanation": {
-      "ru": "Если запустить git init в подпапке проекта, появится вложенный репозиторий. Внешний Git перестанет нормально отслеживать файлы внутри, и всё смешается.",
-      "en": "Running git init inside a subfolder creates a nested repository. The parent repo stops tracking those files properly, causing confusing state."
+      "ru": "Если запустить git init в подпапке проекта, появится вложенный репозиторий. Уже отслеживаемые файлы останутся в индексе родительского репозитория, но команды внутри подпапки будут работать с вложенным репозиторием.",
+      "en": "Running git init inside a subfolder creates a nested repository. Already tracked files stay in the parent index, but commands inside the subfolder will target the nested repository."
     }
   },
   "steps": [
@@ -35,8 +35,8 @@
       "id": "git-1-step-1",
       "type": "consequence",
       "prompt": {
-        "ru": "Ты открыл папку проекта и хочешь проверить, какие файлы изменил ИИ-агент. Какая команда безопасна и ничего не сломает?",
-        "en": "You opened your project folder and want to see what files the AI agent modified. Which command is read-only and safe?"
+        "ru": "Ты открыл папку проекта и хочешь проверить, какие файлы изменил ИИ-агент. Что покажет эта команда?",
+        "en": "You opened your project folder and want to see what files the AI agent modified. What will this command show?"
       },
       "command": "git status",
       "options": [

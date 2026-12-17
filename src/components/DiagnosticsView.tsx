@@ -1,3 +1,4 @@
+import { shuffled } from '../utils/learning';
 import React, { useState } from 'react';
 import { ArrowLeft, CheckCircle2, ClipboardCheck } from 'lucide-react';
 import type { Language, LoadedTrack } from '@/types/content';
@@ -17,7 +18,9 @@ export const DiagnosticsView: React.FC<DiagnosticsViewProps> = ({
   onMarkFamiliarModules,
 }) => {
   const t = getT(lang);
-  const questions = track.diagnostics;
+  const [questions] = useState(() =>
+    track.diagnostics.map(q => ({ ...q, options: shuffled(q.options) }))
+  );
 
   const [index, setIndex] = useState(0);
   const [selectedId, setSelectedId] = useState<string | null>(null);

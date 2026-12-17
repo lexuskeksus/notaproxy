@@ -205,7 +205,9 @@ export interface UserProgress {
   theme?: 'light' | 'dark';
   modules: Record<string, Record<string, ModuleProgressStatus>>;
   recentActivity: RecentActivityItem[];
+  checkpoints?: Record<string, import('../utils/learning').Checkpoint>;
   lastActive?: {
+    updatedAt?: string;
     trackId: string;
     moduleId: string;
   };

@@ -235,14 +235,14 @@
     "command": "docker compose up -d --build",
     "aliases": ["docker-compose up -d"],
     "category": "docker",
-    "risk": "safe",
+    "risk": "caution",
     "summary": {
       "ru": "Пересобирает образы и запускает все сервисы из docker-compose.yml в фоне.",
       "en": "Rebuilds images and starts all services in docker-compose.yml in detached mode."
     },
     "why": {
-      "ru": "Стандартная и безопасная команда деплоя. Тома (volumes) при этом сохраняются.",
-      "en": "Standard deployment command. Persistent volumes remain intact."
+      "ru": "Может пересоздать контейнеры. Проверь конфигурацию и подключение томов.",
+      "en": "May recreate containers. Check configuration and volume mounts."
     }
   },
   {
@@ -281,7 +281,7 @@
     "command": "python -m venv venv",
     "aliases": ["python3 -m venv .venv"],
     "category": "packages",
-    "risk": "safe",
+    "risk": "caution",
     "summary": {
       "ru": "Создаёт изолированное виртуальное окружение Python внутри папки проекта.",
       "en": "Creates an isolated Python virtual environment inside your project."
@@ -295,14 +295,14 @@
     "id": "radar-git-revert",
     "command": "git revert",
     "category": "git",
-    "risk": "safe",
+    "risk": "caution",
     "summary": {
       "ru": "Создаёт новый коммит, отменяющий изменения старого, не переписывая историю.",
       "en": "Creates a new commit that undoes a past commit without rewriting history."
     },
     "why": {
-      "ru": "Самый безопасный способ откатить баг в общей ветке main.",
-      "en": "Safest way to roll back a bug on a shared main branch."
+      "ru": "Проверь выбранный коммит. При отмене возможны конфликты.",
+      "en": "Check the target commit. A revert may cause conflicts."
     }
   }
 ]

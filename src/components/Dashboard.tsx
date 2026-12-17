@@ -39,7 +39,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
       heroTrack.modules[0]
     : undefined;
 
-  const hasStartedHero = heroTrack
+  const hasStartedHero = heroTrack && heroModule && progress.checkpoints?.[heroTrack.meta.id + ":" + heroModule.id] ? true : heroTrack
     ? heroTrack.modules.some(
         (m) => getModuleStatus(progress, heroTrack.meta.id, m.id) !== 'not_started'
       )
