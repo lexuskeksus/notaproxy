@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import { shuffled, readCheckpoint, type Checkpoint } from '../utils/learning';
+import React, { useEffect, useState } from 'react';
 import {
   AlertTriangle,
   ArrowLeft,
@@ -23,6 +24,8 @@ interface ModuleTrainerProps {
   module: ModuleContent;
   lang: Language;
   onBackToTrack: () => void;
+  checkpoint?: Checkpoint;
+  onSave: (point: Checkpoint) => void;
   onCompleteModule: () => void;
   nextModule?: ModuleContent;
   onOpenNextModule?: (moduleId: string) => void;
@@ -38,23 +41,39 @@ export const ModuleTrainer: React.FC<ModuleTrainerProps> = ({
   lang,
   onBackToTrack,
   onCompleteModule,
+  checkpoint,
+  onSave,
   nextModule,
   onOpenNextModule,
 }) => {
   const t = getT(lang);
-  const [stepIdx, setStepIdx] = useState(0);
+  const [resume] = useState(() => readCheckpoint(module.steps, checkpoint));
+  const [steps] = useState(() => module.steps.map(step =>
+    step.type === 'consequence' ? { ...step, options: shuffled(step.options) } : step
+  ));
+  const [stepIdx, setStepIdx] = useState(resume?.index ?? 0);
   const [finished, setFinished] = useState(false);
 
   // Per-step interactive state
-  const [selectedOptionId, setSelectedOptionId] = useState<string | null>(null);
-  const [builderTokens, setBuilderTokens] = useState<string[]>([]);
+  const [selectedOptionId, setSelectedOptionId] = useState<string | null>(resume?.selected ?? null);
+  const [builderTokens, setBuilderTokens] = useState<string[]>(resume?.tokens ?? []);
   const [terminalInput, setTerminalInput] = useState('');
   const [terminalHistory, setTerminalHistory] = useState<string[]>([]);
-  const [showHint, setShowHint] = useState(false);
-  const [stepPassed, setStepPassed] = useState(false);
+  const [showHint, setShowHint] = useState(resume?.hint ?? false);
+  const [stepPassed, setStepPassed] = useState(resume?.passed ?? false);
   const [feedbackError, setFeedbackError] = useState<string | null>(null);
 
-  const currentStep: ExerciseStep | undefined = module.steps[stepIdx];
+  const currentStep: ExerciseStep | undefined = steps[stepIdx];
+
+  useEffect(() => {
+    if (!finished && currentStep) {
+      // Never persist arbitrary terminal input or history (may contain secrets).
+      onSave({
+        stepId: currentStep.id, selected: selectedOptionId, tokens: builderTokens,
+        hint: showHint, passed: stepPassed, updatedAt: new Date().toISOString(),
+      });
+    }
+  }, [finished, currentStep, selectedOptionId, builderTokens, showHint, stepPassed, onSave]);
 
   const resetStepState = () => {
     setSelectedOptionId(null);

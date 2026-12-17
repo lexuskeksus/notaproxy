@@ -1,3 +1,4 @@
+import { recordStep, type Checkpoint } from './utils/learning';
 import React, { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import { Cloud, Download, Github, Info, Lock, LogOut, Moon, Radar, RotateCcw, Sun, Terminal, Upload } from 'lucide-react';
 import type { Language, UserProgress } from '@/types/content';
@@ -52,6 +53,9 @@ export const App: React.FC = () => {
   const [oauthEnabled, setOauthEnabled] = useState(false);
   const [authUser, setAuthUser] = useState<AuthUser | null>(null);
   const [cloudReady, setCloudReady] = useState(false);
+  const [localSaved, setLocalSaved] = useState(false);
+  const [sync, setSync] = useState<'pending' | 'failed' | 'saved'>('pending');
+  const writes = useRef(Promise.resolve());
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   const lang: Language = progress.language ?? 'ru';
@@ -59,7 +63,7 @@ export const App: React.FC = () => {
   const t = getT(lang);
 
   useEffect(() => {
-    saveProgress(progress);
+    setLocalSaved(saveProgress(progress));
   }, [progress]);
 
   // Check GitHub OAuth session on mount
@@ -74,16 +78,20 @@ export const App: React.FC = () => {
           setAuthUser(data.user);
           try {
             const pResp = await fetch('/api/progress');
-            if (pResp.ok) {
-              const pData = await pResp.json();
-              if (active && pData.progress) {
-                setProgress((local) => mergeProgress(local, pData.progress));
+            if (!pResp.ok) throw new Error('Cloud read failed');
+            const { progress: remote } = await pResp.json();
+            if (!active) return;
+            if (remote !== null) {
+              if (remote?.version !== 1 || !remote.modules || !Array.isArray(remote.recentActivity)) {
+                throw new Error('Invalid cloud progress');
               }
+              setProgress(local => mergeProgress(local, remote));
             }
+            setCloudReady(true);
           } catch {
-            // Ignore cloud fetch errors
+            // Never overwrite the server with a local snapshot after a failed read.
+            if (active) setSync('failed');
           }
-          if (active) setCloudReady(true);
         }
       })
       .catch(() => {
@@ -97,14 +105,28 @@ export const App: React.FC = () => {
   // Debounced cloud sync when logged in
   useEffect(() => {
     if (!authUser || !cloudReady) return;
+    let active = true;
+    setSync('pending');
     const timer = setTimeout(() => {
-      fetch('/api/progress', {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(progress),
-      }).catch(() => {});
+      // Serialize writes so that an older snapshot cannot arrive last.
+      writes.current = writes.current.then(async () => {
+        if (!active) return;
+        try {
+          const response = await fetch('/api/progress', {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(progress),
+          });
+          if (active) setSync(response.ok ? 'saved' : 'failed');
+        } catch {
+          if (active) setSync('failed');
+        }
+      });
     }, 600);
-    return () => clearTimeout(timer);
+    return () => {
+      active = false;
+      clearTimeout(timer);
+    };
   }, [progress, authUser, cloudReady]);
 
   const handleLogout = async () => {
@@ -226,6 +248,12 @@ export const App: React.FC = () => {
     view.name !== 'dashboard' && view.name !== 'radar' && view.name !== 'about'
       ? tracks.find((tr) => tr.meta.id === view.trackId)
       : undefined;
+
+  const trainerTrack = view.name === 'trainer' ? view.trackId : '';
+  const trainerModule = view.name === 'trainer' ? view.moduleId : '';
+  const saveStep = React.useCallback((point: Checkpoint) => {
+    setProgress(prev => recordStep(prev, trainerTrack, trainerModule, point));
+  }, [trainerTrack, trainerModule]);
 
   const activeModule =
     view.name === 'trainer' && activeTrack
@@ -409,7 +437,9 @@ export const App: React.FC = () => {
 
         {view.name === 'trainer' && activeTrack && activeModule && (
           <ModuleTrainer
-            key={activeModule.id}
+            key={trainerTrack + ':' + trainerModule}
+            checkpoint={progress.checkpoints?.[trainerTrack + ':' + trainerModule]}
+            onSave={saveStep}
             track={activeTrack}
             module={activeModule}
             lang={lang}
@@ -462,11 +492,15 @@ export const App: React.FC = () => {
       <footer className="max-w-5xl w-full mx-auto px-4 sm:px-6 py-5 flex items-center justify-between text-xs text-slate-400">
         <div className="inline-flex items-center gap-1.5">
           <Cloud className="w-3.5 h-3.5" />
-          {t.progressSaved}
+          {localSaved ? (lang === 'ru' ? 'Сохранено на устройстве' : 'Saved locally')
+            : (lang === 'ru' ? 'Не удалось сохранить на устройстве' : 'Local save failed')}
         </div>
         <div className="inline-flex items-center gap-1.5">
           <Lock className="w-3.5 h-3.5" />
-          {authUser ? `${t.syncedWithGitHub} (@${authUser.login})` : t.localAccessOnly}
+          {!authUser ? t.localAccessOnly :
+            sync === 'failed' ? (lang === 'ru' ? 'Ошибка синхронизации' : 'Cloud sync failed') :
+            sync === 'pending' ? (lang === 'ru' ? 'Синхронизация…' : 'Syncing…') :
+            t.syncedWithGitHub + ' (@' + authUser.login + ')'}
         </div>
       </footer>
     </div>

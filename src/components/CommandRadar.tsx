@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import {
   AlertOctagon,
+  HelpCircle,
   AlertTriangle,
   ArrowLeft,
   Bug,
@@ -63,7 +64,7 @@ export const CommandRadar: React.FC<CommandRadarProps> = ({
         .join(' ')
         .toLowerCase();
 
-      return haystack.includes(q) || q.includes(entry.command.toLowerCase());
+      return haystack.includes(q);
     });
   }, [commands, query, riskFilter, lang]);
 
@@ -93,8 +94,14 @@ export const CommandRadar: React.FC<CommandRadarProps> = ({
     }
   };
 
-  const riskBadge = (risk: RadarRiskLevel) => {
+  const riskBadge = (risk: RadarRiskLevel | 'unknown') => {
     switch (risk) {
+      case 'unknown':
+        return {
+          label: lang === 'ru' ? 'Не определено' : 'Unknown',
+          cls: 'bg-slate-100 text-slate-800 border-slate-300',
+          icon: <HelpCircle className="w-3.5 h-3.5" />,
+        };
       case 'safe':
         return {
           label: t.radarSafe,
@@ -217,8 +224,12 @@ export const CommandRadar: React.FC<CommandRadarProps> = ({
             </div>
           </div>
 
-          {liveAnalysis.findings.length > 0 && (
-            <div className="rounded-2xl border-2 border-emerald-200 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/30 p-5 space-y-3">
+          <p className="text-xs text-slate-500 dark:text-slate-400">
+            {lang === 'ru' ? 'Проверка по шаблонам. Не вставляй пароли и токены. Оценка относится только к распознанным частям.'
+              : 'Pattern matching only. Remove passwords and tokens. Only recognized parts are assessed.'}
+          </p>
+          {query.trim() && (
+            <div className="rounded-2xl border-2 border-slate-200 dark:border-slate-700 p-5 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300">
                   {t.liveAnalysisTitle}
@@ -233,6 +244,10 @@ export const CommandRadar: React.FC<CommandRadarProps> = ({
                 </span>
               </div>
               <div className="space-y-2">
+                {liveAnalysis.overallRisk === 'unknown' && (
+                  <p>{lang === 'ru' ? 'Команда не распознана полностью. Проверь аргументы и каждую часть отдельно.'
+                    : 'Command not recognized. Check flags and each command separately.'}</p>
+                )}
                 {liveAnalysis.findings.map((f) => (
                   <div
                     key={f.ruleId}

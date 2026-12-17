@@ -30,11 +30,12 @@ export function loadProgress(): UserProgress {
   }
 }
 
-export function saveProgress(progress: UserProgress): void {
+export function saveProgress(progress: UserProgress): boolean {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+    return true;
   } catch {
-    // Ignore quota errors in restricted environments
+    return false;
   }
 }
 
@@ -77,11 +78,15 @@ export function updateModuleStatus(
     ...filteredRecent,
   ].slice(0, 12);
 
+  const checkpoints = { ...progress.checkpoints };
+  if (status === 'completed') delete checkpoints[trackId + ':' + moduleId];
   return {
     ...progress,
+    checkpoints,
     modules: updatedModules,
     recentActivity: nextRecent,
-    lastActive: { trackId, moduleId },
+    lastActive: status === 'familiar' && progress.lastActive
+      ? progress.lastActive : { trackId, moduleId, updatedAt: nextRecent[0].updatedAt },
   };
 }
 
@@ -127,12 +132,23 @@ export function mergeProgress(local: UserProgress, cloud: UserProgress): UserPro
     .sort((a, b) => (a.updatedAt < b.updatedAt ? 1 : -1))
     .slice(0, 12);
 
+  const checkpoints = { ...cloud.checkpoints };
+  for (const [key, point] of Object.entries(local.checkpoints ?? {})) {
+    if (!checkpoints[key] || point.updatedAt > checkpoints[key].updatedAt) checkpoints[key] = point;
+  }
+  for (const item of recentMap.values()) {
+    const key = item.trackId + ':' + item.moduleId;
+    if (item.status === 'completed' && checkpoints[key]?.updatedAt <= item.updatedAt) delete checkpoints[key];
+  }
+  const timestamp = (p: UserProgress) => p.lastActive?.updatedAt ??
+    p.recentActivity.find(a => a.trackId === p.lastActive?.trackId && a.moduleId === p.lastActive?.moduleId)?.updatedAt ?? '';
   return {
+    checkpoints,
     version: 1,
     language: local.language ?? cloud.language ?? 'ru',
     theme: local.theme ?? cloud.theme ?? 'light',
     modules: mergedModules,
     recentActivity,
-    lastActive: local.lastActive ?? cloud.lastActive,
+    lastActive: timestamp(cloud) > timestamp(local) ? cloud.lastActive : local.lastActive ?? cloud.lastActive,
   };
 }

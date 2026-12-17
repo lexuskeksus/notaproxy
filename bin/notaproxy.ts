@@ -65,7 +65,7 @@ if (subcommand === 'check') {
 
   if (analysis.findings.length === 0) {
     console.log('No specific risk pattern matched. Verify flags before executing.\n');
-    process.exit(0);
+    process.exit(1);
   }
 
   for (const f of analysis.findings) {

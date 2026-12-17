@@ -10,7 +10,7 @@ export interface CommandFinding {
 
 export interface CommandAnalysisResult {
   command: string;
-  overallRisk: RadarRiskLevel;
+  overallRisk: RadarRiskLevel | 'unknown';
   findings: CommandFinding[];
 }
 
@@ -191,16 +191,47 @@ const RULES: AnalyzerRule[] = [
     saferAlternative: 'ufw allow 22 && ufw enable',
   },
   {
+    id: 'changes-state',
+    risk: 'caution',
+    pattern: /^(?:git (?:revert|switch|checkout)\b|docker compose up\b|python3? -m venv\b)/,
+    title: { ru: 'Изменение состояния', en: 'Changes state' },
+    explanation: {
+      ru: 'Может изменить файлы, ветку или окружение. Проверь цель и параметры.',
+      en: 'May change files, branches or the environment. Verify the target and options.',
+    },
+  },
+  {
+    id: 'git-staged',
+    risk: 'safe',
+    pattern: /^git[ \t]+diff[ \t]+--(?:staged|cached)$/,
+    title: { ru: 'Что войдёт в коммит', en: 'Staged changes' },
+    explanation: {
+      ru: 'Сравнивает индекс с последним коммитом. До первого коммита показывает всё подготовленное. Правки после git add сюда не входят.',
+      en: 'Compares the index with HEAD, or shows all staged content before the first commit. Later unstaged edits are excluded.',
+    },
+  },
+  {
+    id: 'git-create-branch',
+    risk: 'caution',
+    pattern: /^git[ \t]+branch[ \t]+[a-zA-Z0-9_][a-zA-Z0-9_./-]*$/,
+    title: { ru: 'Создание ветки', en: 'Creates a branch' },
+    explanation: {
+      ru: 'С именем ветки команда создаёт ветку без переключения. Для просмотра списка используй git branch.',
+      en: 'With a branch name this creates a branch without switching. Use git branch to list branches.',
+    },
+  },
+  {
     id: 'safe-readonly',
     risk: 'safe',
-    pattern: /^\s*(git\s+(status|diff|log|branch|remote\s+-v|reflog)|docker\s+(ps|images|logs|system\s+df)|ls\b|pwd\b|df\s+-h|free\s+-h|dig\b|nc\s+-zv|curl\s+-I|systemctl\s+status)/i,
+    // Only classify a complete, known invocation. Shell syntax and extra arguments require review.
+    pattern: /^(?:git (?:status|diff|log|branch|remote -v|reflog)|docker (?:ps(?: -a)?|images|system df)|ls|pwd|df -h|free -h|systemctl status)$/,
     title: {
       ru: 'Безопасная команда чтения / диагностики',
       en: 'Safe read-only / diagnostic command',
     },
     explanation: {
-      ru: 'Эта команда только читает состояние системы, репозитория или сети и ничего не ломает.',
-      en: 'This command only inspects system, repository, or network state without modifying anything.',
+      ru: 'Стандартная диагностическая команда. Оценка предполагает обычное окружение без переопределения команд.',
+      en: 'Diagnostic operation in a standard environment without command overrides.',
     },
   },
 ];
@@ -214,7 +245,7 @@ const RISK_PRIORITY: Record<RadarRiskLevel, number> = {
 export function analyzeCommand(rawCommand: string): CommandAnalysisResult {
   const command = rawCommand.trim();
   if (!command) {
-    return { command: '', overallRisk: 'safe', findings: [] };
+    return { command: '', overallRisk: 'unknown', findings: [] };
   }
 
   const findings: CommandFinding[] = [];
@@ -230,6 +261,7 @@ export function analyzeCommand(rawCommand: string): CommandAnalysisResult {
     }
   }
 
+  if (!findings.length) return { command, overallRisk: 'unknown', findings };
   let overallRisk: RadarRiskLevel = 'safe';
   for (const f of findings) {
     if (RISK_PRIORITY[f.risk] > RISK_PRIORITY[overallRisk]) {
